@@ -9,7 +9,7 @@ public class BlocoBase extends Block {
     public BlocoBase(String nome, Material m, SoundType som) {
         super(m);
         setRegistryName(NivelZero.ID, nome);
-        setUnlocalizedName(NivelZero.ID + "." + nome);
+        setTranslationKey(NivelZero.ID + "." + nome);
         setCreativeTab(CreativeTabs.DECORATIONS);
         setHardness(1.5F);
         setSoundType(som);

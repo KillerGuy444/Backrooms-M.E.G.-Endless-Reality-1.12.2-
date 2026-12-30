@@ -13,6 +13,11 @@ public class Ilusoes {
         return p.getEntityData().getInteger("nz_ticks") > 0;
     }
 
+    /** Durante o trauma e 5 segundos depois, os Vermezinhos ignoram o jogador. */
+    public static boolean protegido(EntityPlayer p) {
+        return ativa(p) || p.getEntityData().getInteger("nz_folga") > 0;
+    }
+
     public static void iniciar(EntityPlayerMP p) {
         if (ativa(p)) return;
         NBTTagCompound d = p.getEntityData();
@@ -59,8 +64,13 @@ public class Ilusoes {
     }
 
     public static void tick(EntityPlayerMP p) {
-        if (!ativa(p)) return;
         NBTTagCompound d = p.getEntityData();
+        if (!ativa(p)) {
+            int folga = d.getInteger("nz_folga");
+            if (folga > 0) d.setInteger("nz_folga", folga - 1);
+            return;
+        }
+        d.setInteger("nz_folga", 100);
         int t = d.getInteger("nz_ticks") - 1;
         d.setInteger("nz_ticks", t);
         // A mae grita 2 segundos depois de aparecer

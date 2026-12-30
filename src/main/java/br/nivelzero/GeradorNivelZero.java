@@ -7,6 +7,7 @@ import java.util.Random;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
@@ -115,6 +116,53 @@ public class GeradorNivelZero implements IChunkGenerator {
         if (r.nextInt(5) == 0) {
             BlockPos p = canto(cx, cz, r);
             if (p != null && mundo.isAirBlock(p)) bau(p, r);
+        }
+        if (r.nextInt(4) == 0) {
+            BlockPos p = canto(cx, cz, r);
+            if (p != null && mundo.isAirBlock(p)) bauDeRecursos(p, r);
+        }
+    }
+
+    private static ItemStack gasto(Item item, Random r) {
+        ItemStack s = new ItemStack(item);
+        s.setItemDamage((int) (s.getMaxDamage() * (0.4F + r.nextFloat() * 0.5F)));
+        return s;
+    }
+
+    private static Item um(Random r, Item... opcoes) {
+        return opcoes[r.nextInt(opcoes.length)];
+    }
+
+    private void bauDeRecursos(BlockPos p, Random r) {
+        mundo.setBlockState(p, Blocks.CHEST.getDefaultState(), 2);
+        TileEntity t = mundo.getTileEntity(p);
+        if (!(t instanceof TileEntityChest)) return;
+        List<ItemStack> itens = new ArrayList<>();
+        // alta (70%)
+        if (r.nextFloat() < 0.7F) itens.add(new ItemStack(Items.ROTTEN_FLESH, 1 + r.nextInt(5)));
+        if (r.nextFloat() < 0.7F) itens.add(new ItemStack(um(r, Items.CARROT, Items.POTATO), 1 + r.nextInt(4)));
+        // media (35%)
+        if (r.nextFloat() < 0.35F) itens.add(new ItemStack(um(r, Items.BEEF, Items.MUTTON, Items.CHICKEN), 1 + r.nextInt(3)));
+        if (r.nextFloat() < 0.35F) itens.add(new ItemStack(Items.SPIDER_EYE, 1 + r.nextInt(2)));
+        // baixa (12%)
+        if (r.nextFloat() < 0.12F) itens.add(new ItemStack(um(r, Items.COOKED_BEEF, Items.COOKED_MUTTON, Items.COOKED_CHICKEN), 1 + r.nextInt(2)));
+        if (r.nextFloat() < 0.12F) {
+            itens.add(gasto(um(r, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE), r));
+            if (r.nextBoolean()) itens.add(gasto(um(r, Items.IRON_LEGGINGS, Items.IRON_BOOTS, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS), r));
+        }
+        // muito baixa (4%)
+        if (r.nextFloat() < 0.04F) itens.add(gasto(um(r, Items.STONE_SWORD, Items.IRON_SWORD, Items.STONE_AXE, Items.IRON_AXE, Items.BOW, Registro.CANO), r));
+        // extremamente baixa (0,5%)
+        if (r.nextInt(200) == 0) {
+            for (Item i : new Item[]{Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS}) {
+                itens.add(new ItemStack(i));
+            }
+        }
+        TileEntityChest bau = (TileEntityChest) t;
+        for (ItemStack s : itens) {
+            int vaga = r.nextInt(27);
+            while (!bau.getStackInSlot(vaga).isEmpty()) vaga = (vaga + 1) % 27;
+            bau.setInventorySlotContents(vaga, s);
         }
     }
 

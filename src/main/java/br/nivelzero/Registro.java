@@ -24,9 +24,11 @@ public class Registro {
     public static final Block LAMPADA = new BlocoLampada();
     public static final Block LAMPADA_TETO = new BlocoLampada("lampada_teto", 0.0F);
     public static final Block BONECA = new BlocoBoneca();
+    public static final Block PASSAGEM = new BlocoPassagem();
     public static final Item CANO = new ItemCano();
+    public static final Item CARNE = new ItemCarne();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
-    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL};
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL, PASSAGEM};
 
     public static final SoundEvent SUSSURRO = som("sussurro");
     public static final SoundEvent ZUMBIDO = som("zumbido");
@@ -51,7 +53,7 @@ public class Registro {
     @SubscribeEvent
     public static void itens(RegistryEvent.Register<Item> e) {
         for (Block b : BLOCOS) e.getRegistry().register(new ItemBlock(b).setRegistryName(b.getRegistryName()));
-        e.getRegistry().register(CANO);
+        e.getRegistry().registerAll(CANO, CARNE);
     }
 
     @SubscribeEvent

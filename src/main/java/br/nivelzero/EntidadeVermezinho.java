@@ -52,7 +52,7 @@ public class EntidadeVermezinho extends EntityMob {
             return;
         }
         EntityPlayer p = world.getClosestPlayer(posX, posY, posZ, 32, false);
-        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive()) {
+        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Ilusoes.protegido(p)) {
             setAttackTarget(null);
             return;
         }
@@ -68,13 +68,19 @@ public class EntidadeVermezinho extends EntityMob {
 
     @Override
     public boolean attackEntityAsMob(Entity alvo) {
-        recarga = 20;
+        if (alvo instanceof EntityPlayer && Ilusoes.protegido((EntityPlayer) alvo)) return false;
+        recarga = 30;
         boolean acertou = super.attackEntityAsMob(alvo);
         if (acertou && alvo instanceof EntityPlayerMP) {
             playSound(Registro.MORDIDA, 1.0F, 1.0F);
             Ilusoes.iniciar((EntityPlayerMP) alvo);
         }
         return acertou;
+    }
+
+    @Override
+    protected void dropFewItems(boolean atingido, int saque) {
+        dropItem(Registro.CARNE, 1);
     }
 
     @Override public float getBlockPathWeight(BlockPos p) { return 0.0F; }

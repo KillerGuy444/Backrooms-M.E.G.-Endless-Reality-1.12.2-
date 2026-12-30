@@ -22,6 +22,28 @@ public class GeradorOverworld implements IWorldGenerator {
         return r.nextInt(NivelZero.Opcoes.entradaChunks) == 0 && r.nextInt(100) < NivelZero.Opcoes.entradaChance;
     }
 
+    private static boolean temPassagem(World w, int cx, int cz) {
+        Random r = sorteio(w, cx, cz);
+        r.setSeed(r.nextLong() + 77L);
+        return r.nextInt(NivelZero.Opcoes.passagemChunks) == 0;
+    }
+
+    /** Parede 3x3 com um vao de 1x2. */
+    private void passagem(World w, int cx, int cz) {
+        BlockPos base = chao(w, cx * 16 + 16, cz * 16 + 16);
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                w.setBlockState(base.add(x, 0, z), Registro.CARPETE.getDefaultState(), 2);
+                for (int y = 1; y <= 3; y++) w.setBlockToAir(base.add(x, y, z));
+            }
+            for (int y = 1; y <= 3; y++) {
+                if (x != 0 || y == 3) w.setBlockState(base.add(x, y, 0), Registro.PAPEL.getDefaultState(), 2);
+            }
+        }
+        w.setBlockState(base.add(0, 1, 0), Registro.PASSAGEM.getDefaultState(), 2);
+        w.setBlockState(base.add(0, 2, 0), Registro.PASSAGEM.getDefaultState(), 2);
+    }
+
     /** Procura em aneis, do mais perto para o mais longe. Retorna null se nao achar. */
     public static BlockPos localizar(World w, BlockPos de) {
         int ox = de.getX() >> 4;
@@ -30,7 +52,7 @@ public class GeradorOverworld implements IWorldGenerator {
             for (int i = -raio; i <= raio; i++) {
                 int[][] borda = {{i, -raio}, {i, raio}, {-raio, i}, {raio, i}};
                 for (int[] b : borda) {
-                    if (temEstrutura(w, ox + b[0], oz + b[1])) {
+                    if (temEstrutura(w, ox + b[0], oz + b[1]) || temPassagem(w, ox + b[0], oz + b[1])) {
                         return new BlockPos((ox + b[0]) * 16 + 16, 64, (oz + b[1]) * 16 + 16);
                     }
                 }
@@ -53,7 +75,11 @@ public class GeradorOverworld implements IWorldGenerator {
 
     @Override
     public void generate(Random ignorado, int cx, int cz, World w, IChunkGenerator gerador, IChunkProvider provedor) {
-        if (w.provider.getDimension() != 0 || !temEstrutura(w, cx, cz)) return;
+        if (w.provider.getDimension() != 0) return;
+        if (!temEstrutura(w, cx, cz)) {
+            if (temPassagem(w, cx, cz)) passagem(w, cx, cz);
+            return;
+        }
         Random r = sorteio(w, cx, cz);
         r.nextInt();
         r.nextInt();

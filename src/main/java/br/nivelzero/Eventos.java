@@ -33,10 +33,11 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
-        if (p.dimension == NivelZero.DIM && p.ticksExisted % 100 == 0) povoar(p);
+        if (p.dimension == NivelZero.DIM && p.ticksExisted % 400 == 0) povoar(p);
         NBTTagCompound d = p.getEntityData();
         net.minecraft.block.Block chao = p.world.getBlockState(new BlockPos(p.posX, p.posY - 0.5, p.posZ)).getBlock();
-        boolean sobre = chao == Registro.PORTAL;
+        boolean sobre = chao == Registro.PORTAL
+                || p.world.getBlockState(new BlockPos(p.posX, p.posY + 0.5, p.posZ)).getBlock() == Registro.PASSAGEM;
         if (sobre && !d.getBoolean("nz_sobre")) d.setBoolean("nz_atravessar", true);
         d.setBoolean("nz_sobre", sobre);
         if (chao == Registro.ELEVADOR && p.dimension == NivelZero.DIM) {
@@ -57,11 +58,11 @@ public class Eventos {
         }
     }
 
-    /** Mantem ate 8 vermes perto do jogador, em vez de acumular pelo mapa inteiro. */
+    /** Mantem ate 3 vermes perto do jogador, em vez de acumular pelo mapa inteiro. */
     private static void povoar(EntityPlayerMP p) {
         if (p.world.getDifficulty() == net.minecraft.world.EnumDifficulty.PEACEFUL) return;
-        if (p.world.getEntitiesWithinAABB(EntidadeVermezinho.class, p.getEntityBoundingBox().grow(48)).size() >= 8) return;
-        for (int i = 0; i < 2; i++) {
+        if (p.world.getEntitiesWithinAABB(EntidadeVermezinho.class, p.getEntityBoundingBox().grow(48)).size() >= 3) return;
+        for (int i = 0; i < 1; i++) {
             double ang = p.getRNG().nextDouble() * Math.PI * 2;
             double dist = 22 + p.getRNG().nextInt(20);
             BlockPos b = Viagem.centro(p.getPosition().add(Math.cos(ang) * dist, 0, Math.sin(ang) * dist));

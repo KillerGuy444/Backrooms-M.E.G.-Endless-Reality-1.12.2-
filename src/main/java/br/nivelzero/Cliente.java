@@ -38,10 +38,11 @@ public class Cliente {
 
     @SubscribeEvent
     public static void modelos(ModelRegistryEvent e) {
-        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.LAMPADA_TETO, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL}) {
+        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.LAMPADA_TETO, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM}) {
             modelo(Item.getItemFromBlock(b));
         }
         modelo(Registro.CANO);
+        modelo(Registro.CARNE);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeVermezinho.class, RenderVermezinho::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadePai.class, m -> new RenderFigura<EntidadePai>(m, "pai", 1.25F));
         RenderingRegistry.registerEntityRenderingHandler(EntidadeMae.class, m -> new RenderFigura<EntidadeMae>(m, "mae", 1.05F));

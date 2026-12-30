@@ -1,4 +1,4 @@
-# Backrooms: Nível 0 (Minecraft 1.12.2, Forge)
+# Backrooms | M.E.G. Endless Reality (Minecraft 1.12.2, Forge)
 
 Código-fonte com texturas e sons provisórios gerados por script. **Ainda não foi compilado nem testado no jogo.**
 
@@ -6,15 +6,18 @@ Código-fonte com texturas e sons provisórios gerados por script. **Ainda não 
 1. Crie um repositório e envie **o conteúdo** desta pasta (o `build.gradle` deve ficar na raiz).
 2. Confira se `.github/workflows/build.yml` foi enviado (o envio pelo navegador pode ignorar pastas ocultas; nesse caso use *Add file > Create new file* e cole o conteúdo).
 3. Abra a aba **Actions**, espere "Compilar mod" terminar e baixe o artefato **nivelzero-jar**.
-4. Dentro dele, use `nivelzero-1.2.0.jar` (não os que terminam em `-dev` ou `-sources`) na pasta `mods` de um Forge 1.12.2 (14.23.5.2847 ou mais novo).
+4. Dentro dele, use `nivelzero-1.3.0.jar` (não os que terminam em `-dev` ou `-sources`) na pasta `mods` de um Forge 1.12.2 (14.23.5.2847 ou mais novo).
 
 No computador: Java 8 e 21 e Gradle 8.10.2 instalados, depois `gradle build`.
 
-## No jogo (1.2.0)
+## No jogo (1.3.0)
 - Entre pelas salas amarelas no Overworld (pise no carpete instável) ou com `/backrooms entrar`.
 - Saia pelo elevador em X=0, Z=0 (fique 2 segundos dentro). `/backrooms sair` continua disponível.
 - Para testar as entradas, coloque `entradaChance=100` em `config/nivelzero.cfg`.
 - Use um mundo novo: o terreno já gerado não muda.
 
-## Mudancas na 1.2.0
+## Mudancas na 1.3.0
 - Novo papel de parede, cano 3D (1 de dano), quatro tipos de entrada, `/locate backrooms no_clip`, elevador leva a um lugar aleatorio.
+
+## Mudancas na 1.3.0
+- Novo nome, Carne de Vermezinho, passagens 1x2, baus de recursos, menos vermes e sem ataque durante o trauma.

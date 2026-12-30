@@ -20,15 +20,15 @@ public class GeradorOverworld implements IWorldGenerator {
     }
 
     /**
-     * 0 = nada, 1 = estrutura, 2 = passagem. Exatamente uma por regiao de 5x6 chunks (30 chunks),
-     * com pelo menos 64 blocos entre elas.
+     * 0 = nada, 1 = estrutura, 2 = passagem. Grade fixa: cada entrada fica a 30 chunks (480 blocos)
+     * das vizinhas. A semente do mundo decide onde a grade comeca.
      */
     private static int tipoAqui(World w, int cx, int cz) {
-        int rx = Math.floorDiv(cx, 5);
-        int rz = Math.floorDiv(cz, 6);
-        Random r = sorteio(w, rx, rz);
-        if (cx != rx * 5 + r.nextInt(2) || cz != rz * 6 + r.nextInt(3)) return 0;
-        return r.nextInt(4) == 0 ? 2 : 1;
+        Random inicio = new Random(w.getSeed() + 30L);
+        int ox = inicio.nextInt(30);
+        int oz = inicio.nextInt(30);
+        if (Math.floorMod(cx - ox, 30) != 0 || Math.floorMod(cz - oz, 30) != 0) return 0;
+        return sorteio(w, cz, cx).nextInt(4) == 0 ? 2 : 1;
     }
 
     private static boolean temEstrutura(World w, int cx, int cz) {

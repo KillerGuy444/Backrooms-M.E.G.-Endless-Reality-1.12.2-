@@ -28,11 +28,17 @@ public class Registro {
     public static final BlocoParede[] PAREDES = {new BlocoParede("msg_see"), new BlocoParede("msg_died"), new BlocoParede("msg_real"), new BlocoParede("msg_who"), new BlocoParede("msg_reality"), new BlocoParede("msg_ssam"), new BlocoParede("msg_yuriosu"), new BlocoParede("msg_jerry"), new BlocoParede("seta_direita"), new BlocoParede("seta_esquerda"), new BlocoParede("seta_cima"), new BlocoParede("seta_baixo")};
     public static final Item FIO = new ItemFio();
     public static final Item GARRA = new ItemGarra();
+    public static final Block SANGUE = new BlocoSangue();
+    public static final Block ELEV_PAREDE = new BlocoElevadorPeca("elevador_parede");
+    public static final Block ELEV_CORRIMAO = new BlocoElevadorPeca("elevador_corrimao");
+    public static final Block ELEV_PAINEL = new BlocoElevadorPeca("elevador_painel");
+    public static final Block ELEV_PORTA = new BlocoElevadorPeca("elevador_porta");
+    public static final Block ELEV_LETREIRO = new BlocoElevadorPeca("elevador_letreiro");
     public static final Item CANO = new ItemCano();
     public static final Item CARNE = new ItemCarne();
     public static final Item CORACAO = new ItemCoracao();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
-    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL, PASSAGEM};
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL, PASSAGEM, SANGUE, ELEV_PAREDE, ELEV_CORRIMAO, ELEV_PAINEL, ELEV_PORTA, ELEV_LETREIRO};
 
     public static final SoundEvent SUSSURRO = som("sussurro");
     public static final SoundEvent ZUMBIDO = som("zumbido");
@@ -45,6 +51,7 @@ public class Registro {
     public static final SoundEvent SINO = som("sino");
     public static final SoundEvent FALHA = som("falha");
     public static final SoundEvent RUGIDO = som("rugido");
+    public static final SoundEvent MUSICA = som("musica");
 
     private static SoundEvent som(String n) {
         ResourceLocation r = new ResourceLocation(NivelZero.ID, n);
@@ -65,7 +72,7 @@ public class Registro {
 
     @SubscribeEvent
     public static void sons(RegistryEvent.Register<SoundEvent> e) {
-        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO);
+        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO, MUSICA);
     }
 
     @SubscribeEvent

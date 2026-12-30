@@ -65,5 +65,14 @@
     "sounds": [
       "nivelzero:rugido"
     ]
+  },
+  "musica": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "nivelzero:musica",
+        "stream": true
+      }
+    ]
   }
 }

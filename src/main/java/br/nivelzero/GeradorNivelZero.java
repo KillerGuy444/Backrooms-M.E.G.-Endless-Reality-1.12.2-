@@ -96,16 +96,33 @@ public class GeradorNivelZero implements IChunkGenerator {
         return (lx == 3 || lx == 4) && Math.floorMod(z, 8) == 4;
     }
 
-    /** Elevador em X=0 Z=0: cabine de ferro 5x5 com a frente (sul) aberta. */
+    /** Elevador em X=0 Z=0: cabine montada com pecas 3D, frente (sul) aberta. */
     private void elevador(ChunkPrimer c, int x, int z, int wx, int wz) {
         if (Math.abs(wx) > 2 || Math.abs(wz) > 2) return;
-        boolean borda = Math.abs(wx) == 2 || wz == -2;
-        if (borda) {
-            for (int y = 65; y <= 68; y++) c.setBlockState(x, y, z, Blocks.IRON_BLOCK.getDefaultState());
-        } else if (wz < 2) {
+        boolean lateral = Math.abs(wx) == 2;
+        if (wz == 2) {
+            if (lateral) {
+                EnumFacing f = wx < 0 ? EnumFacing.SOUTH : EnumFacing.NORTH;
+                for (int y = 65; y <= 68; y++) c.setBlockState(x, y, z, peca(Registro.ELEV_PORTA, f));
+            } else {
+                c.setBlockState(x, 68, z, peca(Registro.ELEV_LETREIRO, EnumFacing.SOUTH));
+            }
+            return;
+        }
+        if (lateral || wz == -2) {
+            EnumFacing f = wz == -2 ? EnumFacing.SOUTH : wx < 0 ? EnumFacing.EAST : EnumFacing.WEST;
+            c.setBlockState(x, 65, z, peca(Registro.ELEV_CORRIMAO, f));
+            c.setBlockState(x, 66, z, peca(wx == 2 && wz == 1 ? Registro.ELEV_PAINEL : Registro.ELEV_PAREDE, f));
+            c.setBlockState(x, 67, z, peca(Registro.ELEV_PAREDE, f));
+            c.setBlockState(x, 68, z, peca(Registro.ELEV_PAREDE, f));
+        } else {
             c.setBlockState(x, 64, z, Registro.ELEVADOR.getDefaultState());
             if (wx == 0 && wz == 0) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());
         }
+    }
+
+    private static net.minecraft.block.state.IBlockState peca(net.minecraft.block.Block b, EnumFacing f) {
+        return b.getDefaultState().withProperty(BlockHorizontal.FACING, f);
     }
 
     /** Chance por chunk de cada escrita, na ordem de Registro.PAREDES. */
@@ -144,9 +161,17 @@ public class GeradorNivelZero implements IChunkGenerator {
         Random r = sorteio(cx, cz, 2);
         Random escritas = sorteio(cx, cz, 4);
         for (int i = 0; i < CHANCES.length; i++) {
-            if (escritas.nextFloat() < CHANCES[i]) escrever(cx, cz, escritas, i);
+            if (escritas.nextFloat() < CHANCES[i] * 1.2F) escrever(cx, cz, escritas, i);
         }
         if (escritas.nextFloat() < CHANCE_SETA) escrever(cx, cz, escritas, -1);
+        // Sangue no chao: em media uma mancha a cada 6 chunks
+        if (r.nextInt(6) == 0) {
+            BlockPos mancha = new BlockPos(cx * 16 + 2 + r.nextInt(12), 65, cz * 16 + 2 + r.nextInt(12));
+            if (!parede(mancha.getX(), mancha.getZ()) && mundo.isAirBlock(mancha)
+                    && (Math.abs(mancha.getX()) > 7 || Math.abs(mancha.getZ()) > 7)) {
+                mundo.setBlockState(mancha, Registro.SANGUE.getDefaultState(), 2);
+            }
+        }
         if (r.nextInt(20) == 0) {
             BlockPos p = canto(cx, cz, r);
             if (p != null) mundo.setBlockState(p, Registro.BONECA.getStateFromMeta(r.nextInt(4)), 2);

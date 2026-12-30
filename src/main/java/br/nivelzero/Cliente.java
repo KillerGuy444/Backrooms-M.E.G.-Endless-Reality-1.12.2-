@@ -38,7 +38,7 @@ public class Cliente {
 
     @SubscribeEvent
     public static void modelos(ModelRegistryEvent e) {
-        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.LAMPADA_TETO, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM}) {
+        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.LAMPADA_TETO, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO}) {
             modelo(Item.getItemFromBlock(b));
         }
         modelo(Registro.CANO);
@@ -125,6 +125,32 @@ public class Cliente {
             mc.world.removeEntityFromWorld(ID_FIGURA);
             figura = null;
             golpe = 0;
+        }
+    }
+
+    @SubscribeEvent
+    public static void esconder(RenderGameOverlayEvent.Pre e) {
+        if (ticks <= 0) return;
+        switch (e.getType()) {
+            case HOTBAR: case HEALTH: case ARMOR: case FOOD: case EXPERIENCE: case AIR:
+                e.setCanceled(true);
+                break;
+            default:
+        }
+    }
+
+    private static MusicaNivelZero musica;
+    private static int esperaMusica;
+
+    @SubscribeEvent
+    public static void tocar(TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (e.phase != TickEvent.Phase.END || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
+        if (esperaMusica > 0) { esperaMusica--; return; }
+        esperaMusica = 40;
+        if (musica == null || !mc.getSoundHandler().isSoundPlaying(musica)) {
+            musica = new MusicaNivelZero();
+            mc.getSoundHandler().playSound(musica);
         }
     }
 

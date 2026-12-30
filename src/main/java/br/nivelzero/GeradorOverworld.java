@@ -1,7 +1,9 @@
 package br.nivelzero;
 
 import java.util.Random;
+import net.minecraft.block.BlockLeaves;
 import net.minecraft.block.material.Material;
+import net.minecraft.init.Blocks;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -18,15 +20,14 @@ public class GeradorOverworld implements IWorldGenerator {
     }
 
     /**
-     * 0 = nada, 1 = estrutura, 2 = passagem. Ha no maximo uma por regiao de 4x4 chunks (80% de chance),
-     * o que da em media 10% a cada 2 chunks e garante pelo menos 48 blocos entre elas.
+     * 0 = nada, 1 = estrutura, 2 = passagem. Exatamente uma por regiao de 5x6 chunks (30 chunks),
+     * com pelo menos 64 blocos entre elas.
      */
     private static int tipoAqui(World w, int cx, int cz) {
-        int rx = Math.floorDiv(cx, 4);
-        int rz = Math.floorDiv(cz, 4);
+        int rx = Math.floorDiv(cx, 5);
+        int rz = Math.floorDiv(cz, 6);
         Random r = sorteio(w, rx, rz);
-        if (r.nextInt(100) >= 80) return 0;
-        if (cx != rx * 4 + r.nextInt(2) || cz != rz * 4 + r.nextInt(2)) return 0;
+        if (cx != rx * 5 + r.nextInt(2) || cz != rz * 6 + r.nextInt(3)) return 0;
         return r.nextInt(4) == 0 ? 2 : 1;
     }
 
@@ -91,34 +92,92 @@ public class GeradorOverworld implements IWorldGenerator {
             return;
         }
         Random r = sorteio(w, cx, cz);
-        r.nextInt();
-        r.nextInt();
+        r.nextLong();
         BlockPos base = chao(w, cx * 16 + 16, cz * 16 + 16);
-        int tipo = r.nextInt(4);
-        int rx = tipo == 1 ? 2 : tipo == 3 ? 6 : 4;
-        int rz = tipo == 1 ? 7 : tipo == 3 ? 6 : 4;
+        switch (r.nextInt(7)) {
+            case 0: sala(w, base, r, 2, 2, 3, 0); break;   // pequena
+            case 1: sala(w, base, r, 4, 4, 3, 0); break;   // media
+            case 2: sala(w, base, r, 6, 6, 4, 0); break;   // grande, com pilares
+            case 3: sala(w, base, r, 4, 4, 3, 35); break;  // quebrada
+            case 4: sala(w, base, r, 2, 7, 3, 0); break;   // corredor
+            case 5: labirinto(w, base); break;
+            default: arvore(w, base, r); break;
+        }
+        w.setBlockState(base, Registro.PORTAL.getDefaultState(), 2);
+    }
+
+    private static void por(World w, BlockPos p, net.minecraft.block.Block b) {
+        w.setBlockState(p, b.getDefaultState(), 2);
+    }
+
+    /** dano = porcentagem de blocos que desabaram. */
+    private void sala(World w, BlockPos base, Random r, int rx, int rz, int altura, int dano) {
         for (int x = -rx; x <= rx; x++) {
             for (int z = -rz; z <= rz; z++) {
-                w.setBlockState(base.add(x, 0, z), Registro.CARPETE.getDefaultState(), 2);
+                por(w, base.add(x, 0, z), Registro.CARPETE);
                 boolean borda = Math.abs(x) == rx || Math.abs(z) == rz;
                 boolean porta = z == rz && Math.abs(x) <= 1;
-                boolean parede = false;
-                if (tipo == 0) parede = borda && !porta;                                    // sala fechada
-                if (tipo == 1) parede = Math.abs(x) == rx;                                  // corredor
-                if (tipo == 2) parede = (x == -rx || z == -rz) || (x % 4 == 0 && z % 4 == 0); // ruina em L com pilares
-                if (tipo == 3) parede = (borda && !porta) || (x == -2 && z < 3) || (x == 2 && z > -3); // labirinto
-                if (x == 0 && z == 0) parede = false;
-                int altura = tipo == 2 ? 1 + r.nextInt(4) : 3;
-                for (int y = 1; y <= 4; y++) {
-                    if (parede && y <= altura) w.setBlockState(base.add(x, y, z), Registro.PAPEL.getDefaultState(), 2);
+                boolean corredor = rz > rx; // corredor: pontas abertas
+                boolean parede = corredor ? Math.abs(x) == rx : borda && !porta;
+                if (rx == 6 && Math.abs(x) == 3 && Math.abs(z) == 3) parede = true;
+                for (int y = 1; y <= altura; y++) {
+                    if (parede && r.nextInt(100) >= dano * y / 2) por(w, base.add(x, y, z), Registro.PAPEL);
                     else w.setBlockToAir(base.add(x, y, z));
                 }
-                if (tipo != 2 && r.nextInt(tipo == 1 ? 12 : 5) != 0) {
-                    w.setBlockState(base.add(x, 4, z), Registro.PAPEL.getDefaultState(), 2);
+                if (r.nextInt(100) >= dano * 2) por(w, base.add(x, altura + 1, z), Registro.PAPEL);
+                else w.setBlockToAir(base.add(x, altura + 1, z));
+            }
+        }
+        if (dano == 0) por(w, base.add(1, altura + 1, 0), Registro.LAMPADA);
+    }
+
+    /** Tres aneis de paredes com aberturas em lados diferentes, ceu aberto. */
+    private void labirinto(World w, BlockPos base) {
+        for (int x = -6; x <= 6; x++) {
+            for (int z = -6; z <= 6; z++) {
+                por(w, base.add(x, 0, z), Registro.CARPETE);
+                int anel = Math.max(Math.abs(x), Math.abs(z));
+                boolean parede = anel == 6 || anel == 4 || anel == 2;
+                if ((x == 0 && z == 6) || (x == 0 && z == -4) || (x == 2 && z == 0)) parede = false;
+                for (int y = 1; y <= 4; y++) {
+                    if (parede && y <= 3) por(w, base.add(x, y, z), Registro.PAPEL);
+                    else w.setBlockToAir(base.add(x, y, z));
                 }
             }
         }
-        w.setBlockState(base.add(1, 4, 0), Registro.LAMPADA.getDefaultState(), 2);
-        w.setBlockState(base, Registro.PORTAL.getDefaultState(), 2);
+    }
+
+    /** Uma sala escondida dentro de uma arvore gigante. */
+    private void arvore(World w, BlockPos base, Random r) {
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                for (int y = 1; y <= 10; y++) {
+                    double d = x * x + z * z + (y - 5) * (y - 5) * 1.3;
+                    boolean dentro = Math.abs(x) <= 2 && Math.abs(z) <= 2 && y <= 3;
+                    boolean entrada = Math.abs(x) <= 1 && z > 0 && y <= 2;
+                    if (dentro || entrada) w.setBlockToAir(base.add(x, y, z));
+                    else if (d <= 30 && r.nextInt(10) != 0) {
+                        w.setBlockState(base.add(x, y, z), Blocks.LEAVES.getDefaultState().withProperty(BlockLeaves.DECAYABLE, false), 2);
+                    }
+                }
+            }
+        }
+        for (int x = -3; x <= 3; x++) {
+            for (int z = -3; z <= 3; z++) {
+                if (Math.abs(x) <= 2 && Math.abs(z) <= 2) {
+                    por(w, base.add(x, 0, z), Registro.CARPETE);
+                    por(w, base.add(x, 4, z), Registro.PAPEL);
+                }
+                boolean borda = Math.max(Math.abs(x), Math.abs(z)) == 3;
+                boolean porta = z == 3 && Math.abs(x) <= 1;
+                if (borda && !porta) {
+                    for (int y = 1; y <= 3; y++) {
+                        por(w, base.add(x, y, z), Math.abs(x) == 3 && Math.abs(z) == 3 ? Blocks.LOG : Registro.PAPEL);
+                    }
+                }
+            }
+        }
+        for (int y = 5; y <= 9; y++) por(w, base.add(0, y, 0), Blocks.LOG);
+        por(w, base.add(1, 4, 0), Registro.LAMPADA);
     }
 }

@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import net.minecraft.block.BlockHorizontal;
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -106,9 +108,45 @@ public class GeradorNivelZero implements IChunkGenerator {
         }
     }
 
+    /** Chance por chunk de cada escrita, na ordem de Registro.PAREDES. */
+    private static final float[] CHANCES = {0.10F / 8, 0.05F / 8, 0.01F / 8, 0.015F / 8, 0.005F / 8, 0.001F / 8, 0.001F / 8, 0.0001F / 12};
+    private static final float CHANCE_SETA = 0.10F / 8;
+
+    /** Cola um desenho numa parede do chunk. tipo -1 = seta para X=0 Z=0. */
+    private void escrever(int cx, int cz, Random r, int tipo) {
+        boolean largo = tipo >= 0;
+        for (int tentativa = 0; tentativa < 80; tentativa++) {
+            BlockPos p = new BlockPos(cx * 16 + 2 + r.nextInt(12), 66, cz * 16 + 2 + r.nextInt(12));
+            EnumFacing f = EnumFacing.byHorizontalIndex(r.nextInt(4));
+            EnumFacing direita = f.getOpposite().rotateY();
+            if (!livreComParede(p, f) || (largo && !livreComParede(p.offset(direita), f))) continue;
+            int indice = tipo;
+            if (tipo < 0) {
+                BlockPos d = new BlockPos(0, 0, 0).offset(direita);
+                double lado = -p.getX() * d.getX() - p.getZ() * d.getZ();
+                BlockPos frente = new BlockPos(0, 0, 0).offset(f.getOpposite());
+                double adiante = -p.getX() * frente.getX() - p.getZ() * frente.getZ();
+                if (Math.abs(lado) >= 8) indice = lado > 0 ? 8 : 9; // direita ou esquerda
+                else indice = adiante > 0 ? 10 : 11;                // em frente ou para tras
+            }
+            mundo.setBlockState(p, Registro.PAREDES[indice].getDefaultState().withProperty(BlockHorizontal.FACING, f), 2);
+            return;
+        }
+    }
+
+    private boolean livreComParede(BlockPos p, EnumFacing f) {
+        BlockPos atras = p.offset(f.getOpposite());
+        return !parede(p.getX(), p.getZ()) && parede(atras.getX(), atras.getZ()) && mundo.isAirBlock(p);
+    }
+
     @Override
     public void populate(int cx, int cz) {
         Random r = sorteio(cx, cz, 2);
+        Random escritas = sorteio(cx, cz, 4);
+        for (int i = 0; i < CHANCES.length; i++) {
+            if (escritas.nextFloat() < CHANCES[i]) escrever(cx, cz, escritas, i);
+        }
+        if (escritas.nextFloat() < CHANCE_SETA) escrever(cx, cz, escritas, -1);
         if (r.nextInt(20) == 0) {
             BlockPos p = canto(cx, cz, r);
             if (p != null) mundo.setBlockState(p, Registro.BONECA.getStateFromMeta(r.nextInt(4)), 2);

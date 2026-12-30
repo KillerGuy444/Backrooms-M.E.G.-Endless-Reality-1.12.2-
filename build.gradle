@@ -3,7 +3,7 @@ plugins {
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
 }
 group = 'br.nivelzero'
-version = '1.5.0'
+version = '1.6.0'
 base { archivesName = 'nivelzero' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(8) } }
 minecraft { mcVersion = '1.12.2' }

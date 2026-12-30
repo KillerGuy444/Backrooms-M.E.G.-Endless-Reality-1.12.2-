@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraft.util.ResourceLocation;
 
-@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "1.5.0", acceptedMinecraftVersions = "[1.12.2]")
+@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "1.6.0", acceptedMinecraftVersions = "[1.12.2]")
 public class NivelZero {
     public static final String ID = "nivelzero";
     public static final int DIM = 144;

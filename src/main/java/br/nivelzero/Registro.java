@@ -25,6 +25,9 @@ public class Registro {
     public static final Block LAMPADA_TETO = new BlocoLampada("lampada_teto", 0.0F);
     public static final Block BONECA = new BlocoBoneca();
     public static final Block PASSAGEM = new BlocoPassagem();
+    public static final BlocoParede[] PAREDES = {new BlocoParede("msg_see"), new BlocoParede("msg_died"), new BlocoParede("msg_real"), new BlocoParede("msg_who"), new BlocoParede("msg_reality"), new BlocoParede("msg_ssam"), new BlocoParede("msg_yuriosu"), new BlocoParede("msg_jerry"), new BlocoParede("seta_direita"), new BlocoParede("seta_esquerda"), new BlocoParede("seta_cima"), new BlocoParede("seta_baixo")};
+    public static final Item FIO = new ItemFio();
+    public static final Item GARRA = new ItemGarra();
     public static final Item CANO = new ItemCano();
     public static final Item CARNE = new ItemCarne();
     public static final Item CORACAO = new ItemCoracao();
@@ -51,12 +54,13 @@ public class Registro {
     @SubscribeEvent
     public static void blocos(RegistryEvent.Register<Block> e) {
         e.getRegistry().registerAll(BLOCOS);
+        e.getRegistry().registerAll(PAREDES);
     }
 
     @SubscribeEvent
     public static void itens(RegistryEvent.Register<Item> e) {
         for (Block b : BLOCOS) e.getRegistry().register(new ItemBlock(b).setRegistryName(b.getRegistryName()));
-        e.getRegistry().registerAll(CANO, CARNE, CORACAO);
+        e.getRegistry().registerAll(CANO, CARNE, CORACAO, FIO, GARRA);
     }
 
     @SubscribeEvent

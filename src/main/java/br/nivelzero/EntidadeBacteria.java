@@ -74,6 +74,7 @@ public class EntidadeBacteria extends EntityMob {
     @Override
     protected void dropFewItems(boolean atingido, int saque) {
         dropItem(Registro.CORACAO, 1);
+        if (rand.nextBoolean()) dropItem(Registro.FIO, 1);
     }
 
     @Override public float getBlockPathWeight(BlockPos p) { return 0.0F; }

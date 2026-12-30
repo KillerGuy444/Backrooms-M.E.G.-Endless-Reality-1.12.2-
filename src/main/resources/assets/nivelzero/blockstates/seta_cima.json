@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nivelzero:seta_cima",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "nivelzero:seta_cima",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nivelzero:seta_cima",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nivelzero:seta_cima",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nivelzero:msg_reality",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "nivelzero:msg_reality",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nivelzero:msg_reality",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nivelzero:msg_reality",
+      "y": 270
+    }
+  }
+}

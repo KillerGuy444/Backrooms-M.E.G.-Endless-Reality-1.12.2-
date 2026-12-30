@@ -20,7 +20,7 @@ import net.minecraft.world.World;
 public class ItemCano extends Item {
     public ItemCano() {
         setRegistryName(NivelZero.ID, "pedaco_de_cano");
-        setUnlocalizedName(NivelZero.ID + ".pedaco_de_cano");
+        setTranslationKey(NivelZero.ID + ".pedaco_de_cano");
         setCreativeTab(CreativeTabs.COMBAT);
         setMaxStackSize(1);
         setMaxDamage(131);

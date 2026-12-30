@@ -1,0 +1,13 @@
+tile.nivelzero.carpete_umido.name=Carpete Úmido
+tile.nivelzero.papel_amarelo.name=Papel de Parede Amarelo
+tile.nivelzero.papel_descascado.name=Papel Descascado
+tile.nivelzero.placa_teto.name=Placa de Teto
+tile.nivelzero.lampada_fluorescente.name=Lâmpada Fluorescente
+tile.nivelzero.boneca_louise.name=Boneca da Louise
+item.nivelzero.pedaco_de_cano.name=Pedaço de Cano
+entity.nivelzero.vermezinho.name=Vermezinho
+nivelzero.aviso=Aviso: este lugar aborda violência familiar, luto e vergonha. As cenas podem ser desligadas na configuração do mod. Para sair: /backrooms sair
+nivelzero.louise.pai="Foi culpa sua."
+nivelzero.louise.boneca="Não foi sua culpa."
+nivelzero.julius.mae="Julius...?"
+subtitles.nivelzero.sussurro=Algo sussurra baixinho

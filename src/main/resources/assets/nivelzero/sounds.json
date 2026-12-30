@@ -1,0 +1,45 @@
+{
+  "zumbido": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:zumbido"
+    ]
+  },
+  "guincho": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:guincho"
+    ]
+  },
+  "estalo": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:estalo"
+    ]
+  },
+  "rastejo": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:rastejo"
+    ]
+  },
+  "mordida": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:mordida"
+    ]
+  },
+  "tinido": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:tinido"
+    ]
+  },
+  "sussurro": {
+    "category": "block",
+    "subtitle": "subtitles.nivelzero.sussurro",
+    "sounds": [
+      "nivelzero:sussurro"
+    ]
+  }
+}

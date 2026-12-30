@@ -1,0 +1,73 @@
+package br.nivelzero;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.material.Material;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.world.biome.Biome;
+import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.registry.EntityEntry;
+import net.minecraftforge.fml.common.registry.EntityEntryBuilder;
+
+@Mod.EventBusSubscriber(modid = NivelZero.ID)
+public class Registro {
+    public static final Block CARPETE = new BlocoBase("carpete_umido", Material.CLOTH, SoundType.CLOTH);
+    public static final Block PAPEL = new BlocoBase("papel_amarelo", Material.WOOD, SoundType.WOOD);
+    public static final Block DESCASCADO = new BlocoBase("papel_descascado", Material.WOOD, SoundType.WOOD);
+    public static final Block TETO = new BlocoBase("placa_teto", Material.ROCK, SoundType.STONE).setBlockUnbreakable();
+    public static final Block LAMPADA = new BlocoLampada();
+    public static final Block BONECA = new BlocoBoneca();
+    public static final Item CANO = new ItemCano();
+    public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, DESCASCADO, TETO, LAMPADA, BONECA};
+
+    public static final SoundEvent SUSSURRO = som("sussurro");
+    public static final SoundEvent ZUMBIDO = som("zumbido");
+    public static final SoundEvent GUINCHO = som("guincho");
+    public static final SoundEvent ESTALO = som("estalo");
+    public static final SoundEvent RASTEJO = som("rastejo");
+    public static final SoundEvent MORDIDA = som("mordida");
+    public static final SoundEvent TINIDO = som("tinido");
+
+    private static SoundEvent som(String n) {
+        ResourceLocation r = new ResourceLocation(NivelZero.ID, n);
+        return new SoundEvent(r).setRegistryName(r);
+    }
+
+    @SubscribeEvent
+    public static void blocos(RegistryEvent.Register<Block> e) {
+        e.getRegistry().registerAll(BLOCOS);
+    }
+
+    @SubscribeEvent
+    public static void itens(RegistryEvent.Register<Item> e) {
+        for (Block b : BLOCOS) e.getRegistry().register(new ItemBlock(b).setRegistryName(b.getRegistryName()));
+        e.getRegistry().register(CANO);
+    }
+
+    @SubscribeEvent
+    public static void sons(RegistryEvent.Register<SoundEvent> e) {
+        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO);
+    }
+
+    @SubscribeEvent
+    public static void biomas(RegistryEvent.Register<Biome> e) {
+        e.getRegistry().register(BIOMA);
+    }
+
+    @SubscribeEvent
+    public static void entidades(RegistryEvent.Register<EntityEntry> e) {
+        e.getRegistry().register(EntityEntryBuilder.create()
+                .entity(EntidadeVermezinho.class)
+                .id(new ResourceLocation(NivelZero.ID, "vermezinho"), 0)
+                .name("nivelzero.vermezinho")
+                .tracker(64, 3, true)
+                .egg(0x9C6B6E, 0x3D0A0E)
+                .build());
+    }
+}

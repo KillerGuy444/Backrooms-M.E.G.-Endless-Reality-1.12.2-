@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nivelzero:boneca_louise",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "nivelzero:boneca_louise",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nivelzero:boneca_louise",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nivelzero:boneca_louise",
+      "y": 270
+    }
+  }
+}

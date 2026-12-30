@@ -28,6 +28,7 @@ public class Viagem {
         int dim = d.getInteger("nz_voltaDim");
         final BlockPos destino = d.hasKey("nz_voltaPos") ? BlockPos.fromLong(d.getLong("nz_voltaPos"))
                 : p.getServer().getWorld(dim).getSpawnPoint();
+        d.setBoolean("nz_sobre", true); // nao reentra sem sair do carpete antes
         p.changeDimension(dim, (ITeleporter) (w, e, yaw) -> e.moveToBlockPosAndAngles(destino, yaw, 0));
     }
 }

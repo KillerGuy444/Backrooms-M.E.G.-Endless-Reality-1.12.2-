@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraft.util.ResourceLocation;
 
-@Mod(modid = NivelZero.ID, name = "Backrooms: Nivel 0", version = "1.0.0", acceptedMinecraftVersions = "[1.12.2]")
+@Mod(modid = NivelZero.ID, name = "Backrooms: Nivel 0", version = "1.1.0", acceptedMinecraftVersions = "[1.12.2]")
 public class NivelZero {
     public static final String ID = "nivelzero";
     public static final int DIM = 144;
@@ -23,6 +23,14 @@ public class NivelZero {
     public static class Opcoes {
         @Config.Comment("Desligue para esconder as cenas de trauma (a nausea continua).")
         public static boolean cenasDeTrauma = true;
+
+        @Config.Comment("Entradas no Overworld: a cada quantos chunks se faz um sorteio.")
+        @Config.RangeInt(min = 1, max = 1000)
+        public static int entradaChunks = 15;
+
+        @Config.Comment("Entradas no Overworld: chance (%) em cada sorteio. Use 100 para testar.")
+        @Config.RangeInt(min = 0, max = 100)
+        public static int entradaChance = 5;
     }
 
     @Mod.EventHandler
@@ -31,6 +39,7 @@ public class NivelZero {
         DimensionManager.registerDimension(DIM, TIPO);
         REDE = NetworkRegistry.INSTANCE.newSimpleChannel(ID);
         REDE.registerMessage(PacoteIlusao.Receptor.class, PacoteIlusao.class, 0, Side.CLIENT);
+        GameRegistry.registerWorldGenerator(new GeradorOverworld(), 10);
         GameRegistry.registerTileEntity(TileBoneca.class, new ResourceLocation(ID, "boneca"));
     }
 

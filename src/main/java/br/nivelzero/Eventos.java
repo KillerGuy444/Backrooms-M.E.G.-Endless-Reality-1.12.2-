@@ -25,7 +25,7 @@ public class Eventos {
         if (e.getEntityLiving() instanceof EntidadeVermezinho) {
             e.setAmount(e.getAmount() * 2.2F);
         } else if (e.getEntityLiving() instanceof EntityPlayer && Ilusoes.ativa((EntityPlayer) e.getEntityLiving())) {
-            Ilusoes.encerrar((EntityPlayer) e.getEntityLiving(), false);
+            Ilusoes.encerrar((EntityPlayer) e.getEntityLiving());
             e.setAmount(1.0F);
         }
     }
@@ -35,6 +35,23 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
+        NBTTagCompound d = p.getEntityData();
+        net.minecraft.block.Block chao = p.world.getBlockState(new BlockPos(p.posX, p.posY - 0.5, p.posZ)).getBlock();
+        boolean sobre = chao == Registro.PORTAL;
+        if (sobre && !d.getBoolean("nz_sobre")) d.setBoolean("nz_atravessar", true);
+        d.setBoolean("nz_sobre", sobre);
+        if (chao == Registro.ELEVADOR && p.dimension == NivelZero.DIM) {
+            int t = d.getInteger("nz_elevador") + 1;
+            d.setInteger("nz_elevador", t);
+            if (t == 1) p.world.playSound(null, p.getPosition(), Registro.SINO, net.minecraft.util.SoundCategory.BLOCKS, 1.0F, 1.0F);
+            if (t >= 40) {
+                d.setInteger("nz_elevador", 0);
+                Viagem.sair(p);
+                return;
+            }
+        } else {
+            d.setInteger("nz_elevador", 0);
+        }
         if (p.getEntityData().getBoolean("nz_atravessar")) {
             p.getEntityData().removeTag("nz_atravessar");
             Viagem.entrar(p);

@@ -9,6 +9,5 @@ public class BiomaNivelZero extends Biome {
         spawnableCreatureList.clear();
         spawnableWaterCreatureList.clear();
         spawnableCaveCreatureList.clear();
-        spawnableMonsterList.add(new Biome.SpawnListEntry(EntidadeVermezinho.class, 10, 1, 1));
     }
 }

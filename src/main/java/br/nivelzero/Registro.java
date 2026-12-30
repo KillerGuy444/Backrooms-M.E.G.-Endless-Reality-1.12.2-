@@ -18,13 +18,14 @@ import net.minecraftforge.fml.common.registry.EntityEntryBuilder;
 public class Registro {
     public static final Block CARPETE = new BlocoBase("carpete_umido", Material.CLOTH, SoundType.CLOTH);
     public static final Block PAPEL = new BlocoBase("papel_amarelo", Material.WOOD, SoundType.WOOD);
-    public static final Block DESCASCADO = new BlocoBase("papel_descascado", Material.WOOD, SoundType.WOOD);
+    public static final Block ELEVADOR = new BlocoBase("piso_elevador", Material.IRON, SoundType.METAL).setBlockUnbreakable();
+    public static final Block PORTAL = new BlocoBase("carpete_instavel", Material.CLOTH, SoundType.CLOTH);
     public static final Block TETO = new BlocoBase("placa_teto", Material.ROCK, SoundType.STONE).setBlockUnbreakable();
     public static final Block LAMPADA = new BlocoLampada();
     public static final Block BONECA = new BlocoBoneca();
     public static final Item CANO = new ItemCano();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
-    private static final Block[] BLOCOS = {CARPETE, PAPEL, DESCASCADO, TETO, LAMPADA, BONECA};
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, BONECA, ELEVADOR, PORTAL};
 
     public static final SoundEvent SUSSURRO = som("sussurro");
     public static final SoundEvent ZUMBIDO = som("zumbido");
@@ -33,6 +34,8 @@ public class Registro {
     public static final SoundEvent RASTEJO = som("rastejo");
     public static final SoundEvent MORDIDA = som("mordida");
     public static final SoundEvent TINIDO = som("tinido");
+    public static final SoundEvent GRITO = som("grito");
+    public static final SoundEvent SINO = som("sino");
 
     private static SoundEvent som(String n) {
         ResourceLocation r = new ResourceLocation(NivelZero.ID, n);
@@ -52,7 +55,7 @@ public class Registro {
 
     @SubscribeEvent
     public static void sons(RegistryEvent.Register<SoundEvent> e) {
-        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO);
+        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO);
     }
 
     @SubscribeEvent

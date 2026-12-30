@@ -7,7 +7,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
-import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -52,8 +51,7 @@ public class ItemCano extends Item {
     public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand mao) {
         ItemStack s = p.getHeldItem(mao);
         if (!w.isRemote && Ilusoes.ativa(p) && !p.getCooldownTracker().hasCooldown(this)) {
-            Ilusoes.encerrar(p, false);
-            p.removePotionEffect(MobEffects.NAUSEA);
+            Ilusoes.encerrar(p);
             w.playSound(null, p.getPosition(), Registro.TINIDO, SoundCategory.PLAYERS, 1.0F, 1.0F);
             for (EntidadeVermezinho v : w.getEntitiesWithinAABB(EntidadeVermezinho.class, p.getEntityBoundingBox().grow(4))) {
                 v.atordoar(40);

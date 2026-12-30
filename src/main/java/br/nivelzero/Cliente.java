@@ -5,6 +5,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.monster.EntityMob;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.Item;
 import net.minecraft.util.SoundCategory;
@@ -23,10 +26,11 @@ public class Cliente {
     private static int ticks;
     private static int tipo;
     private static int idade;
+    private static int golpe;
 
     public static void receber(final int t, final int novoTipo) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
-            if (ticks <= 0) idade = 0;
+            if (ticks <= 0) { idade = 0; golpe = 0; }
             ticks = t;
             tipo = novoTipo;
         });
@@ -34,11 +38,13 @@ public class Cliente {
 
     @SubscribeEvent
     public static void modelos(ModelRegistryEvent e) {
-        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.DESCASCADO, Registro.TETO, Registro.LAMPADA, Registro.BONECA}) {
+        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL}) {
             modelo(Item.getItemFromBlock(b));
         }
         modelo(Registro.CANO);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeVermezinho.class, RenderVermezinho::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntidadePai.class, m -> new RenderFigura<EntidadePai>(m, "pai", 1.25F));
+        RenderingRegistry.registerEntityRenderingHandler(EntidadeMae.class, m -> new RenderFigura<EntidadeMae>(m, "mae", 1.05F));
     }
 
     private static void modelo(Item i) {
@@ -53,20 +59,67 @@ public class Cliente {
         }
     }
 
+    private static EntityMob figura;
+    private static final int ID_FIGURA = -73001;
+
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
         Minecraft mc = Minecraft.getMinecraft();
         if (e.phase != TickEvent.Phase.END || mc.isGamePaused()) return;
-        if (mc.player == null) { ticks = 0; return; }
-        if (ticks <= 0) return;
+        if (mc.player == null || mc.world == null) { ticks = 0; figura = null; return; }
+        if (mc.player.getHealth() <= 0) ticks = 0;
+        if (ticks <= 0) { remover(mc); return; }
         ticks--;
         idade++;
+        if (figura == null || figura.world != mc.world) aparecer(mc);
+        double dx = figura.posX - mc.player.posX;
+        double dz = figura.posZ - mc.player.posZ;
+        double dist = Math.sqrt(dx * dx + dz * dz);
+        if (tipo == 0 && dist > 1.4) {
+            // o pai avanca devagar
+            figura.setPosition(figura.posX - dx / dist * 0.06, mc.player.posY, figura.posZ - dz / dist * 0.06);
+        }
+        float giro = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90F;
+        figura.rotationYaw = figura.rotationYawHead = figura.renderYawOffset = giro + 180F;
+        // camera presa em quem apareceu
+        double altura = figura.posY + figura.getEyeHeight() - (mc.player.posY + mc.player.getEyeHeight());
+        mc.player.rotationYaw = giro;
+        mc.player.rotationPitch = (float) -(Math.atan2(altura, Math.max(dist, 0.5)) * 180 / Math.PI);
         if (tipo == 0) {
-            if (idade == 30) mc.player.playSound(SoundEvents.BLOCK_WOODEN_DOOR_CLOSE, 1.0F, 0.6F);
-            if (idade == 100) mc.player.playSound(SoundEvents.BLOCK_GLASS_BREAK, 0.8F, 0.7F);
+            if (idade == 5) mc.player.playSound(SoundEvents.BLOCK_WOODEN_DOOR_CLOSE, 1.0F, 0.6F);
+            if (idade > 40 && idade % 25 == 0) {
+                figura.swingArm(EnumHand.MAIN_HAND);
+                mc.player.playSound(SoundEvents.ENTITY_PLAYER_HURT, 1.0F, 0.8F);
+                golpe = 8;
+            }
+            if (idade == 120) mc.player.playSound(SoundEvents.BLOCK_GLASS_BREAK, 0.8F, 0.7F);
         } else {
-            if (idade == 50) mc.player.playSound(SoundEvents.BLOCK_WOODEN_DOOR_OPEN, 1.0F, 0.7F);
+            if (idade == 2) mc.player.playSound(SoundEvents.BLOCK_WOODEN_DOOR_OPEN, 1.0F, 0.7F);
+            if (idade == 40) mc.player.playSound(Registro.GRITO, 1.0F, 1.0F);
             if (idade > 60 && idade % 12 == 0) mc.player.playSound(SoundEvents.BLOCK_NOTE_BASEDRUM, 1.0F, 0.5F);
+        }
+        if (golpe > 0) golpe--;
+    }
+
+    private static void aparecer(Minecraft mc) {
+        figura = tipo == 0 ? new EntidadePai(mc.world) : new EntidadeMae(mc.world);
+        double rad = mc.player.rotationYaw * Math.PI / 180;
+        double alcance = tipo == 0 ? 4.0 : 3.0;
+        double livre = 1.2;
+        for (double d = 1.2; d <= alcance; d += 0.4) {
+            BlockPos b = new BlockPos(mc.player.posX - Math.sin(rad) * d, mc.player.posY + 0.5, mc.player.posZ + Math.cos(rad) * d);
+            if (!mc.world.isAirBlock(b) || !mc.world.isAirBlock(b.up())) break;
+            livre = d;
+        }
+        figura.setPosition(mc.player.posX - Math.sin(rad) * livre, mc.player.posY, mc.player.posZ + Math.cos(rad) * livre);
+        mc.world.addEntityToWorld(ID_FIGURA, figura);
+    }
+
+    private static void remover(Minecraft mc) {
+        if (figura != null) {
+            mc.world.removeEntityFromWorld(ID_FIGURA);
+            figura = null;
+            golpe = 0;
         }
     }
 
@@ -75,44 +128,16 @@ public class Cliente {
         if (ticks <= 0 || e.getType() != RenderGameOverlayEvent.ElementType.ALL) return;
         int w = e.getResolution().getScaledWidth();
         int h = e.getResolution().getScaledHeight();
-        int cx = w / 2;
-        int tremor = idade % 4 < 2 ? 1 : -1;
-        Gui.drawRect(0, 0, w, h, 0xEE0B0908);
+        // faixas de "lembranca" em cima e embaixo, sem tapar a figura
+        Gui.drawRect(0, 0, w, h / 8, 0xFF000000);
+        Gui.drawRect(0, h - h / 8, w, h, 0xFF000000);
+        Gui.drawRect(0, h / 8, w, h - h / 8, tipo == 0 ? 0x33300000 : 0x22101830);
+        if (golpe > 0) Gui.drawRect(0, 0, w, h, golpe > 5 ? 0xCC000000 : 0x66800000);
+        int y = h - h / 8 - 16;
         if (tipo == 0) {
-            // Cozinha apagada: sombra que cresce, mesa e cadeira vazia. Nenhuma agressao e mostrada.
-            int altura = Math.min(h - 40, 40 + idade);
-            Gui.drawRect(cx - 30 + tremor, h - altura, cx + 30 + tremor, h, 0xFF000000);
-            Gui.drawRect(cx - 16 + tremor, h - altura - 24, cx + 16 + tremor, h - altura, 0xFF000000);
-            Gui.drawRect(cx - 110, h - 70, cx - 40, h - 62, 0xFF4A3525);
-            Gui.drawRect(cx - 104, h - 62, cx - 98, h - 20, 0xFF4A3525);
-            Gui.drawRect(cx - 52, h - 62, cx - 46, h - 20, 0xFF4A3525);
-            Gui.drawRect(cx + 70, h - 90, cx + 76, h - 20, 0xFF3A2A1E);
-            Gui.drawRect(cx + 70, h - 52, cx + 104, h - 46, 0xFF3A2A1E);
-            if (ticks < 50) {
-                Gui.drawRect(cx - 82, h - 34, cx - 66, h - 14, 0xFFC9788A);
-                Gui.drawRect(cx - 80, h - 48, cx - 68, h - 34, 0xFFD9C3A0);
-                texto("nivelzero.louise.boneca", cx, h / 3, 0xFFD0DA);
-            } else {
-                if (idade % 40 < 3) Gui.drawRect(0, 0, w, h, 0xFF000000);
-                if (idade > 40) texto("nivelzero.louise.pai", cx + tremor * 2, h / 4, 0xAA3333);
-            }
-        } else {
-            // Quarto escuro: o monitor esta de costas; so existe a luz. Depois a porta abre.
-            Gui.drawRect(cx - 120, h - 90, cx - 56, h - 46, 0x55FFFFFF);
-            Gui.drawRect(cx - 112, h - 86, cx - 64, h - 52, 0xFF202226);
-            Gui.drawRect(cx - 92, h - 52, cx - 84, h - 34, 0xFF202226);
-            int fresta = Math.max(0, Math.min(50, (idade - 50) * 2));
-            Gui.drawRect(cx + 30, h - 160, cx + 30 + fresta, h - 20, 0xFFE8D9A0);
-            if (fresta >= 40) {
-                Gui.drawRect(cx + 44, h - 120, cx + 66, h - 20, 0xFF000000);
-                Gui.drawRect(cx + 48, h - 140, cx + 62, h - 120, 0xFF000000);
-                texto("nivelzero.julius.mae", cx, h / 4, 0xEEEEEE);
-            }
-            if (idade > 100) {
-                for (int i = 1; i <= 2; i++) {
-                    Gui.drawRect(cx + 30 + i * 80, h - 150, cx + 60 + i * 80, h - 20, 0x66E8D9A0);
-                }
-            }
+            texto(ticks < 60 ? "nivelzero.louise.boneca" : idade < 100 ? "nivelzero.louise.pai" : "nivelzero.louise.pai2", w / 2, y, 0xFFFFFF);
+        } else if (idade >= 40) {
+            texto(idade < 100 ? "nivelzero.julius.mae" : "nivelzero.julius.mae2", w / 2, y, 0xFFFFFF);
         }
     }
 

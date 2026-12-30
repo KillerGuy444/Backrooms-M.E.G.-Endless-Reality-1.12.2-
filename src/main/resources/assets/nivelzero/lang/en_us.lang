@@ -1,13 +1,16 @@
 tile.nivelzero.carpete_umido.name=Damp Carpet
 tile.nivelzero.papel_amarelo.name=Yellow Wallpaper
-tile.nivelzero.papel_descascado.name=Peeling Wallpaper
 tile.nivelzero.placa_teto.name=Ceiling Tile
 tile.nivelzero.lampada_fluorescente.name=Fluorescent Light
 tile.nivelzero.boneca_louise.name=Louise's Doll
 item.nivelzero.pedaco_de_cano.name=Pipe Piece
 entity.nivelzero.vermezinho.name=Vermezinho
-nivelzero.aviso=Warning: this place deals with family violence, grief and shame. Scenes can be turned off in the config. To leave: /backrooms sair
-nivelzero.louise.pai="It was your fault."
+nivelzero.aviso=Warning: this place deals with family violence, grief and shame. To leave, find the elevator at X=0, Z=0.
+nivelzero.louise.pai=ELLIOT: "It is your fault!"
 nivelzero.louise.boneca="It was not your fault."
-nivelzero.julius.mae="Julius...?"
+nivelzero.julius.mae=MOM: "JULIUS! WHAT IS THIS?!"
 subtitles.nivelzero.sussurro=Something whispers softly
+tile.nivelzero.piso_elevador.name=Elevator Floor
+tile.nivelzero.carpete_instavel.name=Unstable Carpet
+nivelzero.louise.pai2=ELLIOT: "She died because of you!"
+nivelzero.julius.mae2=MOM: "Shame on you!"

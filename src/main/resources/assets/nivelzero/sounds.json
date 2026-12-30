@@ -41,5 +41,17 @@
     "sounds": [
       "nivelzero:sussurro"
     ]
+  },
+  "grito": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:grito"
+    ]
+  },
+  "sino": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:sino"
+    ]
   }
 }

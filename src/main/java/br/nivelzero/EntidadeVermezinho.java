@@ -52,7 +52,7 @@ public class EntidadeVermezinho extends EntityMob {
             return;
         }
         EntityPlayer p = world.getClosestPlayer(posX, posY, posZ, 32, false);
-        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Ilusoes.protegido(p)) {
+        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Viagem.noElevador(p.posX, p.posZ) || Ilusoes.protegido(p)) {
             setAttackTarget(null);
             return;
         }

@@ -33,8 +33,7 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
-        if (p.dimension == NivelZero.DIM && p.ticksExisted % 400 == 0) povoar(p);
-        if (p.dimension == NivelZero.DIM && p.ticksExisted % 800 == 0 && p.getRNG().nextBoolean()) povoarBacteria(p);
+        if (p.dimension == NivelZero.DIM && p.ticksExisted % 40 == 0) povoar(p);
         NBTTagCompound d = p.getEntityData();
         net.minecraft.block.Block chao = p.world.getBlockState(new BlockPos(p.posX, p.posY - 0.5, p.posZ)).getBlock();
         boolean sobre = chao == Registro.PORTAL
@@ -59,31 +58,59 @@ public class Eventos {
         }
     }
 
-    /** Mantem ate 3 vermes perto do jogador, em vez de acumular pelo mapa inteiro. */
+    private static final java.util.Map<Long, Long> SORTEADOS = new java.util.HashMap<>();
+    private static final long ESPERA = 6000; // um chunk so e sorteado de novo depois de 5 minutos
+
+    /** Cada chunk perto do jogador: Vermezinho 65% a cada 6 chunks, Bacteria 35% a cada 10. */
     private static void povoar(EntityPlayerMP p) {
         if (p.world.getDifficulty() == net.minecraft.world.EnumDifficulty.PEACEFUL) return;
-        if (p.world.getEntitiesWithinAABB(EntidadeVermezinho.class, p.getEntityBoundingBox().grow(48)).size() >= 3) return;
-        for (int i = 0; i < 1; i++) {
-            double ang = p.getRNG().nextDouble() * Math.PI * 2;
-            double dist = 22 + p.getRNG().nextInt(20);
-            BlockPos b = Viagem.centro(p.getPosition().add(Math.cos(ang) * dist, 0, Math.sin(ang) * dist));
-            if (!p.world.isBlockLoaded(b) || !p.world.isAirBlock(b) || (Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16)) continue;
-            EntidadeVermezinho v = new EntidadeVermezinho(p.world);
-            v.setLocationAndAngles(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, p.getRNG().nextFloat() * 360F, 0);
-            p.world.spawnEntity(v);
+        long agora = p.world.getTotalWorldTime();
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                int cx = (p.getPosition().getX() >> 4) + dx;
+                int cz = (p.getPosition().getZ() >> 4) + dz;
+                BlockPos b = new BlockPos(cx * 16 + 4 + p.getRNG().nextInt(2) * 8, 65, cz * 16 + 4 + p.getRNG().nextInt(2) * 8);
+                if (!p.world.isBlockLoaded(b) || p.getDistanceSq(b) < 256) continue;
+                long chave = ((long) cx << 32) ^ (cz & 0xFFFFFFFFL);
+                Long antes = SORTEADOS.get(chave);
+                if (antes != null && agora >= antes && agora - antes < ESPERA) continue;
+                SORTEADOS.put(chave, agora);
+                if ((Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16) || !p.world.isAirBlock(b)) continue;
+                if (p.getRNG().nextFloat() < 0.65F / 6F && quantos(p, EntidadeVermezinho.class) < 12) {
+                    soltar(p, new EntidadeVermezinho(p.world), b);
+                }
+                if (p.getRNG().nextFloat() < 0.35F / 10F && quantos(p, EntidadeBacteria.class) < 5) {
+                    soltar(p, new EntidadeBacteria(p.world), b);
+                }
+            }
         }
     }
 
-    /** No maximo uma Bacteria perto do jogador. */
-    private static void povoarBacteria(EntityPlayerMP p) {
-        if (p.world.getDifficulty() == net.minecraft.world.EnumDifficulty.PEACEFUL) return;
-        if (!p.world.getEntitiesWithinAABB(EntidadeBacteria.class, p.getEntityBoundingBox().grow(64)).isEmpty()) return;
-        double ang = p.getRNG().nextDouble() * Math.PI * 2;
-        BlockPos b = Viagem.centro(p.getPosition().add(Math.cos(ang) * 32, 0, Math.sin(ang) * 32));
-        if (!p.world.isBlockLoaded(b) || !p.world.isAirBlock(b) || (Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16)) return;
-        EntidadeBacteria m = new EntidadeBacteria(p.world);
-        m.setLocationAndAngles(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 0, 0);
+    private static int quantos(EntityPlayerMP p, Class<? extends net.minecraft.entity.Entity> tipo) {
+        return p.world.getEntitiesWithinAABB(tipo, p.getEntityBoundingBox().grow(64)).size();
+    }
+
+    private static void soltar(EntityPlayerMP p, net.minecraft.entity.EntityLiving m, BlockPos b) {
+        m.setLocationAndAngles(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, p.getRNG().nextFloat() * 360F, 0);
         p.world.spawnEntity(m);
+    }
+
+    /** Nenhum mob hostil entra no elevador. */
+    @SubscribeEvent
+    public static void protegerElevador(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
+        net.minecraft.entity.EntityLivingBase m = e.getEntityLiving();
+        if (m.world.isRemote || m.dimension != NivelZero.DIM || !(m instanceof net.minecraft.entity.monster.IMob)) return;
+        if (!Viagem.noElevador(m.posX, m.posZ)) return;
+        double x = m.prevPosX;
+        double z = m.prevPosZ;
+        if (Viagem.noElevador(x, z)) {
+            x = m.posX;
+            z = 6.5;
+        }
+        m.setPositionAndUpdate(x, m.posY, z);
+        m.motionX = 0;
+        m.motionZ = 0;
+        if (m instanceof net.minecraft.entity.EntityLiving) ((net.minecraft.entity.EntityLiving) m).getNavigator().clearPath();
     }
 
     @SubscribeEvent

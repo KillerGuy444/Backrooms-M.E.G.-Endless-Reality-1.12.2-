@@ -27,6 +27,7 @@ public class Registro {
     public static final Block PASSAGEM = new BlocoPassagem();
     public static final Item CANO = new ItemCano();
     public static final Item CARNE = new ItemCarne();
+    public static final Item CORACAO = new ItemCoracao();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
     private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL, PASSAGEM};
 
@@ -55,7 +56,7 @@ public class Registro {
     @SubscribeEvent
     public static void itens(RegistryEvent.Register<Item> e) {
         for (Block b : BLOCOS) e.getRegistry().register(new ItemBlock(b).setRegistryName(b.getRegistryName()));
-        e.getRegistry().registerAll(CANO, CARNE);
+        e.getRegistry().registerAll(CANO, CARNE, CORACAO);
     }
 
     @SubscribeEvent

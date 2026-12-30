@@ -117,7 +117,7 @@ public class GeradorNivelZero implements IChunkGenerator {
             BlockPos p = canto(cx, cz, r);
             if (p != null && mundo.isAirBlock(p)) bau(p, r);
         }
-        if (r.nextInt(7) == 0) {
+        if (r.nextInt(8) == 0) {
             BlockPos p = canto(cx, cz, r);
             if (p != null && mundo.isAirBlock(p)) bauDeRecursos(p, r);
         }

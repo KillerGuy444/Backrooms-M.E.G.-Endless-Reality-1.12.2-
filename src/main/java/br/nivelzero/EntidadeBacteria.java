@@ -29,8 +29,8 @@ public class EntidadeBacteria extends EntityMob {
     @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
-        getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(10.0D);
-        getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(2.0D);
+        getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(30.0D);
+        getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(5.0D);
         // 0.317 em um mob equivale ao jogador andando (cerca de 4,3 blocos por segundo)
         getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.317D);
         getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(32.0D);
@@ -43,7 +43,7 @@ public class EntidadeBacteria extends EntityMob {
         if (recarga > 0) recarga--;
         if (recargaRugido > 0) recargaRugido--;
         EntityPlayer p = world.getClosestPlayer(posX, posY, posZ, 32, false);
-        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Ilusoes.ativa(p)) {
+        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Viagem.noElevador(p.posX, p.posZ) || Ilusoes.ativa(p)) {
             setAttackTarget(null);
             return;
         }
@@ -69,6 +69,11 @@ public class EntidadeBacteria extends EntityMob {
     public boolean attackEntityAsMob(Entity alvo) {
         recarga = 25;
         return super.attackEntityAsMob(alvo);
+    }
+
+    @Override
+    protected void dropFewItems(boolean atingido, int saque) {
+        dropItem(Registro.CORACAO, 1);
     }
 
     @Override public float getBlockPathWeight(BlockPos p) { return 0.0F; }

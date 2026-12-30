@@ -12,6 +12,11 @@ public class Viagem {
         return new BlockPos((p.getX() >> 3) * 8 + 4, 65, (p.getZ() >> 3) * 8 + 4);
     }
 
+    /** A cabine em X=0 Z=0 e um bloco de margem em volta dela. */
+    public static boolean noElevador(double x, double z) {
+        return x > -3.0 && x < 4.0 && z > -3.0 && z < 4.0;
+    }
+
     public static void entrar(EntityPlayerMP p) {
         if (p.dimension == NivelZero.DIM) return;
         NBTTagCompound d = p.getEntityData();

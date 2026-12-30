@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraft.util.ResourceLocation;
 
-@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "1.4.0", acceptedMinecraftVersions = "[1.12.2]")
+@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "1.5.0", acceptedMinecraftVersions = "[1.12.2]")
 public class NivelZero {
     public static final String ID = "nivelzero";
     public static final int DIM = 144;
@@ -23,14 +23,6 @@ public class NivelZero {
     public static class Opcoes {
         @Config.Comment("Desligue para esconder as cenas de trauma (a nausea continua).")
         public static boolean cenasDeTrauma = true;
-
-        @Config.Comment("Estruturas no Overworld: em media uma a cada tantos chunks.")
-        @Config.RangeInt(min = 1, max = 5000)
-        public static int estruturaChunks = 20;
-
-        @Config.Comment("Passagens 1x2: em media uma a cada tantos chunks do Overworld.")
-        @Config.RangeInt(min = 1, max = 5000)
-        public static int passagemChunks = 80;
     }
 
     @Mod.EventHandler

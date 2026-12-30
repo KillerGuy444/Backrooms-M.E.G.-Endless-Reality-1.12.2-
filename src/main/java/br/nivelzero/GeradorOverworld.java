@@ -17,15 +17,25 @@ public class GeradorOverworld implements IWorldGenerator {
         return r;
     }
 
+    /**
+     * 0 = nada, 1 = estrutura, 2 = passagem. Ha no maximo uma por regiao de 4x4 chunks (80% de chance),
+     * o que da em media 10% a cada 2 chunks e garante pelo menos 48 blocos entre elas.
+     */
+    private static int tipoAqui(World w, int cx, int cz) {
+        int rx = Math.floorDiv(cx, 4);
+        int rz = Math.floorDiv(cz, 4);
+        Random r = sorteio(w, rx, rz);
+        if (r.nextInt(100) >= 80) return 0;
+        if (cx != rx * 4 + r.nextInt(2) || cz != rz * 4 + r.nextInt(2)) return 0;
+        return r.nextInt(4) == 0 ? 2 : 1;
+    }
+
     private static boolean temEstrutura(World w, int cx, int cz) {
-        Random r = sorteio(w, cx, cz);
-        return r.nextInt(NivelZero.Opcoes.estruturaChunks) == 0;
+        return tipoAqui(w, cx, cz) == 1;
     }
 
     private static boolean temPassagem(World w, int cx, int cz) {
-        Random r = sorteio(w, cx, cz);
-        r.setSeed(r.nextLong() + 77L);
-        return r.nextInt(NivelZero.Opcoes.passagemChunks) == 0;
+        return tipoAqui(w, cx, cz) == 2;
     }
 
     /** Parede 3x3 com um vao de 1x2. */

@@ -1,0 +1,140 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "aco": "nivelzero:blocks/elevador_aco",
+    "friso": "nivelzero:blocks/elevador_friso",
+    "painel": "nivelzero:blocks/elevador_painel",
+    "luz": "nivelzero:blocks/elevador_luz",
+    "particle": "nivelzero:blocks/elevador_aco"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        16,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#aco"
+        },
+        "south": {
+          "texture": "#aco"
+        },
+        "east": {
+          "texture": "#aco"
+        },
+        "west": {
+          "texture": "#aco"
+        },
+        "up": {
+          "texture": "#aco"
+        },
+        "down": {
+          "texture": "#aco"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        5.5
+      ],
+      "to": [
+        16,
+        7,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#friso"
+        },
+        "south": {
+          "texture": "#friso"
+        },
+        "east": {
+          "texture": "#friso"
+        },
+        "west": {
+          "texture": "#friso"
+        },
+        "up": {
+          "texture": "#friso"
+        },
+        "down": {
+          "texture": "#friso"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        9,
+        10
+      ],
+      "to": [
+        12,
+        14,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#painel"
+        },
+        "south": {
+          "texture": "#painel"
+        },
+        "east": {
+          "texture": "#painel"
+        },
+        "west": {
+          "texture": "#painel"
+        },
+        "up": {
+          "texture": "#painel"
+        },
+        "down": {
+          "texture": "#painel"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        10.5,
+        10.5
+      ],
+      "to": [
+        9,
+        12.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#luz"
+        },
+        "south": {
+          "texture": "#luz"
+        },
+        "east": {
+          "texture": "#luz"
+        },
+        "west": {
+          "texture": "#luz"
+        },
+        "up": {
+          "texture": "#luz"
+        },
+        "down": {
+          "texture": "#luz"
+        }
+      }
+    }
+  ]
+}

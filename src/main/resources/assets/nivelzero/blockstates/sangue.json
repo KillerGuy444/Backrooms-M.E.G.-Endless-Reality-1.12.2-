@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "normal": [
+      {
+        "model": "nivelzero:sangue",
+        "y": 0
+      },
+      {
+        "model": "nivelzero:sangue",
+        "y": 90
+      },
+      {
+        "model": "nivelzero:sangue",
+        "y": 180
+      },
+      {
+        "model": "nivelzero:sangue",
+        "y": 270
+      }
+    ]
+  }
+}

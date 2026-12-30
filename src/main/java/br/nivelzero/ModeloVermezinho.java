@@ -6,14 +6,14 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.math.MathHelper;
 
 public class ModeloVermezinho extends ModelBase {
-    private final ModelRenderer[] corpo = new ModelRenderer[7];
+    private final ModelRenderer[] corpo = new ModelRenderer[5];
     private final ModelRenderer[] abas = new ModelRenderer[4];
 
     public ModeloVermezinho() {
         textureWidth = 128;
         textureHeight = 64;
         for (int i = 0; i < corpo.length; i++) {
-            int lado = 14 - i;
+            int lado = 14 - i * 2;
             corpo[i] = new ModelRenderer(this, 0, 0);
             corpo[i].addBox(-lado / 2F, -lado / 2F, -3.5F, lado, lado, 7);
             corpo[i].setRotationPoint(0, 24 - lado / 2F, -18 + i * 6.5F);
@@ -25,7 +25,7 @@ public class ModeloVermezinho extends ModelBase {
             abas[i] = new ModelRenderer(this, 48, 0);
             abas[i].addBox(horizontal ? -5 : -1, horizontal ? -1 : -5, -7, horizontal ? 10 : 2, horizontal ? 2 : 10, 7);
             abas[i].setRotationPoint(pos[i][0], pos[i][1], -3.5F);
-            for (int d = -4; d <= 2; d += 3) {
+            for (int d = -1; d <= -1; d++) {
                 ModelRenderer dente = new ModelRenderer(this, 0, 32);
                 float x = horizontal ? d : (i == 2 ? 1 : -2);
                 float y = horizontal ? (i == 0 ? 1 : -2) : d;

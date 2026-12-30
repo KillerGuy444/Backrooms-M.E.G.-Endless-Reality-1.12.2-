@@ -1,5 +1,5 @@
 tile.nivelzero.carpete_umido.name=Carpete Úmido
-tile.nivelzero.papel_amarelo.name=Papel de Parede Amarelo
+tile.nivelzero.papel_amarelo.name=Papel de Parede das Backrooms
 tile.nivelzero.placa_teto.name=Placa de Teto
 tile.nivelzero.lampada_fluorescente.name=Lâmpada Fluorescente
 tile.nivelzero.boneca_louise.name=Boneca da Louise
@@ -14,3 +14,4 @@ tile.nivelzero.piso_elevador.name=Piso do Elevador
 tile.nivelzero.carpete_instavel.name=Carpete Instável
 nivelzero.louise.pai2=ELLIOT: "Ela morreu por sua causa!"
 nivelzero.julius.mae2=MÃE: "Que vergonha!"
+tile.nivelzero.lampada_teto.name=Lâmpada de Teto

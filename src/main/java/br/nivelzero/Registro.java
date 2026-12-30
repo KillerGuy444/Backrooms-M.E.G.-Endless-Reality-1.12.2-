@@ -22,10 +22,11 @@ public class Registro {
     public static final Block PORTAL = new BlocoBase("carpete_instavel", Material.CLOTH, SoundType.CLOTH);
     public static final Block TETO = new BlocoBase("placa_teto", Material.ROCK, SoundType.STONE).setBlockUnbreakable();
     public static final Block LAMPADA = new BlocoLampada();
+    public static final Block LAMPADA_TETO = new BlocoLampada("lampada_teto", 0.0F);
     public static final Block BONECA = new BlocoBoneca();
     public static final Item CANO = new ItemCano();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
-    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, BONECA, ELEVADOR, PORTAL};
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL};
 
     public static final SoundEvent SUSSURRO = som("sussurro");
     public static final SoundEvent ZUMBIDO = som("zumbido");

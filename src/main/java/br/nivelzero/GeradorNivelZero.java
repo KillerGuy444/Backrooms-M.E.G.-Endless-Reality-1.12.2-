@@ -1,5 +1,6 @@
 package br.nivelzero;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -74,7 +75,7 @@ public class GeradorNivelZero implements IChunkGenerator {
                 c.setBlockState(x, 63, z, Blocks.BEDROCK.getDefaultState());
                 c.setBlockState(x, 64, z, Registro.CARPETE.getDefaultState());
                 c.setBlockState(x, 69, z, Registro.TETO.getDefaultState());
-                if (lampada(wx, wz)) c.setBlockState(x, 69, z, Registro.LAMPADA.getDefaultState());
+                if (lampada(wx, wz)) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());
                 if (parede(wx, wz)) {
                     for (int y = 65; y <= 68; y++) c.setBlockState(x, y, z, Registro.PAPEL.getDefaultState());
                 }
@@ -100,36 +101,35 @@ public class GeradorNivelZero implements IChunkGenerator {
             for (int y = 65; y <= 68; y++) c.setBlockState(x, y, z, Blocks.IRON_BLOCK.getDefaultState());
         } else if (wz < 2) {
             c.setBlockState(x, 64, z, Registro.ELEVADOR.getDefaultState());
-            if (wx == 0 && wz == 0) c.setBlockState(x, 69, z, Registro.LAMPADA.getDefaultState());
+            if (wx == 0 && wz == 0) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());
         }
     }
 
     @Override
     public void populate(int cx, int cz) {
         Random r = sorteio(cx, cz, 2);
-        for (int x = 3; x < 16; x += 8) {
-            for (int z = 4; z < 16; z += 8) {
-                mundo.checkLight(new BlockPos(cx * 16 + x, 69, cz * 16 + z));
+        if (r.nextInt(20) == 0) {
+            BlockPos p = canto(cx, cz, r);
+            if (p != null) mundo.setBlockState(p, Registro.BONECA.getStateFromMeta(r.nextInt(4)), 2);
+        }
+        if (r.nextInt(5) == 0) {
+            BlockPos p = canto(cx, cz, r);
+            if (p != null && mundo.isAirBlock(p)) bau(p, r);
+        }
+    }
+
+    /** Um ponto livre com parede em dois lados (canto), dentro do chunk. */
+    private BlockPos canto(int cx, int cz, Random r) {
+        List<BlockPos> cantos = new ArrayList<>();
+        for (int x = cx * 16 + 1; x < cx * 16 + 15; x++) {
+            for (int z = cz * 16 + 1; z < cz * 16 + 15; z++) {
+                if (Math.abs(x) <= 7 && Math.abs(z) <= 7) continue;
+                if (!parede(x, z) && (parede(x - 1, z) || parede(x + 1, z)) && (parede(x, z - 1) || parede(x, z + 1))) {
+                    cantos.add(new BlockPos(x, 65, z));
+                }
             }
         }
-        // Boneca: em media uma a cada 8 chunks; um terco delas vem com bau
-        if (r.nextInt(8) == 0) {
-            BlockPos p = new BlockPos(cx * 16 + 12, 65, cz * 16 + 12);
-            if (mundo.isAirBlock(p)) {
-                mundo.setBlockState(p, Registro.BONECA.getStateFromMeta(r.nextInt(4)), 2);
-                if (r.nextInt(3) == 0) bau(p.east(), r);
-            }
-        }
-        // Vermezinho: em media um a cada 4 chunks
-        if (r.nextInt(4) == 0) {
-            BlockPos p = new BlockPos(cx * 16 + 4, 65, cz * 16 + 12);
-            if (Math.abs(p.getX()) > 16 || Math.abs(p.getZ()) > 16) {
-                EntidadeVermezinho v = new EntidadeVermezinho(mundo);
-                v.setLocationAndAngles(p.getX() + 0.5, 65, p.getZ() + 0.5, r.nextFloat() * 360F, 0);
-                v.enablePersistence();
-                mundo.spawnEntity(v);
-            }
-        }
+        return cantos.isEmpty() ? null : cantos.get(r.nextInt(cantos.size()));
     }
 
     private void bau(BlockPos p, Random r) {

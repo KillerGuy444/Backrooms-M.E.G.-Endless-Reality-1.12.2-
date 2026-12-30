@@ -22,9 +22,7 @@ public class Eventos {
         if (!(e.getSource().getImmediateSource() instanceof EntityPlayer)) return;
         EntityPlayer quem = (EntityPlayer) e.getSource().getImmediateSource();
         if (quem.getHeldItemMainhand().getItem() != Registro.CANO) return;
-        if (e.getEntityLiving() instanceof EntidadeVermezinho) {
-            e.setAmount(e.getAmount() * 2.2F);
-        } else if (e.getEntityLiving() instanceof EntityPlayer && Ilusoes.ativa((EntityPlayer) e.getEntityLiving())) {
+        if (e.getEntityLiving() instanceof EntityPlayer && Ilusoes.ativa((EntityPlayer) e.getEntityLiving())) {
             Ilusoes.encerrar((EntityPlayer) e.getEntityLiving());
             e.setAmount(1.0F);
         }
@@ -35,6 +33,7 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
+        if (p.dimension == NivelZero.DIM && p.ticksExisted % 100 == 0) povoar(p);
         NBTTagCompound d = p.getEntityData();
         net.minecraft.block.Block chao = p.world.getBlockState(new BlockPos(p.posX, p.posY - 0.5, p.posZ)).getBlock();
         boolean sobre = chao == Registro.PORTAL;
@@ -46,7 +45,7 @@ public class Eventos {
             if (t == 1) p.world.playSound(null, p.getPosition(), Registro.SINO, net.minecraft.util.SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (t >= 40) {
                 d.setInteger("nz_elevador", 0);
-                Viagem.sair(p);
+                Viagem.sairPeloElevador(p);
                 return;
             }
         } else {
@@ -56,6 +55,40 @@ public class Eventos {
             p.getEntityData().removeTag("nz_atravessar");
             Viagem.entrar(p);
         }
+    }
+
+    /** Mantem ate 8 vermes perto do jogador, em vez de acumular pelo mapa inteiro. */
+    private static void povoar(EntityPlayerMP p) {
+        if (p.world.getDifficulty() == net.minecraft.world.EnumDifficulty.PEACEFUL) return;
+        if (p.world.getEntitiesWithinAABB(EntidadeVermezinho.class, p.getEntityBoundingBox().grow(48)).size() >= 8) return;
+        for (int i = 0; i < 2; i++) {
+            double ang = p.getRNG().nextDouble() * Math.PI * 2;
+            double dist = 22 + p.getRNG().nextInt(20);
+            BlockPos b = Viagem.centro(p.getPosition().add(Math.cos(ang) * dist, 0, Math.sin(ang) * dist));
+            if (!p.world.isBlockLoaded(b) || !p.world.isAirBlock(b) || (Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16)) continue;
+            EntidadeVermezinho v = new EntidadeVermezinho(p.world);
+            v.setLocationAndAngles(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, p.getRNG().nextFloat() * 360F, 0);
+            p.world.spawnEntity(v);
+        }
+    }
+
+    @SubscribeEvent
+    public static void localizar(net.minecraftforge.event.CommandEvent e) {
+        String[] a = e.getParameters();
+        if (!e.getCommand().getName().equals("locate") || a.length < 1 || !a[0].equals("backrooms")) return;
+        e.setCanceled(true);
+        net.minecraft.command.ICommandSender s = e.getSender();
+        if (!s.canUseCommand(2, "locate")) return;
+        String msg;
+        if (a.length != 2 || !a[1].equals("no_clip")) {
+            msg = "Uso: /locate backrooms no_clip";
+        } else if (s.getEntityWorld().provider.getDimension() != 0) {
+            msg = "Use este comando no Overworld.";
+        } else {
+            BlockPos b = GeradorOverworld.localizar(s.getEntityWorld(), s.getPosition());
+            msg = b == null ? "Nenhuma entrada encontrada por perto." : "Entrada das Backrooms em X=" + b.getX() + " Z=" + b.getZ();
+        }
+        s.sendMessage(new net.minecraft.util.text.TextComponentString(msg));
     }
 
     @SubscribeEvent

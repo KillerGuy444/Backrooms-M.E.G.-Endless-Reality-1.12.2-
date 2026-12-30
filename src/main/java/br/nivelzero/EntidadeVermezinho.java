@@ -2,11 +2,7 @@ package br.nivelzero;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.EntityAIAttackMelee;
-import net.minecraft.entity.ai.EntityAIHurtByTarget;
-import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -17,6 +13,7 @@ import net.minecraft.world.World;
 
 public class EntidadeVermezinho extends EntityMob {
     private int atordoado;
+    private int recarga;
 
     public EntidadeVermezinho(World w) {
         super(w);
@@ -26,10 +23,7 @@ public class EntidadeVermezinho extends EntityMob {
 
     @Override
     protected void initEntityAI() {
-        tasks.addTask(2, new EntityAIAttackMelee(this, 1.4D, true));
         tasks.addTask(5, new IAExplorar(this));
-        targetTasks.addTask(1, new EntityAIHurtByTarget(this, false));
-        targetTasks.addTask(2, new EntityAINearestAttackableTarget<>(this, EntityPlayer.class, true));
     }
 
     @Override
@@ -41,14 +35,6 @@ public class EntidadeVermezinho extends EntityMob {
         getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(32.0D);
     }
 
-    @Override
-    public void setAttackTarget(EntityLivingBase alvo) {
-        if (!world.isRemote && alvo != null && getAttackTarget() == null) {
-            playSound(Registro.GUINCHO, 1.0F, 1.0F);
-        }
-        super.setAttackTarget(alvo);
-    }
-
     public void atordoar(int ticks) {
         atordoado = Math.max(atordoado, ticks);
     }
@@ -56,18 +42,33 @@ public class EntidadeVermezinho extends EntityMob {
     @Override
     public void onLivingUpdate() {
         super.onLivingUpdate();
-        if (world.isRemote) return;
+        if (world.isRemote || !isEntityAlive()) return;
+        if (recarga > 0) recarga--;
         if (atordoado > 0) {
             atordoado--;
             getNavigator().clearPath();
             motionX = 0;
             motionZ = 0;
+            return;
         }
+        EntityPlayer p = world.getClosestPlayer(posX, posY, posZ, 32, false);
+        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive()) {
+            setAttackTarget(null);
+            return;
+        }
+        if (getAttackTarget() != p) {
+            if (!canEntityBeSeen(p)) return;
+            playSound(Registro.GUINCHO, 1.0F, 1.0F);
+            setAttackTarget(p);
+        }
+        getLookHelper().setLookPositionWithEntity(p, 30F, 30F);
+        if (ticksExisted % 10 == 0) getNavigator().tryMoveToEntityLiving(p, 1.4D);
+        if (recarga == 0 && getDistanceSq(p) < 4.0D && canEntityBeSeen(p)) attackEntityAsMob(p);
     }
 
     @Override
     public boolean attackEntityAsMob(Entity alvo) {
-        if (atordoado > 0) return false;
+        recarga = 20;
         boolean acertou = super.attackEntityAsMob(alvo);
         if (acertou && alvo instanceof EntityPlayerMP) {
             playSound(Registro.MORDIDA, 1.0F, 1.0F);

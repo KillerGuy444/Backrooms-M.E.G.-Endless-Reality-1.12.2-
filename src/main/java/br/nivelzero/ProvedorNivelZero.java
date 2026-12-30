@@ -21,7 +21,7 @@ public class ProvedorNivelZero extends WorldProvider {
 
     @Override
     protected void generateLightBrightnessTable() {
-        for (int i = 0; i <= 15; i++) lightBrightnessTable[i] = 0.25F + 0.75F * i / 15F;
+        for (int i = 0; i <= 15; i++) lightBrightnessTable[i] = 0.7F + 0.3F * i / 15F;
     }
 
     @Override

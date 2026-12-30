@@ -22,6 +22,22 @@ public class Viagem {
         p.sendMessage(new TextComponentTranslation("nivelzero.aviso"));
     }
 
+    public static void sairPeloElevador(EntityPlayerMP p) {
+        if (p.dimension != NivelZero.DIM) return;
+        p.getEntityData().setBoolean("nz_sobre", true);
+        p.changeDimension(0, (ITeleporter) (w, e, yaw) -> {
+            BlockPos inicio = w.getSpawnPoint();
+            BlockPos destino = inicio;
+            for (int i = 0; i < 12; i++) {
+                BlockPos c = GeradorOverworld.chao(w, inicio.getX() + p.getRNG().nextInt(6001) - 3000,
+                        inicio.getZ() + p.getRNG().nextInt(6001) - 3000);
+                destino = c.up();
+                if (!w.getBlockState(c).getMaterial().isLiquid()) break;
+            }
+            e.moveToBlockPosAndAngles(destino, yaw, 0);
+        });
+    }
+
     public static void sair(EntityPlayerMP p) {
         if (p.dimension != NivelZero.DIM) return;
         NBTTagCompound d = p.getEntityData();

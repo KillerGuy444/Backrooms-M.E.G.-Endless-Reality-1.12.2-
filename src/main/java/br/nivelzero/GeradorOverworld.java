@@ -19,7 +19,7 @@ public class GeradorOverworld implements IWorldGenerator {
 
     private static boolean temEstrutura(World w, int cx, int cz) {
         Random r = sorteio(w, cx, cz);
-        return r.nextInt(NivelZero.Opcoes.entradaChunks) == 0 && r.nextInt(100) < NivelZero.Opcoes.entradaChance;
+        return r.nextInt(NivelZero.Opcoes.estruturaChunks) == 0;
     }
 
     private static boolean temPassagem(World w, int cx, int cz) {

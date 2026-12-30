@@ -44,6 +44,7 @@ public class Cliente {
         modelo(Registro.CANO);
         modelo(Registro.CARNE);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeVermezinho.class, RenderVermezinho::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntidadeBacteria.class, RenderBacteria::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadePai.class, m -> new RenderFigura<EntidadePai>(m, "pai", 1.25F));
         RenderingRegistry.registerEntityRenderingHandler(EntidadeMae.class, m -> new RenderFigura<EntidadeMae>(m, "mae", 1.05F));
     }

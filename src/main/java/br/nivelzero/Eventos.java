@@ -34,6 +34,7 @@ public class Eventos {
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
         if (p.dimension == NivelZero.DIM && p.ticksExisted % 400 == 0) povoar(p);
+        if (p.dimension == NivelZero.DIM && p.ticksExisted % 800 == 0 && p.getRNG().nextBoolean()) povoarBacteria(p);
         NBTTagCompound d = p.getEntityData();
         net.minecraft.block.Block chao = p.world.getBlockState(new BlockPos(p.posX, p.posY - 0.5, p.posZ)).getBlock();
         boolean sobre = chao == Registro.PORTAL
@@ -71,6 +72,18 @@ public class Eventos {
             v.setLocationAndAngles(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, p.getRNG().nextFloat() * 360F, 0);
             p.world.spawnEntity(v);
         }
+    }
+
+    /** No maximo uma Bacteria perto do jogador. */
+    private static void povoarBacteria(EntityPlayerMP p) {
+        if (p.world.getDifficulty() == net.minecraft.world.EnumDifficulty.PEACEFUL) return;
+        if (!p.world.getEntitiesWithinAABB(EntidadeBacteria.class, p.getEntityBoundingBox().grow(64)).isEmpty()) return;
+        double ang = p.getRNG().nextDouble() * Math.PI * 2;
+        BlockPos b = Viagem.centro(p.getPosition().add(Math.cos(ang) * 32, 0, Math.sin(ang) * 32));
+        if (!p.world.isBlockLoaded(b) || !p.world.isAirBlock(b) || (Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16)) return;
+        EntidadeBacteria m = new EntidadeBacteria(p.world);
+        m.setLocationAndAngles(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 0, 0);
+        p.world.spawnEntity(m);
     }
 
     @SubscribeEvent

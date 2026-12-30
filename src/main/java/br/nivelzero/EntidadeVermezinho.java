@@ -17,7 +17,7 @@ public class EntidadeVermezinho extends EntityMob {
 
     public EntidadeVermezinho(World w) {
         super(w);
-        setSize(1.2F, 0.9F);
+        setSize(1.8F, 0.9F);
         experienceValue = 5;
     }
 
@@ -73,7 +73,11 @@ public class EntidadeVermezinho extends EntityMob {
         boolean acertou = super.attackEntityAsMob(alvo);
         if (acertou && alvo instanceof EntityPlayerMP) {
             playSound(Registro.MORDIDA, 1.0F, 1.0F);
-            Ilusoes.iniciar((EntityPlayerMP) alvo);
+            String chave = "trauma_" + alvo.getUniqueID();
+            if (!getEntityData().getBoolean(chave)) {
+                getEntityData().setBoolean(chave, true);
+                Ilusoes.iniciar((EntityPlayerMP) alvo);
+            }
         }
         return acertou;
     }

@@ -117,7 +117,7 @@ public class GeradorNivelZero implements IChunkGenerator {
             BlockPos p = canto(cx, cz, r);
             if (p != null && mundo.isAirBlock(p)) bau(p, r);
         }
-        if (r.nextInt(4) == 0) {
+        if (r.nextInt(7) == 0) {
             BlockPos p = canto(cx, cz, r);
             if (p != null && mundo.isAirBlock(p)) bauDeRecursos(p, r);
         }
@@ -152,8 +152,8 @@ public class GeradorNivelZero implements IChunkGenerator {
         }
         // muito baixa (4%)
         if (r.nextFloat() < 0.04F) itens.add(gasto(um(r, Items.STONE_SWORD, Items.IRON_SWORD, Items.STONE_AXE, Items.IRON_AXE, Items.BOW, Registro.CANO), r));
-        // extremamente baixa (0,5%)
-        if (r.nextInt(200) == 0) {
+        // 1%
+        if (r.nextInt(100) == 0) {
             for (Item i : new Item[]{Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS}) {
                 itens.add(new ItemStack(i));
             }

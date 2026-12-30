@@ -16,7 +16,7 @@ public class ModeloVermezinho extends ModelBase {
             int lado = 14 - i * 2;
             corpo[i] = new ModelRenderer(this, 0, 0);
             corpo[i].addBox(-lado / 2F, -lado / 2F, -3.5F, lado, lado, 7);
-            corpo[i].setRotationPoint(0, 24 - lado / 2F, -18 + i * 6.5F);
+            corpo[i].setRotationPoint(0, 24 - lado / 2F, -11 + i * 5.5F);
         }
         // Quatro abas em volta da boca, com dentes
         float[][] pos = {{0, -7}, {0, 7}, {-7, 0}, {7, 0}};

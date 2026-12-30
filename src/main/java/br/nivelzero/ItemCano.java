@@ -30,8 +30,8 @@ public class ItemCano extends Item {
     public Multimap<String, AttributeModifier> getItemAttributeModifiers(EntityEquipmentSlot slot) {
         Multimap<String, AttributeModifier> m = super.getItemAttributeModifiers(slot);
         if (slot == EntityEquipmentSlot.MAINHAND) {
-            m.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Cano", 0.0, 0));
-            m.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Cano", -2.6, 0));
+            m.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Cano", 4.5, 0));
+            m.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Cano", -2.0, 0));
         }
         return m;
     }

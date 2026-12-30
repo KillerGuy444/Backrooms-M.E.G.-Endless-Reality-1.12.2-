@@ -39,6 +39,8 @@ public class Registro {
     public static final SoundEvent TINIDO = som("tinido");
     public static final SoundEvent GRITO = som("grito");
     public static final SoundEvent SINO = som("sino");
+    public static final SoundEvent FALHA = som("falha");
+    public static final SoundEvent RUGIDO = som("rugido");
 
     private static SoundEvent som(String n) {
         ResourceLocation r = new ResourceLocation(NivelZero.ID, n);
@@ -58,7 +60,7 @@ public class Registro {
 
     @SubscribeEvent
     public static void sons(RegistryEvent.Register<SoundEvent> e) {
-        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO);
+        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO);
     }
 
     @SubscribeEvent
@@ -74,6 +76,13 @@ public class Registro {
                 .name("nivelzero.vermezinho")
                 .tracker(64, 3, true)
                 .egg(0x9C6B6E, 0x3D0A0E)
+                .build());
+        e.getRegistry().register(EntityEntryBuilder.create()
+                .entity(EntidadeBacteria.class)
+                .id(new ResourceLocation(NivelZero.ID, "bacteria"), 1)
+                .name("nivelzero.bacteria")
+                .tracker(64, 3, true)
+                .egg(0x080808, 0xC9B458)
                 .build());
     }
 }

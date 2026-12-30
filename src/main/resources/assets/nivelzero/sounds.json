@@ -53,5 +53,17 @@
     "sounds": [
       "nivelzero:sino"
     ]
+  },
+  "falha": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:falha"
+    ]
+  },
+  "rugido": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:rugido"
+    ]
   }
 }

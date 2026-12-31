@@ -56,3 +56,16 @@ nivelzero.conquista.saida=Backrooms, Um Não-Lugar
 nivelzero.conquista.saida.desc=Saia do Level 0 pelo elevador.
 nivelzero.conquista.morte=YOU DIED!
 nivelzero.conquista.morte.desc=Morra dentro do Level 0.
+nivelzero.conquista.cano=Apenas um Pedaço
+nivelzero.conquista.cano.desc=Fabrique o Pedaço de Cano.
+nivelzero.conquista.onde=Onde está você?
+nivelzero.conquista.onde.desc=Use o Manto de Pele pela primeira vez.
+nivelzero.conquista.tudo=Isso tudo é seu...
+nivelzero.conquista.tudo.desc=Consiga todas as conquistas.
+nivelzero.conquista.cama=Pensou que era o seu mundo?
+nivelzero.conquista.cama.desc=Tente dormir nas Backrooms.
+nivelzero.locate.uso=Uso: /locate backrooms no_clip
+nivelzero.locate.overworld=Use este comando no Overworld.
+nivelzero.locate.nada=Nenhuma entrada encontrada por perto.
+nivelzero.locate.achou=Entrada das Backrooms em X=%s Z=%s
+death.attack.nivelzero.cama=%1$s pensou que era o seu mundo

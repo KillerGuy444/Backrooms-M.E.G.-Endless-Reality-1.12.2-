@@ -76,6 +76,42 @@ public class GeradorNivelZero implements IChunkGenerator {
         return sala(x >> 4, z >> 4);
     }
 
+    /** 0 = claro ... 3 = sem luz. Cai aos poucos em volta das manchas escuras e da Room 7. */
+    private int escuridao(int x, int z) {
+        double menor = 99;
+        for (int rx = Math.floorDiv(x, 48) - 1; rx <= Math.floorDiv(x, 48) + 1; rx++) {
+            for (int rz = Math.floorDiv(z, 48) - 1; rz <= Math.floorDiv(z, 48) + 1; rz++) {
+                Random r = sorteio(rx, rz, 13);
+                if (r.nextFloat() >= 0.35F) continue;
+                double dx = x - (rx * 48 + 8 + r.nextInt(32));
+                double dz = z - (rz * 48 + 8 + r.nextInt(32));
+                menor = Math.min(menor, Math.sqrt(dx * dx + dz * dz) - (3 + r.nextInt(5)));
+            }
+        }
+        for (int cx = (x >> 4) - 1; cx <= (x >> 4) + 1; cx++) {
+            for (int cz = (z >> 4) - 1; cz <= (z >> 4) + 1; cz++) {
+                if (sala(cx, cz) != 7) continue;
+                int dx = Math.max(0, Math.max(cx * 16 - x, x - (cx * 16 + 15)));
+                int dz = Math.max(0, Math.max(cz * 16 - z, z - (cz * 16 + 15)));
+                menor = Math.min(menor, Math.max(dx, dz));
+            }
+        }
+        if (Math.abs(x) <= 7 && Math.abs(z) <= 7) return 0; // elevador sempre claro
+        return menor <= 0 ? 3 : menor <= 3 ? 2 : menor <= 6 ? 1 : 0;
+    }
+
+    private void sombrear(ChunkPrimer c, int x, int z, int nivel) {
+        if (nivel == 0) return;
+        for (int y = 64; y <= 69; y++) {
+            net.minecraft.block.Block b = c.getBlockState(x, y, z).getBlock();
+            net.minecraft.block.Block novo = null;
+            if (b == Registro.CARPETE) novo = nivel == 1 ? Registro.CARPETE_S1 : nivel == 2 ? Registro.CARPETE_S2 : Registro.CARPETE_ESCURO;
+            if (b == Registro.PAPEL) novo = nivel == 1 ? Registro.PAPEL_S1 : nivel == 2 ? Registro.PAPEL_S2 : Registro.PAPEL_ESCURO;
+            if (b == Registro.TETO || b == Registro.LAMPADA) novo = nivel == 1 ? Registro.TETO_S1 : nivel == 2 ? Registro.TETO_S2 : Registro.TETO_ESCURO;
+            if (novo != null) c.setBlockState(x, y, z, novo.getDefaultState());
+        }
+    }
+
     /** Paredes inteiras das salas. As bordas tem vaos que ligam com o labirinto vizinho. */
     private boolean paredeSala(int t, int lx, int lz) {
         if (lx == 0 || lx == 15 || lz == 0 || lz == 15) {
@@ -136,6 +172,7 @@ public class GeradorNivelZero implements IChunkGenerator {
         if (buraco(t, lx, lz) && (t == 4 || t == 8)) {
             // vazio: sem chao e sem rocha-mae ate o fim do mundo
             coluna(c, lx, lz, 0, 64, Blocks.AIR.getDefaultState());
+            c.setBlockState(lx, 63, lz, Registro.VAZIO.getDefaultState());
         } else if (buraco(t, lx, lz)) {
             coluna(c, lx, lz, 61, 64, Blocks.AIR.getDefaultState());
             c.setBlockState(lx, 60, lz, Registro.CARPETE.getDefaultState());
@@ -185,12 +222,13 @@ public class GeradorNivelZero implements IChunkGenerator {
                                 if (salaEm(wx, wz) == 6) coluna(c, x, z, 60, 63, Registro.PAPEL.getDefaultState()); // so o fosso da Room 6 tem paredes
                 c.setBlockState(x, 64, z, Registro.CARPETE.getDefaultState());
                 c.setBlockState(x, 69, z, Registro.TETO.getDefaultState());
-                if (lampada(wx, wz)) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());
+                if (lampada(wx, wz)) c.setBlockState(x, 69, z, Registro.LAMPADA.getDefaultState());
                 if (parede(wx, wz)) {
                     for (int y = 65; y <= 68; y++) c.setBlockState(x, y, z, Registro.PAPEL.getDefaultState());
                 }
                 int t = salaEm(wx, wz);
                 if (t != 0) decorarSala(c, x, z, t);
+                sombrear(c, x, z, escuridao(wx, wz));
                 elevador(c, x, z, wx, wz);
             }
         }
@@ -201,8 +239,9 @@ public class GeradorNivelZero implements IChunkGenerator {
     }
 
     private boolean lampada(int x, int z) {
-        int lx = Math.floorMod(x, 8);
-        return (lx == 3 || lx == 4) && Math.floorMod(z, 8) == 4;
+        if (Math.floorMod(x, 8) != 4 || Math.floorMod(z, 8) != 4) return false;
+        // algumas lampadas simplesmente falharam
+        return sorteio(x, z, 11).nextFloat() >= 0.12F;
     }
 
     /** Elevador em X=0 Z=0: cabine montada com pecas 3D, frente (sul) aberta. */
@@ -226,7 +265,7 @@ public class GeradorNivelZero implements IChunkGenerator {
             c.setBlockState(x, 68, z, peca(Registro.ELEV_PAREDE, f));
         } else {
             c.setBlockState(x, 64, z, Registro.ELEVADOR.getDefaultState());
-            if (wx == 0 && wz == 0) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());
+            if (wx == 0 && wz == 0) c.setBlockState(x, 69, z, Registro.LAMPADA.getDefaultState());
         }
     }
 

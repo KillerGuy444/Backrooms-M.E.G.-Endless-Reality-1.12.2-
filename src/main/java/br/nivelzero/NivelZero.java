@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraft.util.ResourceLocation;
 
-@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "2.1.0", acceptedMinecraftVersions = "[1.12.2]")
+@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "2.1.1", acceptedMinecraftVersions = "[1.12.2]")
 public class NivelZero {
     public static final String ID = "nivelzero";
     public static final int DIM = 144;
@@ -23,6 +23,9 @@ public class NivelZero {
     public static class Opcoes {
         @Config.Comment("Desligue para esconder as cenas de trauma (a nausea continua).")
         public static boolean cenasDeTrauma = true;
+
+        @Config.Comment("Falhas na tela nas Backrooms. Desligue em caso de desconforto visual.")
+        public static boolean falhasNaTela = true;
     }
 
     @Mod.EventHandler

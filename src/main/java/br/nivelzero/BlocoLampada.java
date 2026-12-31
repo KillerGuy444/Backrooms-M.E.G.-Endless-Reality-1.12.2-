@@ -6,18 +6,24 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+/** Lampada quadrada embutida no teto. */
 public class BlocoLampada extends BlocoBase {
     public BlocoLampada() {
-        this("lampada_fluorescente", 1.0F);
+        super("lampada_quadrada", Material.GLASS, SoundType.GLASS);
     }
 
-    public BlocoLampada(String nome, float luz) {
-        super(nome, Material.GLASS, SoundType.GLASS);
-        setLightLevel(luz);
+    @Override public boolean isOpaqueCube(IBlockState s) { return false; }
+    @Override public boolean isFullCube(IBlockState s) { return false; }
+
+    /** No Nivel 0 a claridade ja vem da dimensao; fora dele a lampada ilumina. */
+    @Override
+    public int getLightValue(IBlockState s, IBlockAccess w, BlockPos p) {
+        return w instanceof World && ((World) w).provider.getDimension() != NivelZero.DIM ? 14 : 0;
     }
 
     @Override

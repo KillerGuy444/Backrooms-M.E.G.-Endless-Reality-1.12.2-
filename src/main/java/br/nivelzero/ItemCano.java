@@ -56,7 +56,7 @@ public class ItemCano extends Item {
             for (EntidadeVermezinho v : w.getEntitiesWithinAABB(EntidadeVermezinho.class, p.getEntityBoundingBox().grow(4))) {
                 v.atordoar(40);
             }
-            p.getCooldownTracker().setCooldown(this, 1200);
+            p.getCooldownTracker().setCooldown(this, 60);
             s.damageItem(10, p);
             return new ActionResult<>(EnumActionResult.SUCCESS, s);
         }

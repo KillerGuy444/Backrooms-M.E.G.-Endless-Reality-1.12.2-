@@ -33,8 +33,12 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
+        int mortes = p.getEntityData().getInteger("nz_mortes");
+        if (mortes > 0 && p.dimension == NivelZero.DIM && p.ticksExisted % 20 == 0 && p.isEntityAlive()) {
+            p.addPotionEffect(new net.minecraft.potion.PotionEffect(Registro.LOUCURA, 60, Math.min(mortes, 8) - 1, false, false));
+        }
         if (p.dimension == NivelZero.DIM) {
-            if (p.posY < 40 && !p.capabilities.disableDamage) p.attackEntityFrom(DamageSource.OUT_OF_WORLD, 1000F);
+            if ((p.posY < 40 || p.world.getBlockState(new BlockPos(p.posX, p.posY, p.posZ)).getBlock() == Registro.VAZIO) && !p.capabilities.disableDamage) p.attackEntityFrom(DamageSource.OUT_OF_WORLD, 1000F);
             if (p.ticksExisted % 20 == 0) {
                 Conquistas.dar(p, "level0");
             }
@@ -169,7 +173,7 @@ public class Eventos {
     public static void clonar(PlayerEvent.Clone e) {
         NBTTagCompound antes = e.getOriginal().getEntityData();
         NBTTagCompound depois = e.getEntityPlayer().getEntityData();
-        for (String k : new String[]{"nz_voltaDim", "nz_voltaPos", "nz_memoria", "nz_vez"}) {
+        for (String k : new String[]{"nz_voltaDim", "nz_voltaPos", "nz_memoria", "nz_vez", "nz_mortes"}) {
             if (antes.hasKey(k)) depois.setTag(k, antes.getTag(k).copy());
         }
     }

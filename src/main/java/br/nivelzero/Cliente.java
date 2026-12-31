@@ -38,7 +38,7 @@ public class Cliente {
 
     @SubscribeEvent
     public static void modelos(ModelRegistryEvent e) {
-        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.LAMPADA_TETO, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO, Registro.CARPETE_ESCURO, Registro.PAPEL_ESCURO, Registro.PAPEL_RODAPE, Registro.TETO_ESCURO}) {
+        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO, Registro.VAZIO, Registro.CARPETE_S1, Registro.CARPETE_S2, Registro.PAPEL_S1, Registro.PAPEL_S2, Registro.TETO_S1, Registro.TETO_S2, Registro.CARPETE_ESCURO, Registro.PAPEL_ESCURO, Registro.PAPEL_RODAPE, Registro.TETO_ESCURO}) {
             modelo(Item.getItemFromBlock(b));
         }
         modelo(Registro.CANO);
@@ -48,6 +48,8 @@ public class Cliente {
         modelo(Registro.GARRA);
         modelo(Registro.PELE);
         modelo(Registro.MANTO);
+        modelo(Registro.CEREBRO);
+        RenderingRegistry.registerEntityRenderingHandler(EntidadeEspiao.class, RenderEspiao::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeLadrao.class, RenderLadrao::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeVermezinho.class, RenderVermezinho::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeBacteria.class, RenderBacteria::new);
@@ -89,23 +91,142 @@ public class Cliente {
                 sons[r.nextInt(3)], SoundCategory.AMBIENT, 0.8F, 1.0F, false);
     }
 
-    @SubscribeEvent
-    public static void corrompida(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Post e) {
-        Minecraft mc = Minecraft.getMinecraft();
-        if (!(e.getGui() instanceof net.minecraft.client.gui.GuiGameOver) || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
-        // muda o desenho a cada 120 ms
-        java.util.Random r = new java.util.Random(Minecraft.getSystemTime() / 120L);
-        int w = e.getGui().width;
-        int h = e.getGui().height;
+    private static void riscos(int w, int h, int quantos, java.util.Random r) {
         int[] cores = {0x88C9B458, 0x88000000, 0x55FF0040, 0x5500FFE0, 0xAA8A7A2E};
-        for (int i = 0; i < 14; i++) {
+        for (int i = 0; i < quantos; i++) {
             int y = r.nextInt(h);
             int x = r.nextInt(w) - 40;
             Gui.drawRect(x, y, x + 20 + r.nextInt(w / 2), y + 1 + r.nextInt(6), cores[r.nextInt(cores.length)]);
         }
-        String[] lixo = {"N0_CL1P", "L3V3L 0 ??", "ERR0R SSAM404", "#### ###", "Y0U D13D", "n\u00e3o \u00e9 r3al"};
-        for (int i = 0; i < 4; i++) {
-            mc.fontRenderer.drawString(lixo[r.nextInt(lixo.length)], r.nextInt(Math.max(1, w - 60)), r.nextInt(h - 10), 0xD8C860);
+    }
+
+    @SubscribeEvent
+    public static void corrompida(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Post e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (!(e.getGui() instanceof net.minecraft.client.gui.GuiGameOver) || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
+        java.util.Random r = new java.util.Random(Minecraft.getSystemTime() / 120L);
+        int w = e.getGui().width;
+        int h = e.getGui().height;
+        for (int y = 0; y < h; y += 3) Gui.drawRect(0, y, w, y + 1, 0x33000000);
+        riscos(w, h, 45, r);
+        for (int i = 0; i < 5; i++) {
+            int y = r.nextInt(h);
+            Gui.drawRect(0, y, w, y + 4 + r.nextInt(14), r.nextBoolean() ? 0x66C9B458 : 0x77000000);
+        }
+        String[] lixo = {"N0_CL1P", "L3V3L 0 ??", "ERR0R SSAM404", "#### ###", "Y0U D13D", "n\u00e3o \u00e9 r3al", "V0LT3", "NULL NULL NULL", "I S33 Y0U"};
+        for (int i = 0; i < 14; i++) {
+            mc.fontRenderer.drawString(lixo[r.nextInt(lixo.length)], r.nextInt(Math.max(1, w - 60)), r.nextInt(Math.max(1, h - 10)), r.nextBoolean() ? 0xD8C860 : 0xB03030);
+        }
+    }
+
+    private static int proximaFalha = 400;
+    private static int falha;
+
+    @SubscribeEvent
+    public static void contarFalhas(TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (e.phase != TickEvent.Phase.END || mc.isGamePaused() || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
+        if (falha > 0) falha--;
+        if (--proximaFalha <= 0) {
+            proximaFalha = 300 + mc.player.getRNG().nextInt(700);
+            falha = 6 + mc.player.getRNG().nextInt(8);
+        }
+    }
+
+    @SubscribeEvent
+    public static void falhar(RenderGameOverlayEvent.Post e) {
+        if (falha <= 0 || e.getType() != RenderGameOverlayEvent.ElementType.ALL || !NivelZero.Opcoes.falhasNaTela) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.player.dimension != NivelZero.DIM) return;
+        riscos(e.getResolution().getScaledWidth(), e.getResolution().getScaledHeight(), 10, new java.util.Random(falha / 3));
+    }
+
+    @SubscribeEvent
+    public static void entortar(net.minecraftforge.client.event.EntityViewRenderEvent.CameraSetup e) {
+        net.minecraft.potion.PotionEffect l = efeitoLoucura();
+        if (l == null) return;
+        int nivel = l.getAmplifier() + 1;
+        float onda = net.minecraft.util.math.MathHelper.sin(Minecraft.getSystemTime() / 900F);
+        e.setRoll(e.getRoll() + Math.min(28F, nivel * 3.5F) + onda * nivel);
+    }
+
+    @SubscribeEvent
+    public static void distorcer(net.minecraftforge.client.event.EntityViewRenderEvent.FOVModifier e) {
+        net.minecraft.potion.PotionEffect l = efeitoLoucura();
+        if (l == null) return;
+        e.setFOV(e.getFOV() + net.minecraft.util.math.MathHelper.sin(Minecraft.getSystemTime() / 600F) * Math.min(20F, (l.getAmplifier() + 1) * 2.5F));
+    }
+
+    private static net.minecraft.potion.PotionEffect efeitoLoucura() {
+        Minecraft mc = Minecraft.getMinecraft();
+        return mc.player == null ? null : mc.player.getActivePotionEffect(Registro.LOUCURA);
+    }
+
+    private static final int ID_ESPIAO = -73002;
+    private static EntidadeEspiao espiao;
+    private static int proximoEspiao = 900;
+    private static int tempoEspiao;
+    private static double baseX, baseZ, ladoX, ladoZ;
+
+    /** A cabeca do Ladrao de Pele aparece numa quina, recua e some. */
+    @SubscribeEvent
+    public static void espiar(TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (e.phase != TickEvent.Phase.END || mc.isGamePaused()) return;
+        if (mc.player == null || mc.world == null || mc.player.dimension != NivelZero.DIM) { espiao = null; return; }
+        if (espiao != null) {
+            tempoEspiao++;
+            // sai em 1 s, encara por 1,5 s e volta em meio segundo
+            double saida = tempoEspiao < 20 ? tempoEspiao / 20.0 : tempoEspiao < 50 ? 1 : 1 - (tempoEspiao - 50) / 10.0;
+            if (tempoEspiao >= 60 || espiao.world != mc.world || mc.player.getDistanceSq(baseX, espiao.posY, baseZ) < 30) {
+                mc.world.removeEntityFromWorld(ID_ESPIAO);
+                espiao = null;
+                return;
+            }
+            double x = baseX + ladoX * 0.75 * saida;
+            double z = baseZ + ladoZ * 0.75 * saida;
+            float giro = (float) (Math.atan2(mc.player.posZ - z, mc.player.posX - x) * 180 / Math.PI) - 90F;
+            espiao.setPosition(x, espiao.posY, z);
+            espiao.rotationYaw = espiao.rotationYawHead = espiao.renderYawOffset = giro;
+            return;
+        }
+        boolean andando = Math.abs(mc.player.posX - mc.player.prevPosX) + Math.abs(mc.player.posZ - mc.player.prevPosZ) > 0.05;
+        if (!andando || --proximoEspiao > 0) return;
+        proximoEspiao = 20;
+        procurarQuina(mc);
+    }
+
+    private static boolean livre(Minecraft mc, BlockPos p) {
+        return mc.world.isAirBlock(p) && mc.world.isAirBlock(p.up());
+    }
+
+    private static void procurarQuina(Minecraft mc) {
+        net.minecraft.util.EnumFacing frente = mc.player.getHorizontalFacing();
+        BlockPos inicio = new BlockPos(mc.player.posX, mc.player.posY + 0.5, mc.player.posZ);
+        for (int dist = 7; dist <= 18; dist++) {
+            for (int desvio = -4; desvio <= 4; desvio++) {
+                BlockPos parede = inicio.offset(frente, dist).offset(frente.rotateY(), desvio);
+                if (livre(mc, parede)) continue;
+                for (net.minecraft.util.EnumFacing lado : new net.minecraft.util.EnumFacing[]{frente.rotateY(), frente.rotateYCCW()}) {
+                    BlockPos quina = parede.offset(lado);
+                    if (!livre(mc, quina) || !livre(mc, quina.offset(frente))) continue;
+                    net.minecraft.util.math.Vec3d olho = mc.player.getPositionEyes(1.0F);
+                    net.minecraft.util.math.Vec3d alvo = new net.minecraft.util.math.Vec3d(quina.getX() + 0.5, quina.getY() + 1.5, quina.getZ() + 0.5);
+                    if (mc.world.rayTraceBlocks(olho, alvo) != null) continue;
+                    BlockPos atras = parede.offset(frente);
+                    BlockPos d = new BlockPos(0, 0, 0).offset(lado);
+                    baseX = atras.getX() + 0.5;
+                    baseZ = atras.getZ() + 0.5;
+                    ladoX = d.getX();
+                    ladoZ = d.getZ();
+                    espiao = new EntidadeEspiao(mc.world);
+                    espiao.setPosition(baseX, inicio.getY(), baseZ);
+                    mc.world.addEntityToWorld(ID_ESPIAO, espiao);
+                    tempoEspiao = 0;
+                    proximoEspiao = 1200 + mc.player.getRNG().nextInt(1800);
+                    return;
+                }
+            }
         }
     }
 

@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "P P",
-    "PPP",
+    "PCP",
     "PPP"
   ],
   "key": {
     "P": {
       "item": "nivelzero:pele_ladrao"
+    },
+    "C": {
+      "item": "nivelzero:cerebro_ladrao"
     }
   },
   "result": {

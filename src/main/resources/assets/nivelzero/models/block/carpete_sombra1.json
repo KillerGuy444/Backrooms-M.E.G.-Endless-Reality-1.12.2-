@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "nivelzero:blocks/carpete_sombra1",
+    "side": "nivelzero:blocks/preto",
+    "bottom": "nivelzero:blocks/preto"
+  }
+}

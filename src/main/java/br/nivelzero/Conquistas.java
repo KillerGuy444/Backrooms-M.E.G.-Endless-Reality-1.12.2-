@@ -50,6 +50,8 @@ public class Conquistas {
     @SubscribeEvent
     public static void morreu(LivingDeathEvent e) {
         if (e.getEntityLiving() instanceof EntityPlayerMP && e.getEntityLiving().dimension == NivelZero.DIM) {
+            net.minecraft.nbt.NBTTagCompound d = e.getEntityLiving().getEntityData();
+            d.setInteger("nz_mortes", d.getInteger("nz_mortes") + 1);
             dar((EntityPlayerMP) e.getEntityLiving(), "morte");
         }
         boolean entidade = e.getEntityLiving() instanceof EntidadeVermezinho || e.getEntityLiving() instanceof EntidadeBacteria

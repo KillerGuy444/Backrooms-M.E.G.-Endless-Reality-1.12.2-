@@ -28,7 +28,7 @@ public class EntidadeLadrao extends EntityMob {
 
     public EntidadeLadrao(World w) {
         super(w);
-        setSize(0.8F, 2.3F);
+        setSize(0.8F, 2.9F);
         experienceValue = 10;
     }
 
@@ -163,6 +163,7 @@ public class EntidadeLadrao extends EntityMob {
     @Override
     protected void dropFewItems(boolean atingido, int saque) {
         if (rand.nextBoolean()) dropItem(Registro.PELE, 1);
+        if (rand.nextInt(4) == 0) dropItem(Registro.CEREBRO, 1); // 25%
     }
 
     @Override public float getBlockPathWeight(BlockPos p) { return 0.0F; }

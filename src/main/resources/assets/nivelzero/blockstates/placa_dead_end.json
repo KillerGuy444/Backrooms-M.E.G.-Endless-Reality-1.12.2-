@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nivelzero:placa_dead_end",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "nivelzero:placa_dead_end",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nivelzero:placa_dead_end",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nivelzero:placa_dead_end",
+      "y": 270
+    }
+  }
+}

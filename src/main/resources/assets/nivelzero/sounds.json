@@ -74,5 +74,11 @@
         "stream": true
       }
     ]
+  },
+  "berro": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:berro"
+    ]
   }
 }

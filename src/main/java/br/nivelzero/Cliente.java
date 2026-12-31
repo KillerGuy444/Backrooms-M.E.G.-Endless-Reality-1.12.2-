@@ -121,40 +121,82 @@ public class Cliente {
 
     private static int proximaFalha = 400;
     private static int falha;
+    private static int ladoLoucura = 1;
+    private static int trocaLado;
+    private static float inclinacao, inclinacaoAntes;
+    private static int proximoZoom = 100;
+    private static int tempoZoom;
+    private static float zoom, zoomAntes;
+
+    /** Nivel da Loucura (0 = sem efeito), limitado a 8. */
+    private static int nivelLoucura() {
+        net.minecraft.potion.PotionEffect l = efeitoLoucura();
+        return l == null ? 0 : Math.min(8, l.getAmplifier() + 1);
+    }
 
     @SubscribeEvent
     public static void contarFalhas(TickEvent.ClientTickEvent e) {
         Minecraft mc = Minecraft.getMinecraft();
-        if (e.phase != TickEvent.Phase.END || mc.isGamePaused() || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
+        if (e.phase != TickEvent.Phase.END || mc.isGamePaused() || mc.player == null) return;
+        java.util.Random r = mc.player.getRNG();
+        int nivel = nivelLoucura();
+
+        // falhas: quanto mais loucura, mais frequentes e longas
         if (falha > 0) falha--;
-        if (--proximaFalha <= 0) {
-            proximaFalha = 300 + mc.player.getRNG().nextInt(700);
-            falha = 6 + mc.player.getRNG().nextInt(8);
+        if (mc.player.dimension == NivelZero.DIM || nivel > 0) {
+            if (nivel > 0) proximaFalha = Math.min(proximaFalha, 400 - nivel * 40);
+            if (--proximaFalha <= 0) {
+                proximaFalha = Math.max(60, (300 + r.nextInt(700)) / (1 + nivel));
+                falha = 6 + r.nextInt(8) + nivel * 2;
+            }
         }
+
+        // a visao pende para um lado e depois para o outro, em momentos aleatorios
+        if (--trocaLado <= 0) {
+            trocaLado = 60 + r.nextInt(160);
+            ladoLoucura = r.nextBoolean() ? 1 : -1;
+        }
+        inclinacaoAntes = inclinacao;
+        inclinacao += (ladoLoucura * Math.min(34F, nivel * 4.2F) - inclinacao) * 0.06F;
+
+        // zoom repentino
+        if (tempoZoom > 0) tempoZoom--;
+        if (nivel > 0 && --proximoZoom <= 0) {
+            proximoZoom = Math.max(50, 120 + r.nextInt(240) - nivel * 15);
+            tempoZoom = 15 + r.nextInt(30);
+        }
+        zoomAntes = zoom;
+        float alvo = nivel > 0 && tempoZoom > 0 ? Math.min(0.6F, 0.25F + nivel * 0.045F) : 0F;
+        zoom += (alvo - zoom) * 0.3F;
     }
 
     @SubscribeEvent
     public static void falhar(RenderGameOverlayEvent.Post e) {
         if (falha <= 0 || e.getType() != RenderGameOverlayEvent.ElementType.ALL || !NivelZero.Opcoes.falhasNaTela) return;
-        Minecraft mc = Minecraft.getMinecraft();
-        if (mc.player.dimension != NivelZero.DIM) return;
-        riscos(e.getResolution().getScaledWidth(), e.getResolution().getScaledHeight(), 10, new java.util.Random(falha / 3));
+        int nivel = nivelLoucura();
+        int w = e.getResolution().getScaledWidth();
+        int h = e.getResolution().getScaledHeight();
+        java.util.Random r = new java.util.Random(falha / 3);
+        riscos(w, h, 10 + nivel * 6, r);
+        for (int i = 0; i < nivel / 2; i++) {
+            int y = r.nextInt(h);
+            Gui.drawRect(0, y, w, y + 3 + r.nextInt(8), 0x55000000);
+        }
     }
 
     @SubscribeEvent
     public static void entortar(net.minecraftforge.client.event.EntityViewRenderEvent.CameraSetup e) {
-        net.minecraft.potion.PotionEffect l = efeitoLoucura();
-        if (l == null) return;
-        int nivel = l.getAmplifier() + 1;
-        float onda = net.minecraft.util.math.MathHelper.sin(Minecraft.getSystemTime() / 900F);
-        e.setRoll(e.getRoll() + Math.min(28F, nivel * 3.5F) + onda * nivel);
+        float p = (float) e.getRenderPartialTicks();
+        e.setRoll(e.getRoll() + inclinacaoAntes + (inclinacao - inclinacaoAntes) * p);
     }
 
     @SubscribeEvent
     public static void distorcer(net.minecraftforge.client.event.EntityViewRenderEvent.FOVModifier e) {
-        net.minecraft.potion.PotionEffect l = efeitoLoucura();
-        if (l == null) return;
-        e.setFOV(e.getFOV() + net.minecraft.util.math.MathHelper.sin(Minecraft.getSystemTime() / 600F) * Math.min(20F, (l.getAmplifier() + 1) * 2.5F));
+        int nivel = nivelLoucura();
+        float p = (float) e.getRenderPartialTicks();
+        float onda = net.minecraft.util.math.MathHelper.sin(Minecraft.getSystemTime() / 600F) * Math.min(20F, nivel * 2.5F);
+        float perto = zoomAntes + (zoom - zoomAntes) * p;
+        e.setFOV((e.getFOV() + onda) * (1F - perto));
     }
 
     private static net.minecraft.potion.PotionEffect efeitoLoucura() {

@@ -4,6 +4,10 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -12,11 +16,25 @@ import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 @Mod.EventBusSubscriber(modid = NivelZero.ID)
 public class Conquistas {
     public static void dar(EntityPlayerMP p, String nome) {
+        // a raiz da o nome "Backrooms" a aba
+        Advancement raiz = p.getServer().getAdvancementManager().getAdvancement(new ResourceLocation(NivelZero.ID, "raiz"));
+        if (raiz != null && !p.getAdvancements().getProgress(raiz).isDone()) p.getAdvancements().grantCriterion(raiz, "c");
         Advancement a = p.getServer().getAdvancementManager().getAdvancement(new ResourceLocation(NivelZero.ID, nome));
         if (a == null || p.getAdvancements().getProgress(a).isDone()) return;
         p.getAdvancements().grantCriterion(a, "c");
         NivelZero.REDE.sendTo(new PacoteConquista(nome), p);
+        anunciar(p, nome);
         if (!nome.equals("tudo")) verificarTudo(p);
+    }
+
+    /** Mensagem no chat com o nome em amarelo escuro (o chat so aceita as 16 cores do jogo). */
+    private static void anunciar(EntityPlayerMP p, String nome) {
+        if (!p.world.getGameRules().getBoolean("announceAdvancements")) return;
+        ITextComponent titulo = new TextComponentString("[")
+                .appendSibling(new TextComponentTranslation("nivelzero.conquista." + nome))
+                .appendText("]");
+        titulo.getStyle().setColor(TextFormatting.GOLD);
+        p.getServer().getPlayerList().sendMessage(new TextComponentTranslation("chat.type.advancement.task", p.getDisplayName(), titulo));
     }
 
     private static final String[] TODAS = {"level0", "cacador", "garras", "boneca", "louise", "julius", "saida", "morte", "cano", "onde", "cama"};

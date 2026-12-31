@@ -11,10 +11,10 @@
     },
     "frame": "task",
     "show_toast": false,
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "hidden": false
   },
-  "parent": "nivelzero:level0",
+  "parent": "nivelzero:raiz",
   "criteria": {
     "c": {
       "trigger": "minecraft:impossible"

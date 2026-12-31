@@ -64,8 +64,10 @@ nivelzero.conquista.tudo=Isso tudo é seu...
 nivelzero.conquista.tudo.desc=Consiga todas as conquistas.
 nivelzero.conquista.cama=Pensou que era o seu mundo?
 nivelzero.conquista.cama.desc=Tente dormir nas Backrooms.
-nivelzero.locate.uso=Uso: /locate backrooms no_clip
+nivelzero.locate.uso=Uso: /locate backrooms no_clip | /locate structure_backrooms | /locate passage_backrooms
 nivelzero.locate.overworld=Use este comando no Overworld.
 nivelzero.locate.nada=Nenhuma entrada encontrada por perto.
 nivelzero.locate.achou=Entrada das Backrooms em X=%s Z=%s
 death.attack.nivelzero.cama=%1$s pensou que era o seu mundo
+nivelzero.conquista.raiz=Backrooms
+nivelzero.conquista.raiz.desc=Você sabe que este lugar existe.

@@ -56,14 +56,15 @@ public class GeradorOverworld implements IWorldGenerator {
     }
 
     /** Procura em aneis, do mais perto para o mais longe. Retorna null se nao achar. */
-    public static BlockPos localizar(World w, BlockPos de) {
+    /** tipo: 0 = qualquer, 1 = estrutura, 2 = passagem. */
+    public static BlockPos localizar(World w, BlockPos de, int tipo) {
         int ox = de.getX() >> 4;
         int oz = de.getZ() >> 4;
         for (int raio = 0; raio <= 400; raio++) {
             for (int i = -raio; i <= raio; i++) {
                 int[][] borda = {{i, -raio}, {i, raio}, {-raio, i}, {raio, i}};
                 for (int[] b : borda) {
-                    if (temEstrutura(w, ox + b[0], oz + b[1]) || temPassagem(w, ox + b[0], oz + b[1])) {
+                    if (tipo != 2 && temEstrutura(w, ox + b[0], oz + b[1]) || tipo != 1 && temPassagem(w, ox + b[0], oz + b[1])) {
                         return new BlockPos((ox + b[0]) * 16 + 16, 64, (oz + b[1]) * 16 + 16);
                     }
                 }

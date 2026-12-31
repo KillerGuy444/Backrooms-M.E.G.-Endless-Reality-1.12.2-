@@ -64,8 +64,10 @@ nivelzero.conquista.tudo=All of this is yours...
 nivelzero.conquista.tudo.desc=Get every achievement.
 nivelzero.conquista.cama=Did you think this was your world?
 nivelzero.conquista.cama.desc=Try to sleep in the Backrooms.
-nivelzero.locate.uso=Usage: /locate backrooms no_clip
+nivelzero.locate.uso=Usage: /locate backrooms no_clip | /locate structure_backrooms | /locate passage_backrooms
 nivelzero.locate.overworld=Use this command in the Overworld.
 nivelzero.locate.nada=No entrance found nearby.
 nivelzero.locate.achou=Backrooms entrance at X=%s Z=%s
 death.attack.nivelzero.cama=%1$s thought this was their world
+nivelzero.conquista.raiz=Backrooms
+nivelzero.conquista.raiz.desc=You know this place exists.

@@ -143,17 +143,22 @@ public class Eventos {
     @SubscribeEvent
     public static void localizar(net.minecraftforge.event.CommandEvent e) {
         String[] a = e.getParameters();
-        if (!e.getCommand().getName().equals("locate") || a.length < 1 || !a[0].equals("backrooms")) return;
+        if (!e.getCommand().getName().equals("locate") || a.length < 1) return;
+        int tipo;
+        if (a[0].equals("structure_backrooms")) tipo = 1;
+        else if (a[0].equals("passage_backrooms")) tipo = 2;
+        else if (a[0].equals("backrooms")) tipo = 0;
+        else return;
         e.setCanceled(true);
         net.minecraft.command.ICommandSender s = e.getSender();
         if (!s.canUseCommand(2, "locate")) return;
         net.minecraft.util.text.ITextComponent msg;
-        if (a.length != 2 || !a[1].equals("no_clip")) {
+        if (tipo == 0 ? a.length != 2 || !a[1].equals("no_clip") : a.length != 1) {
             msg = new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.uso");
         } else if (s.getEntityWorld().provider.getDimension() != 0) {
             msg = new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.overworld");
         } else {
-            BlockPos b = GeradorOverworld.localizar(s.getEntityWorld(), s.getPosition());
+            BlockPos b = GeradorOverworld.localizar(s.getEntityWorld(), s.getPosition(), tipo);
             msg = b == null ? new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.nada")
                     : new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.achou", b.getX(), b.getZ());
         }

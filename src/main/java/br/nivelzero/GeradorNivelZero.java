@@ -182,7 +182,7 @@ public class GeradorNivelZero implements IChunkGenerator {
             for (int z = 0; z < 16; z++) {
                 int wx = cx * 16 + x;
                 int wz = cz * 16 + z;
-                                coluna(c, x, z, 60, 63, Registro.PAPEL.getDefaultState());
+                                if (salaEm(wx, wz) == 6) coluna(c, x, z, 60, 63, Registro.PAPEL.getDefaultState()); // so o fosso da Room 6 tem paredes
                 c.setBlockState(x, 64, z, Registro.CARPETE.getDefaultState());
                 c.setBlockState(x, 69, z, Registro.TETO.getDefaultState());
                 if (lampada(wx, wz)) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());

@@ -11,13 +11,13 @@
     },
     "frame": "task",
     "show_toast": false,
-    "announce_to_chat": true,
-    "hidden": false,
-    "background": "nivelzero:textures/gui/fundo_conquistas.png"
+    "announce_to_chat": false,
+    "hidden": false
   },
   "criteria": {
     "c": {
       "trigger": "minecraft:impossible"
     }
-  }
+  },
+  "parent": "nivelzero:raiz"
 }

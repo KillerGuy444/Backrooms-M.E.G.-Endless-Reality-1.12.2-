@@ -145,7 +145,7 @@ public class EntidadeLadrao extends EntityMob {
         setCustomNameTag("");
         setAlwaysRenderNameTag(false);
         setSneaking(false);
-        playSound(Registro.BERRO, 0.9F, 1.0F);
+        playSound(Registro.BERRO, 0.8F, 1.0F);
     }
 
     @Override

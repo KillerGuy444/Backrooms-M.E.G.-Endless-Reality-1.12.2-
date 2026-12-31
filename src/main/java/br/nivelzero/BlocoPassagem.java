@@ -25,7 +25,7 @@ public class BlocoPassagem extends BlocoBase {
     @Override
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(IBlockState s, World w, BlockPos p, Random r) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 2; i++) {
             // em particulas de redstone, os tres ultimos valores sao a cor
             w.spawnParticle(EnumParticleTypes.REDSTONE, p.getX() + r.nextDouble(), p.getY() + r.nextDouble(),
                     p.getZ() + 0.2 + r.nextDouble() * 0.6, 1.0D, 0.85D, 0.05D);

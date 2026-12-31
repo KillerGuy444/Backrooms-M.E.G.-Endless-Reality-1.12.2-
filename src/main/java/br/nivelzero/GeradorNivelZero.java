@@ -45,7 +45,19 @@ public class GeradorNivelZero implements IChunkGenerator {
     }
 
     /** 0 = labirinto comum; 2 a 8 = salas especiais (uma por chunk). Chance = valor / N chunks. */
+    private final java.util.Map<Long, Integer> salas = new java.util.HashMap<>();
+
     int sala(int cx, int cz) {
+        Long chave = ((long) cx << 32) ^ (cz & 0xFFFFFFFFL);
+        Integer t = salas.get(chave);
+        if (t == null) {
+            t = sortearSala(cx, cz);
+            salas.put(chave, t);
+        }
+        return t;
+    }
+
+    private int sortearSala(int cx, int cz) {
         if (Math.abs(cx) <= 1 && Math.abs(cz) <= 1) return 0;
         Random r = sorteio(cx, cz, 7);
         if (r.nextFloat() < 0.05F / 10) return 6;
@@ -170,8 +182,7 @@ public class GeradorNivelZero implements IChunkGenerator {
             for (int z = 0; z < 16; z++) {
                 int wx = cx * 16 + x;
                 int wz = cz * 16 + z;
-                c.setBlockState(x, 59, z, Blocks.BEDROCK.getDefaultState());
-                coluna(c, x, z, 60, 63, Registro.PAPEL.getDefaultState());
+                                coluna(c, x, z, 60, 63, Registro.PAPEL.getDefaultState());
                 c.setBlockState(x, 64, z, Registro.CARPETE.getDefaultState());
                 c.setBlockState(x, 69, z, Registro.TETO.getDefaultState());
                 if (lampada(wx, wz)) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());

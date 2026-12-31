@@ -48,10 +48,10 @@ public class EntidadeBacteria extends EntityMob {
             return;
         }
         if (getAttackTarget() != p) {
-            if (!canEntityBeSeen(p)) return;
+            if (ticksExisted % 5 != 0 || !canEntityBeSeen(p)) return;
             setAttackTarget(p);
             if (recargaRugido == 0) {
-                playSound(Registro.RUGIDO, 3.0F, 1.0F);
+                playSound(Registro.RUGIDO, 0.7F, 1.0F);
                 p.addPotionEffect(new PotionEffect(MobEffects.NAUSEA, 100, 4));
                 p.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS, 100, 2));
                 recargaRugido = 600;
@@ -81,4 +81,7 @@ public class EntidadeBacteria extends EntityMob {
     @Override protected SoundEvent getAmbientSound() { return Registro.FALHA; }
     @Override protected SoundEvent getHurtSound(DamageSource d) { return Registro.ESTALO; }
     @Override protected SoundEvent getDeathSound() { return Registro.RUGIDO; }
+
+    @Override protected float getSoundVolume() { return 0.3F; }
+    @Override public int getTalkInterval() { return 240; }
 }

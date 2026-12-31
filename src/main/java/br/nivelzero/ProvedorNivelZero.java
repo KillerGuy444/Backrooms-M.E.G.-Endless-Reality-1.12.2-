@@ -21,14 +21,14 @@ public class ProvedorNivelZero extends WorldProvider {
 
     @Override
     protected void generateLightBrightnessTable() {
-        for (int i = 0; i <= 15; i++) lightBrightnessTable[i] = 0.7F + 0.3F * i / 15F;
+        for (int i = 0; i <= 15; i++) lightBrightnessTable[i] = 0.55F + 0.45F * i / 15F;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
-    public Vec3d getFogColor(float a, float b) { return new Vec3d(0.45, 0.40, 0.18); }
+    public Vec3d getFogColor(float a, float b) { return new Vec3d(0.02, 0.018, 0.005); }
 
     @Override
     @SideOnly(Side.CLIENT)
-    public boolean doesXZShowFog(int x, int z) { return true; }
+    public boolean doesXZShowFog(int x, int z) { return false; }
 }

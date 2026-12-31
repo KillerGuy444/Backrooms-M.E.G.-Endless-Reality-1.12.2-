@@ -28,6 +28,7 @@ public class ItemManto extends ItemArmor {
         if (!w.isRemote && !p.getEntityData().getBoolean("nz_manto")) {
             p.getEntityData().setBoolean("nz_manto", true);
             p.addPotionEffect(new PotionEffect(MobEffects.INVISIBILITY, 100, 0));
+            if (p instanceof net.minecraft.entity.player.EntityPlayerMP) Conquistas.dar((net.minecraft.entity.player.EntityPlayerMP) p, "onde");
         }
     }
 }

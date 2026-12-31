@@ -14,7 +14,7 @@ public class MusicaNivelZero extends MovingSound {
         super(Registro.MUSICA, SoundCategory.AMBIENT);
         repeat = true;
         repeatDelay = 0;
-        volume = 0.3F;
+        volume = 0.65F;
         attenuationType = ISound.AttenuationType.NONE;
     }
 

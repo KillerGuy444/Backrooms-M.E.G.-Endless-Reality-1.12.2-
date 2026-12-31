@@ -145,7 +145,7 @@ public class EntidadeLadrao extends EntityMob {
         setCustomNameTag("");
         setAlwaysRenderNameTag(false);
         setSneaking(false);
-        playSound(Registro.BERRO, 5.0F, 1.0F);
+        playSound(Registro.BERRO, 0.9F, 1.0F);
     }
 
     @Override
@@ -168,4 +168,7 @@ public class EntidadeLadrao extends EntityMob {
     @Override public float getBlockPathWeight(BlockPos p) { return 0.0F; }
     @Override protected SoundEvent getHurtSound(DamageSource d) { return Registro.ESTALO; }
     @Override protected SoundEvent getDeathSound() { return Registro.RUGIDO; }
+
+    @Override protected float getSoundVolume() { return 0.3F; }
+    @Override public int getTalkInterval() { return 240; }
 }

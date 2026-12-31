@@ -57,8 +57,8 @@ public class EntidadeVermezinho extends EntityMob {
             return;
         }
         if (getAttackTarget() != p) {
-            if (!canEntityBeSeen(p)) return;
-            playSound(Registro.GUINCHO, 1.0F, 1.0F);
+            if (ticksExisted % 5 != 0 || !canEntityBeSeen(p)) return;
+            playSound(Registro.GUINCHO, 0.35F, 1.0F);
             setAttackTarget(p);
         }
         getLookHelper().setLookPositionWithEntity(p, 30F, 30F);
@@ -72,7 +72,7 @@ public class EntidadeVermezinho extends EntityMob {
         recarga = 30;
         boolean acertou = super.attackEntityAsMob(alvo);
         if (acertou && alvo instanceof EntityPlayerMP) {
-            playSound(Registro.MORDIDA, 1.0F, 1.0F);
+            playSound(Registro.MORDIDA, 0.35F, 1.0F);
             String chave = "trauma_" + alvo.getUniqueID();
             if (!getEntityData().getBoolean(chave)) {
                 getEntityData().setBoolean(chave, true);
@@ -92,5 +92,8 @@ public class EntidadeVermezinho extends EntityMob {
     @Override protected SoundEvent getAmbientSound() { return Registro.ESTALO; }
     @Override protected SoundEvent getHurtSound(DamageSource d) { return Registro.ESTALO; }
     @Override protected SoundEvent getDeathSound() { return Registro.ESTALO; }
-    @Override protected void playStepSound(BlockPos p, Block b) { playSound(Registro.RASTEJO, 0.3F, 1.0F); }
+    @Override protected void playStepSound(BlockPos p, Block b) { playSound(Registro.RASTEJO, 0.1F, 1.0F); }
+
+    @Override protected float getSoundVolume() { return 0.3F; }
+    @Override public int getTalkInterval() { return 240; }
 }

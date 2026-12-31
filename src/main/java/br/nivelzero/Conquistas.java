@@ -16,6 +16,17 @@ public class Conquistas {
         if (a == null || p.getAdvancements().getProgress(a).isDone()) return;
         p.getAdvancements().grantCriterion(a, "c");
         NivelZero.REDE.sendTo(new PacoteConquista(nome), p);
+        if (!nome.equals("tudo")) verificarTudo(p);
+    }
+
+    private static final String[] TODAS = {"level0", "cacador", "garras", "boneca", "louise", "julius", "saida", "morte", "cano", "onde", "cama"};
+
+    private static void verificarTudo(EntityPlayerMP p) {
+        for (String n : TODAS) {
+            Advancement a = p.getServer().getAdvancementManager().getAdvancement(new ResourceLocation(NivelZero.ID, n));
+            if (a == null || !p.getAdvancements().getProgress(a).isDone()) return;
+        }
+        dar(p, "tudo");
     }
 
     @SubscribeEvent
@@ -35,6 +46,9 @@ public class Conquistas {
         EntityPlayer p = e.player;
         if (p instanceof EntityPlayerMP && e.crafting.getItem() == Registro.GARRA) {
             dar((EntityPlayerMP) p, "garras");
+        }
+        if (p instanceof EntityPlayerMP && e.crafting.getItem() == Registro.CANO) {
+            dar((EntityPlayerMP) p, "cano");
         }
     }
 }

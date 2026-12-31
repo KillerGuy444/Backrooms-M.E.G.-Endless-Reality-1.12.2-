@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "nivelzero:papel_amarelo"
+    },
+    "title": {
+      "translate": "nivelzero.conquista.cano"
+    },
+    "description": {
+      "translate": "nivelzero.conquista.cano.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "nivelzero:level0",
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

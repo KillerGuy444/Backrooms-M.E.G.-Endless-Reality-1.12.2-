@@ -60,14 +60,27 @@ public class Registro {
     public static final SoundEvent RUGIDO = som("rugido");
     public static final SoundEvent MUSICA = som("musica");
     public static final SoundEvent BERRO = som("berro");
+    public static final SoundEvent PASSOS = som("passos");
+    public static final SoundEvent BATIDA = som("batida");
+    public static final SoundEvent RESPIRO = som("respiro");
 
     private static SoundEvent som(String n) {
         ResourceLocation r = new ResourceLocation(NivelZero.ID, n);
         return new SoundEvent(r).setRegistryName(r);
     }
 
+    /** Blocos de cenario: nao quebram e nao explodem (a Boneca e o sangue continuam coletaveis). */
+    private static void blindar() {
+        for (Block b : BLOCOS) {
+            if (b != BONECA && b != SANGUE) b.setBlockUnbreakable().setResistance(6000000.0F);
+        }
+        for (Block b : PAREDES) b.setBlockUnbreakable().setResistance(6000000.0F);
+        PLACA.setBlockUnbreakable().setResistance(6000000.0F);
+    }
+
     @SubscribeEvent
     public static void blocos(RegistryEvent.Register<Block> e) {
+        blindar();
         e.getRegistry().registerAll(BLOCOS);
         e.getRegistry().registerAll(PAREDES);
         e.getRegistry().register(PLACA);
@@ -81,7 +94,7 @@ public class Registro {
 
     @SubscribeEvent
     public static void sons(RegistryEvent.Register<SoundEvent> e) {
-        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO, MUSICA, BERRO);
+        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO, MUSICA, BERRO, PASSOS, BATIDA, RESPIRO);
     }
 
     @SubscribeEvent

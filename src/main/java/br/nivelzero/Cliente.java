@@ -59,6 +59,56 @@ public class Cliente {
         ModelLoader.setCustomModelResourceLocation(i, 0, new ModelResourceLocation(i.getRegistryName(), "inventory"));
     }
 
+    private static final java.util.Map<String, Long> ULTIMO = new java.util.HashMap<>();
+
+    /** Impede que muitos sons iguais ocupem todos os canais de audio e cortem o resto do jogo. */
+    @SubscribeEvent
+    public static void limitar(PlaySoundEvent e) {
+        net.minecraft.util.ResourceLocation r = e.getSound().getSoundLocation();
+        if (!r.toString().startsWith(NivelZero.ID + ":") || r.toString().endsWith(":musica")) return;
+        long agora = Minecraft.getSystemTime();
+        Long antes = ULTIMO.get(r.toString());
+        if (antes != null && agora - antes < 600L) e.setResultSound(null);
+        else ULTIMO.put(r.toString(), agora);
+    }
+
+    private static int proximoSusto = 600;
+
+    /** Sons raros atras do jogador: passos, batidas e respiracao. */
+    @SubscribeEvent
+    public static void sustos(TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (e.phase != TickEvent.Phase.END || mc.isGamePaused() || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
+        if (--proximoSusto > 0) return;
+        java.util.Random r = mc.player.getRNG();
+        proximoSusto = 600 + r.nextInt(1200);
+        net.minecraft.util.SoundEvent[] sons = {Registro.PASSOS, Registro.BATIDA, Registro.RESPIRO};
+        double rad = mc.player.rotationYaw * Math.PI / 180;
+        double d = 4 + r.nextInt(6);
+        mc.world.playSound(mc.player.posX + Math.sin(rad) * d, mc.player.posY + 1, mc.player.posZ - Math.cos(rad) * d,
+                sons[r.nextInt(3)], SoundCategory.AMBIENT, 0.8F, 1.0F, false);
+    }
+
+    @SubscribeEvent
+    public static void corrompida(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Post e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (!(e.getGui() instanceof net.minecraft.client.gui.GuiGameOver) || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
+        // muda o desenho a cada 120 ms
+        java.util.Random r = new java.util.Random(Minecraft.getSystemTime() / 120L);
+        int w = e.getGui().width;
+        int h = e.getGui().height;
+        int[] cores = {0x88C9B458, 0x88000000, 0x55FF0040, 0x5500FFE0, 0xAA8A7A2E};
+        for (int i = 0; i < 14; i++) {
+            int y = r.nextInt(h);
+            int x = r.nextInt(w) - 40;
+            Gui.drawRect(x, y, x + 20 + r.nextInt(w / 2), y + 1 + r.nextInt(6), cores[r.nextInt(cores.length)]);
+        }
+        String[] lixo = {"N0_CL1P", "L3V3L 0 ??", "ERR0R SSAM404", "#### ###", "Y0U D13D", "n\u00e3o \u00e9 r3al"};
+        for (int i = 0; i < 4; i++) {
+            mc.fontRenderer.drawString(lixo[r.nextInt(lixo.length)], r.nextInt(Math.max(1, w - 60)), r.nextInt(h - 10), 0xD8C860);
+        }
+    }
+
     @SubscribeEvent
     public static void musica(PlaySoundEvent e) {
         Minecraft mc = Minecraft.getMinecraft();

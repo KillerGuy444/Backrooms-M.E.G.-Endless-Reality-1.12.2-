@@ -71,6 +71,17 @@ public class Eventos {
     }
 
     private static final java.util.Map<Long, Long> SORTEADOS = new java.util.HashMap<>();
+    private static GeradorNivelZero consultas;
+    private static net.minecraft.world.World mundoDaConsulta;
+
+    private static GeradorNivelZero consulta(net.minecraft.world.World w) {
+        if (mundoDaConsulta != w) {
+            mundoDaConsulta = w;
+            consultas = new GeradorNivelZero(w);
+        }
+        return consultas;
+    }
+
     private static final long ESPERA = 6000; // um chunk so e sorteado de novo depois de 5 minutos
 
     /** Cada chunk perto do jogador: Vermezinho 65% a cada 6 chunks, Bacteria 35% a cada 10. */
@@ -87,7 +98,7 @@ public class Eventos {
                 Long antes = SORTEADOS.get(chave);
                 if (antes != null && agora >= antes && agora - antes < ESPERA) continue;
                 SORTEADOS.put(chave, agora);
-                float bonus = new GeradorNivelZero(p.world).sala(cx, cz) != 0 ? 2F : 1F;
+                float bonus = consulta(p.world).sala(cx, cz) != 0 ? 2F : 1F;
                 if ((Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16) || !p.world.isAirBlock(b) || p.world.isAirBlock(b.down())) continue;
                 if (p.getRNG().nextFloat() < bonus * 0.65F / 6F && quantos(p, EntidadeVermezinho.class) < 12) {
                     soltar(p, new EntidadeVermezinho(p.world), b);
@@ -136,16 +147,17 @@ public class Eventos {
         e.setCanceled(true);
         net.minecraft.command.ICommandSender s = e.getSender();
         if (!s.canUseCommand(2, "locate")) return;
-        String msg;
+        net.minecraft.util.text.ITextComponent msg;
         if (a.length != 2 || !a[1].equals("no_clip")) {
-            msg = "Uso: /locate backrooms no_clip";
+            msg = new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.uso");
         } else if (s.getEntityWorld().provider.getDimension() != 0) {
-            msg = "Use este comando no Overworld.";
+            msg = new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.overworld");
         } else {
             BlockPos b = GeradorOverworld.localizar(s.getEntityWorld(), s.getPosition());
-            msg = b == null ? "Nenhuma entrada encontrada por perto." : "Entrada das Backrooms em X=" + b.getX() + " Z=" + b.getZ();
+            msg = b == null ? new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.nada")
+                    : new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.achou", b.getX(), b.getZ());
         }
-        s.sendMessage(new net.minecraft.util.text.TextComponentString(msg));
+        s.sendMessage(msg);
     }
 
     @SubscribeEvent

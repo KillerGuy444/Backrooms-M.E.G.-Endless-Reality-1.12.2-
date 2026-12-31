@@ -98,5 +98,38 @@
     "sounds": [
       "nivelzero:respiro"
     ]
+  },
+  "gosma": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:gosma"
+    ]
+  },
+  "morte_verme": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:morte_verme"
+    ]
+  },
+  "morte_bacteria": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:morte_bacteria"
+    ]
+  },
+  "morte_ladrao": {
+    "category": "hostile",
+    "sounds": [
+      "nivelzero:morte_ladrao"
+    ]
+  },
+  "tema": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "nivelzero:tema",
+        "stream": true
+      }
+    ]
   }
 }

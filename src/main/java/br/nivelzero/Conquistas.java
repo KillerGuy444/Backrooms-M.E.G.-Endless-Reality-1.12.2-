@@ -37,7 +37,7 @@ public class Conquistas {
         p.getServer().getPlayerList().sendMessage(new TextComponentTranslation("chat.type.advancement.task", p.getDisplayName(), titulo));
     }
 
-    private static final String[] TODAS = {"level0", "cacador", "garras", "boneca", "louise", "julius", "saida", "morte", "cano", "onde", "cama"};
+    private static final String[] TODAS = {"level0", "cacador", "garras", "boneca", "louise", "julius", "saida", "morte", "cano", "onde", "cama", "amigo", "sangue", "medo"};
 
     private static void verificarTudo(EntityPlayerMP p) {
         for (String n : TODAS) {
@@ -53,6 +53,19 @@ public class Conquistas {
             net.minecraft.nbt.NBTTagCompound d = e.getEntityLiving().getEntityData();
             d.setInteger("nz_mortes", d.getInteger("nz_mortes") + 1);
             dar((EntityPlayerMP) e.getEntityLiving(), "morte");
+        }
+        net.minecraft.entity.Entity autor = e.getSource().getTrueSource();
+        if (e.getEntityLiving() instanceof EntityPlayerMP) {
+            net.minecraft.util.SoundEvent som = autor instanceof EntidadeBacteria ? Registro.MORTE_BACTERIA
+                    : autor instanceof EntidadeLadrao ? Registro.MORTE_LADRAO
+                    : autor instanceof EntidadeVermezinho ? Registro.MORTE_VERME : null;
+            if (som != null) {
+                e.getEntityLiving().world.playSound(null, e.getEntityLiving().getPosition(), som,
+                        net.minecraft.util.SoundCategory.HOSTILE, 0.9F, 1.0F);
+            }
+        }
+        if (e.getEntityLiving() instanceof EntidadeLadrao && autor instanceof EntityPlayerMP) {
+            dar((EntityPlayerMP) autor, "amigo");
         }
         boolean entidade = e.getEntityLiving() instanceof EntidadeVermezinho || e.getEntityLiving() instanceof EntidadeBacteria
                 || e.getEntityLiving() instanceof EntidadeLadrao;

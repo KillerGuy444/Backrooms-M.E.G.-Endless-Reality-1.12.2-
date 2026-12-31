@@ -24,7 +24,7 @@ public class Registro {
     public static final Block LAMPADA = new BlocoLampada();
     public static final Block BONECA = new BlocoBoneca();
     public static final Block PASSAGEM = new BlocoPassagem();
-    public static final BlocoParede[] PAREDES = {new BlocoParede("msg_see"), new BlocoParede("msg_died"), new BlocoParede("msg_real"), new BlocoParede("msg_who"), new BlocoParede("msg_reality"), new BlocoParede("msg_ssam"), new BlocoParede("msg_yuriosu"), new BlocoParede("msg_jerry"), new BlocoParede("seta_direita"), new BlocoParede("seta_esquerda"), new BlocoParede("seta_cima"), new BlocoParede("seta_baixo")};
+    public static final BlocoParede[] PAREDES = {new BlocoParede("msg_see"), new BlocoParede("msg_died"), new BlocoParede("msg_real"), new BlocoParede("msg_who"), new BlocoParede("msg_reality"), new BlocoParede("msg_ssam"), new BlocoParede("msg_yuriosu"), new BlocoParede("msg_jerry"), new BlocoParede("seta_direita"), new BlocoParede("seta_esquerda"), new BlocoParede("seta_cima"), new BlocoParede("seta_baixo"), new BlocoParede("msg_level1")};
     public static final Item FIO = new ItemFio();
     public static final Item GARRA = new ItemGarra();
     public static final Block SANGUE = new BlocoSangue();
@@ -71,6 +71,11 @@ public class Registro {
     public static final SoundEvent PASSOS = som("passos");
     public static final SoundEvent BATIDA = som("batida");
     public static final SoundEvent RESPIRO = som("respiro");
+    public static final SoundEvent GOSMA = som("gosma");
+    public static final SoundEvent MORTE_VERME = som("morte_verme");
+    public static final SoundEvent MORTE_BACTERIA = som("morte_bacteria");
+    public static final SoundEvent MORTE_LADRAO = som("morte_ladrao");
+    public static final SoundEvent TEMA = som("tema");
 
     private static SoundEvent som(String n) {
         ResourceLocation r = new ResourceLocation(NivelZero.ID, n);
@@ -107,7 +112,7 @@ public class Registro {
 
     @SubscribeEvent
     public static void sons(RegistryEvent.Register<SoundEvent> e) {
-        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO, MUSICA, BERRO, PASSOS, BATIDA, RESPIRO);
+        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO, MUSICA, BERRO, PASSOS, BATIDA, RESPIRO, GOSMA, MORTE_VERME, MORTE_BACTERIA, MORTE_LADRAO, TEMA);
     }
 
     @SubscribeEvent

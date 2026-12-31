@@ -52,6 +52,7 @@ public class ItemCano extends Item {
         ItemStack s = p.getHeldItem(mao);
         if (!w.isRemote && Ilusoes.ativa(p) && !p.getCooldownTracker().hasCooldown(this)) {
             Ilusoes.encerrar(p);
+            if (p instanceof net.minecraft.entity.player.EntityPlayerMP) Conquistas.dar((net.minecraft.entity.player.EntityPlayerMP) p, "medo");
             w.playSound(null, p.getPosition(), Registro.TINIDO, SoundCategory.PLAYERS, 1.0F, 1.0F);
             for (EntidadeVermezinho v : w.getEntitiesWithinAABB(EntidadeVermezinho.class, p.getEntityBoundingBox().grow(4))) {
                 v.atordoar(40);

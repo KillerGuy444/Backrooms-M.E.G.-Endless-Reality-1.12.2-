@@ -29,9 +29,9 @@ public class EntidadeVermezinho extends EntityMob {
     @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
-        getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(5.0D);
-        getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(2.0D);
-        getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.25D);
+        getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(8.0D);
+        getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(5.0D);
+        getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.34D);
         getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(32.0D);
     }
 
@@ -62,7 +62,7 @@ public class EntidadeVermezinho extends EntityMob {
             setAttackTarget(p);
         }
         getLookHelper().setLookPositionWithEntity(p, 30F, 30F);
-        if (ticksExisted % 10 == 0) getNavigator().tryMoveToEntityLiving(p, 1.4D);
+        if (ticksExisted % 10 == 0) getNavigator().tryMoveToEntityLiving(p, 1.0D);
         if (recarga == 0 && getDistanceSq(p) < 4.0D && canEntityBeSeen(p)) attackEntityAsMob(p);
     }
 
@@ -72,7 +72,7 @@ public class EntidadeVermezinho extends EntityMob {
         recarga = 30;
         boolean acertou = super.attackEntityAsMob(alvo);
         if (acertou && alvo instanceof EntityPlayerMP) {
-            playSound(Registro.MORDIDA, 0.35F, 1.0F);
+            playSound(Registro.GOSMA, 0.35F, 1.0F);
             String chave = "trauma_" + alvo.getUniqueID();
             if (!getEntityData().getBoolean(chave)) {
                 getEntityData().setBoolean(chave, true);
@@ -89,10 +89,10 @@ public class EntidadeVermezinho extends EntityMob {
 
     @Override public float getBlockPathWeight(BlockPos p) { return 0.0F; }
     @Override public int getMaxSpawnedInChunk() { return 1; }
-    @Override protected SoundEvent getAmbientSound() { return Registro.ESTALO; }
-    @Override protected SoundEvent getHurtSound(DamageSource d) { return Registro.ESTALO; }
-    @Override protected SoundEvent getDeathSound() { return Registro.ESTALO; }
-    @Override protected void playStepSound(BlockPos p, Block b) { playSound(Registro.RASTEJO, 0.1F, 1.0F); }
+    @Override protected SoundEvent getAmbientSound() { return Registro.GOSMA; }
+    @Override protected SoundEvent getHurtSound(DamageSource d) { return Registro.GOSMA; }
+    @Override protected SoundEvent getDeathSound() { return Registro.GOSMA; }
+    @Override protected void playStepSound(BlockPos p, Block b) { playSound(Registro.GOSMA, 0.1F, 1.0F); }
 
     @Override protected float getSoundVolume() { return 0.3F; }
     @Override public int getTalkInterval() { return 240; }

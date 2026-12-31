@@ -4,21 +4,22 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.MovingSound;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/** Musica baixa em loop, so no Nivel 0. Volume pelo controle "Ambiente". */
+/** Faixas em loop, so no Nivel 0. Volume pelo controle "Ambiente". */
 @SideOnly(Side.CLIENT)
 public class MusicaNivelZero extends MovingSound {
-    private static final float MEDIO = 0.65F;
-    private static final float BAIXO = 0.2F;
+    private final boolean tema;
     private int ticks;
 
-    public MusicaNivelZero() {
-        super(Registro.MUSICA, SoundCategory.AMBIENT);
+    public MusicaNivelZero(SoundEvent som, boolean tema) {
+        super(som, SoundCategory.AMBIENT);
+        this.tema = tema;
         repeat = true;
         repeatDelay = 0;
-        volume = MEDIO;
+        volume = tema ? 0.65F : 0.6F;
         attenuationType = ISound.AttenuationType.NONE;
     }
 
@@ -26,8 +27,7 @@ public class MusicaNivelZero extends MovingSound {
     public void update() {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.player == null || mc.player.dimension != NivelZero.DIM) donePlaying = true;
-        ticks++;
-        // de 0:14 em diante baixa ao longo de 2 segundos e fica baixa nas repeticoes
-        if (ticks > 280) volume = Math.max(BAIXO, MEDIO - (ticks - 280) * (MEDIO - BAIXO) / 40F);
+        // o tema baixa depois de 0:14 e continua baixo nas repeticoes
+        if (tema && ++ticks > 280) volume = Math.max(0.2F, 0.65F - (ticks - 280) * 0.011F);
     }
 }

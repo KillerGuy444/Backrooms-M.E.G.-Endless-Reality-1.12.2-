@@ -33,6 +33,9 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
+        if (p.ticksExisted % 5 == 0 && p.world.getBlockState(new BlockPos(p.posX, p.posY + 0.01, p.posZ)).getBlock() == Registro.SANGUE) {
+            Conquistas.dar(p, "sangue");
+        }
         int mortes = p.getEntityData().getInteger("nz_mortes");
         if (mortes > 0 && p.dimension == NivelZero.DIM && p.ticksExisted % 20 == 0 && p.isEntityAlive()) {
             p.addPotionEffect(new net.minecraft.potion.PotionEffect(Registro.LOUCURA, 60, Math.min(mortes, 8) - 1, false, false));
@@ -103,16 +106,16 @@ public class Eventos {
                 if (antes != null && agora >= antes && agora - antes < ESPERA) continue;
                 SORTEADOS.put(chave, agora);
                 float bonus = consulta(p.world).sala(cx, cz) != 0 ? 2F : 1F;
-                if ((Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16) || !p.world.isAirBlock(b) || p.world.isAirBlock(b.down())) continue;
-                if (p.getRNG().nextFloat() < bonus * 0.65F / 6F && quantos(p, EntidadeVermezinho.class) < 12) {
-                    soltar(p, new EntidadeVermezinho(p.world), b);
-                }
-                if (p.getRNG().nextFloat() < bonus * 0.35F / 10F && quantos(p, EntidadeBacteria.class) < 5) {
-                    soltar(p, new EntidadeBacteria(p.world), b);
-                }
-                if (p.getRNG().nextFloat() < bonus * 0.35F / 10F && quantos(p, EntidadeLadrao.class) < 5) {
-                    soltar(p, new EntidadeLadrao(p.world), b);
-                }
+                // um sorteio por chunk; depois 60% Verme, 20% Ladrao, 20% Bacteria
+                if (p.getRNG().nextFloat() >= bonus * 0.18F) continue;
+                int sorte = p.getRNG().nextInt(100);
+                int tipo = sorte < 60 ? 0 : sorte < 80 ? 1 : 2;
+                BlockPos onde = consulta(p.world).lugar(cx, cz, tipo, p.getRNG());
+                if (onde == null || p.getDistanceSq(onde) < 256 || (Math.abs(onde.getX()) < 16 && Math.abs(onde.getZ()) < 16)
+                        || !p.world.isAirBlock(onde) || p.world.isAirBlock(onde.down())) continue;
+                if (tipo == 0 && quantos(p, EntidadeVermezinho.class) < 12) soltar(p, new EntidadeVermezinho(p.world), onde);
+                if (tipo == 1 && quantos(p, EntidadeLadrao.class) < 5) soltar(p, new EntidadeLadrao(p.world), onde);
+                if (tipo == 2 && quantos(p, EntidadeBacteria.class) < 5) soltar(p, new EntidadeBacteria(p.world), onde);
             }
         }
     }
@@ -167,6 +170,13 @@ public class Eventos {
                     : new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.achou", b.getX(), b.getZ());
         }
         s.sendMessage(msg);
+    }
+
+    @SubscribeEvent
+    public static void leite(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Finish e) {
+        if (!(e.getEntityLiving() instanceof EntityPlayerMP) || e.getItem().getItem() != net.minecraft.init.Items.MILK_BUCKET) return;
+        e.getEntityLiving().getEntityData().setInteger("nz_mortes", 0);
+        e.getEntityLiving().removePotionEffect(Registro.LOUCURA);
     }
 
     @SubscribeEvent

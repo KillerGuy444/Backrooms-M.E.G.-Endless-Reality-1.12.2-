@@ -67,7 +67,7 @@ public class Cliente {
     @SubscribeEvent
     public static void limitar(PlaySoundEvent e) {
         net.minecraft.util.ResourceLocation r = e.getSound().getSoundLocation();
-        if (!r.toString().startsWith(NivelZero.ID + ":") || r.toString().endsWith(":musica")) return;
+        if (!r.toString().startsWith(NivelZero.ID + ":") || r.toString().endsWith(":musica") || r.toString().endsWith(":tema")) return;
         long agora = Minecraft.getSystemTime();
         Long antes = ULTIMO.get(r.toString());
         if (antes != null && agora - antes < 600L) e.setResultSound(null);
@@ -356,6 +356,7 @@ public class Cliente {
     }
 
     private static MusicaNivelZero musica;
+    private static MusicaNivelZero tema;
     private static int esperaMusica;
 
     @SubscribeEvent
@@ -365,8 +366,23 @@ public class Cliente {
         if (esperaMusica > 0) { esperaMusica--; return; }
         esperaMusica = 40;
         if (musica == null || !mc.getSoundHandler().isSoundPlaying(musica)) {
-            musica = new MusicaNivelZero();
+            musica = new MusicaNivelZero(Registro.MUSICA, false);
             mc.getSoundHandler().playSound(musica);
+        }
+        if ((tema == null || !mc.getSoundHandler().isSoundPlaying(tema)) && temTema()) {
+            tema = new MusicaNivelZero(Registro.TEMA, true);
+            mc.getSoundHandler().playSound(tema);
+        }
+    }
+
+    /** O tema so toca se existir um tema.ogg (no mod ou em um pacote de recursos). */
+    private static boolean temTema() {
+        try {
+            Minecraft.getMinecraft().getResourceManager()
+                    .getResource(new net.minecraft.util.ResourceLocation(NivelZero.ID, "sounds/tema.ogg")).close();
+            return true;
+        } catch (java.io.IOException e) {
+            return false;
         }
     }
 

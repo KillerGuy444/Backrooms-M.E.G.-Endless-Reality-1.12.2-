@@ -184,6 +184,33 @@ public class GeradorNivelZero implements IChunkGenerator {
         }
     }
 
+    private boolean livre3x3(int x, int z) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (parede(x + dx, z + dz)) return false;
+            }
+        }
+        return true;
+    }
+
+    /** Onde cada mob aparece. tipo 0 = Verme (qualquer lugar), 1 = Ladrao, 2 = Bacteria. */
+    BlockPos lugar(int cx, int cz, int tipo, Random r) {
+        for (int i = 0; i < 40; i++) {
+            int x = cx * 16 + 1 + r.nextInt(14);
+            int z = cz * 16 + 1 + r.nextInt(14);
+            if (!livre3x3(x, z)) continue;
+            boolean aberto = sala(cx, cz) != 0 || (livre3x3(x - 2, z) && livre3x3(x + 2, z) && livre3x3(x, z - 2) && livre3x3(x, z + 2));
+            if (tipo == 1) {
+                boolean passagem = corredor(x, z) == LIVRE || corredor(z, x) == LIVRE;
+                boolean quina = (parede(x - 2, z) || parede(x + 2, z)) && (parede(x, z - 2) || parede(x, z + 2));
+                if (!passagem && !quina && !aberto) continue;
+            }
+            if (tipo == 2 && !aberto && escuridao(x, z) < 2) continue;
+            return new BlockPos(x, 65, z);
+        }
+        return null;
+    }
+
     private boolean parede(int x, int z) {
         if (Math.abs(x) <= 7 && Math.abs(z) <= 7) return false; // area do elevador
         int t = salaEm(x, z);
@@ -275,16 +302,17 @@ public class GeradorNivelZero implements IChunkGenerator {
 
     /** Chance por chunk de cada escrita, na ordem de Registro.PAREDES. */
     private static final float[] CHANCES = {0.35F / 8, 0.25F / 8, 0.20F / 8, 0.15F / 8, 0.05F / 8, 0.01F / 8, 0.01F / 8, 0.001F / 12};
-    private static final float CHANCE_SETA = 0.10F / 8;
+    private static final float CHANCE_SETA = 0.35F / 8;
 
     /** Cola um desenho numa parede do chunk. tipo -1 = seta para X=0 Z=0. */
     private void escrever(int cx, int cz, Random r, int tipo) {
         boolean largo = tipo >= 0;
-        for (int tentativa = 0; tentativa < 80; tentativa++) {
+        for (int tentativa = 0; tentativa < (tipo == 12 ? 400 : 80); tentativa++) {
             BlockPos p = new BlockPos(cx * 16 + 2 + r.nextInt(12), 66, cz * 16 + 2 + r.nextInt(12));
             EnumFacing f = EnumFacing.byHorizontalIndex(r.nextInt(4));
             EnumFacing direita = f.getOpposite().rotateY();
             if (!livreComParede(p, f) || (largo && !livreComParede(p.offset(direita), f))) continue;
+            if (tipo == 12 && escuridao(p.getX(), p.getZ()) < 2) continue;
             int indice = tipo;
             if (tipo < 0) {
                 BlockPos d = new BlockPos(0, 0, 0).offset(direita);
@@ -312,6 +340,8 @@ public class GeradorNivelZero implements IChunkGenerator {
             if (escritas.nextFloat() < CHANCES[i]) escrever(cx, cz, escritas, i);
         }
         if (escritas.nextFloat() < CHANCE_SETA) escrever(cx, cz, escritas, -1);
+        // Level 1: 30% dos chunks com area escura
+        if (escuridao(cx * 16 + 8, cz * 16 + 8) >= 2 && escritas.nextFloat() < 0.30F) escrever(cx, cz, escritas, 12);
         // Sangue no chao: em media uma mancha a cada 6 chunks
         if (r.nextInt(6) == 0) {
             BlockPos mancha = new BlockPos(cx * 16 + 2 + r.nextInt(12), 65, cz * 16 + 2 + r.nextInt(12));

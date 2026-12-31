@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraft.util.ResourceLocation;
 
-@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "1.7.0", acceptedMinecraftVersions = "[1.12.2]")
+@Mod(modid = NivelZero.ID, name = "Backrooms | M.E.G. Endless Reality", version = "1.8.0", acceptedMinecraftVersions = "[1.12.2]")
 public class NivelZero {
     public static final String ID = "nivelzero";
     public static final int DIM = 144;
@@ -31,6 +31,7 @@ public class NivelZero {
         DimensionManager.registerDimension(DIM, TIPO);
         REDE = NetworkRegistry.INSTANCE.newSimpleChannel(ID);
         REDE.registerMessage(PacoteIlusao.Receptor.class, PacoteIlusao.class, 0, Side.CLIENT);
+        REDE.registerMessage(PacoteConquista.Receptor.class, PacoteConquista.class, 1, Side.CLIENT);
         GameRegistry.registerWorldGenerator(new GeradorOverworld(), 10);
         GameRegistry.registerTileEntity(TileBoneca.class, new ResourceLocation(ID, "boneca"));
     }

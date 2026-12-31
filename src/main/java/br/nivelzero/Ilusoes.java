@@ -18,6 +18,11 @@ public class Ilusoes {
         return ativa(p) || p.getEntityData().getInteger("nz_folga") > 0;
     }
 
+    /** Quem veste o Manto de Pele nao e visto pelos mobs das Backrooms. */
+    public static boolean oculto(EntityPlayer p) {
+        return p.getItemStackFromSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST).getItem() == Registro.MANTO;
+    }
+
     public static void iniciar(EntityPlayerMP p) {
         if (ativa(p)) return;
         NBTTagCompound d = p.getEntityData();
@@ -25,6 +30,7 @@ public class Ilusoes {
         int tipo = escolha == 0 ? d.getInteger("nz_vez") % 2 : escolha - 1;
         d.setInteger("nz_vez", d.getInteger("nz_vez") + 1);
         d.setInteger("nz_tipo", tipo);
+        Conquistas.dar(p, tipo == 0 ? "louise" : "julius");
         if (!NivelZero.Opcoes.cenasDeTrauma) {
             if (tipo == 0) efeitosLouise(p); else efeitosJulius(p);
             return;

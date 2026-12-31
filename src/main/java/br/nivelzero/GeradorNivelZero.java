@@ -45,16 +45,16 @@ public class GeradorNivelZero implements IChunkGenerator {
     }
 
     /** 0 = labirinto comum; 2 a 8 = salas especiais (uma por chunk). Chance = valor / N chunks. */
-    private int sala(int cx, int cz) {
+    int sala(int cx, int cz) {
         if (Math.abs(cx) <= 1 && Math.abs(cz) <= 1) return 0;
         Random r = sorteio(cx, cz, 7);
         if (r.nextFloat() < 0.05F / 10) return 6;
-        if (r.nextFloat() < 0.20F / 8) return 2;
-        if (r.nextFloat() < 0.15F / 6) return 3;
-        if (r.nextFloat() < 0.25F / 10) return 4;
+        if (r.nextFloat() < 0.10F / 8) return 2;
+        if (r.nextFloat() < 0.05F / 6) return 3;
+        if (r.nextFloat() < 0.15F / 10) return 4;
         if (r.nextFloat() < 0.15F / 4) return 7;
-        if (r.nextFloat() < 0.50F / 4) return 5;
-        if (r.nextFloat() < 0.85F / 6) return 8;
+        if (r.nextFloat() < 0.20F / 4) return 5;
+        if (r.nextFloat() < 0.45F / 6) return 8;
         return 0;
     }
 
@@ -121,7 +121,10 @@ public class GeradorNivelZero implements IChunkGenerator {
                 c.setBlockState(lx, 65, lz, Registro.PAPEL_RODAPE.getDefaultState());
             }
         }
-        if (buraco(t, lx, lz)) {
+        if (buraco(t, lx, lz) && (t == 4 || t == 8)) {
+            // vazio: sem chao e sem rocha-mae ate o fim do mundo
+            coluna(c, lx, lz, 0, 64, Blocks.AIR.getDefaultState());
+        } else if (buraco(t, lx, lz)) {
             coluna(c, lx, lz, 61, 64, Blocks.AIR.getDefaultState());
             c.setBlockState(lx, 60, lz, Registro.CARPETE.getDefaultState());
             // uma escada por buraco, para dar para sair

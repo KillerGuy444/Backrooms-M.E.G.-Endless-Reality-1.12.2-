@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "nivelzero:papel_amarelo"
+    },
+    "title": {
+      "translate": "nivelzero.conquista.level0"
+    },
+    "description": {
+      "translate": "nivelzero.conquista.level0.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "nivelzero:textures/gui/fundo_conquistas.png"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

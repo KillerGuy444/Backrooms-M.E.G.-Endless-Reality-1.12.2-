@@ -33,6 +33,15 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
+        if (p.dimension == NivelZero.DIM) {
+            if (p.posY < 40 && !p.capabilities.disableDamage) p.attackEntityFrom(DamageSource.OUT_OF_WORLD, 1000F);
+            if (p.ticksExisted % 20 == 0) {
+                Conquistas.dar(p, "level0");
+            }
+        }
+        if (p.ticksExisted % 20 == 0 && p.inventory.hasItemStack(new net.minecraft.item.ItemStack(Registro.BONECA))) {
+            Conquistas.dar(p, "boneca");
+        }
         if (p.getItemStackFromSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST).getItem() != Registro.MANTO) {
             p.getEntityData().setBoolean("nz_manto", false);
         }
@@ -78,14 +87,15 @@ public class Eventos {
                 Long antes = SORTEADOS.get(chave);
                 if (antes != null && agora >= antes && agora - antes < ESPERA) continue;
                 SORTEADOS.put(chave, agora);
+                float bonus = new GeradorNivelZero(p.world).sala(cx, cz) != 0 ? 2F : 1F;
                 if ((Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16) || !p.world.isAirBlock(b) || p.world.isAirBlock(b.down())) continue;
-                if (p.getRNG().nextFloat() < 0.65F / 6F && quantos(p, EntidadeVermezinho.class) < 12) {
+                if (p.getRNG().nextFloat() < bonus * 0.65F / 6F && quantos(p, EntidadeVermezinho.class) < 12) {
                     soltar(p, new EntidadeVermezinho(p.world), b);
                 }
-                if (p.getRNG().nextFloat() < 0.35F / 10F && quantos(p, EntidadeBacteria.class) < 5) {
+                if (p.getRNG().nextFloat() < bonus * 0.35F / 10F && quantos(p, EntidadeBacteria.class) < 5) {
                     soltar(p, new EntidadeBacteria(p.world), b);
                 }
-                if (p.getRNG().nextFloat() < 0.03F && quantos(p, EntidadeLadrao.class) < 1) {
+                if (p.getRNG().nextFloat() < bonus * 0.35F / 10F && quantos(p, EntidadeLadrao.class) < 5) {
                     soltar(p, new EntidadeLadrao(p.world), b);
                 }
             }

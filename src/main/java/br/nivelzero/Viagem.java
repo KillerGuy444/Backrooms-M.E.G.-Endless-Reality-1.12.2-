@@ -41,6 +41,7 @@ public class Viagem {
             }
             e.moveToBlockPosAndAngles(destino, yaw, 0);
         });
+        Conquistas.dar(p, "saida");
     }
 
     public static void sair(EntityPlayerMP p) {

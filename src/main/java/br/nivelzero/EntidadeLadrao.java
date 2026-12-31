@@ -60,7 +60,7 @@ public class EntidadeLadrao extends EntityMob {
         if (world.isRemote || !isEntityAlive()) return;
         if (recarga > 0) recarga--;
         EntityPlayer p = world.getClosestPlayer(posX, posY, posZ, 32, false);
-        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Ilusoes.ativa(p) || Viagem.noElevador(p.posX, p.posZ)) {
+        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Ilusoes.ativa(p) || Viagem.noElevador(p.posX, p.posZ) || Ilusoes.oculto(p)) {
             // sem vitimas: corre pelo mapa na forma Dupe
             if (fase() != 0) voltarADupe();
             if (getNavigator().noPath()) {
@@ -123,12 +123,9 @@ public class EntidadeLadrao extends EntityMob {
                 .appendSibling(new TextComponentTranslation("nivelzero.dupe." + (1 + rand.nextInt(6)))));
     }
 
-    /** Copia a aparencia de um companheiro; sozinho, copia o proprio jogador. */
+    /** Copia a skin de quem esta sendo seguido. */
     private void disfarcar(EntityPlayer alvo) {
         EntityPlayer modelo = alvo;
-        for (EntityPlayer outro : world.playerEntities) {
-            if (outro != alvo) modelo = outro;
-        }
         UUID id = modelo.getUniqueID();
         dataManager.set(PELE_DE, id.toString());
         dataManager.set(FASE, 1);
@@ -148,7 +145,7 @@ public class EntidadeLadrao extends EntityMob {
         setCustomNameTag("");
         setAlwaysRenderNameTag(false);
         setSneaking(false);
-        playSound(Registro.RUGIDO, 2.0F, 1.3F);
+        playSound(Registro.BERRO, 5.0F, 1.0F);
     }
 
     @Override

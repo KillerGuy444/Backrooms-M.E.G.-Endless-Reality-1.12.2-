@@ -43,7 +43,7 @@ public class EntidadeBacteria extends EntityMob {
         if (recarga > 0) recarga--;
         if (recargaRugido > 0) recargaRugido--;
         EntityPlayer p = world.getClosestPlayer(posX, posY, posZ, 32, false);
-        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Viagem.noElevador(p.posX, p.posZ) || Ilusoes.ativa(p)) {
+        if (p == null || p.capabilities.disableDamage || !p.isEntityAlive() || Viagem.noElevador(p.posX, p.posZ) || Ilusoes.oculto(p) || Ilusoes.ativa(p)) {
             setAttackTarget(null);
             return;
         }

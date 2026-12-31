@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "nivelzero:papel_amarelo"
+    },
+    "title": {
+      "translate": "nivelzero.conquista.garras"
+    },
+    "description": {
+      "translate": "nivelzero.conquista.garras.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "nivelzero:level0"
+}

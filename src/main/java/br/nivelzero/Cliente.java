@@ -38,7 +38,7 @@ public class Cliente {
 
     @SubscribeEvent
     public static void modelos(ModelRegistryEvent e) {
-        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.LAMPADA_TETO, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO}) {
+        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.LAMPADA_TETO, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO, Registro.CARPETE_ESCURO, Registro.PAPEL_ESCURO, Registro.PAPEL_RODAPE, Registro.TETO_ESCURO}) {
             modelo(Item.getItemFromBlock(b));
         }
         modelo(Registro.CANO);
@@ -46,6 +46,9 @@ public class Cliente {
         modelo(Registro.CORACAO);
         modelo(Registro.FIO);
         modelo(Registro.GARRA);
+        modelo(Registro.PELE);
+        modelo(Registro.MANTO);
+        RenderingRegistry.registerEntityRenderingHandler(EntidadeLadrao.class, RenderLadrao::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeVermezinho.class, RenderVermezinho::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeBacteria.class, RenderBacteria::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadePai.class, m -> new RenderFigura<EntidadePai>(m, "pai", 1.25F));

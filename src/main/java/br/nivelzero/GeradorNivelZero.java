@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.block.BlockHorizontal;
+import net.minecraft.block.BlockLadder;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.init.Blocks;
@@ -42,8 +44,98 @@ public class GeradorNivelZero implements IChunkGenerator {
         return -1;
     }
 
+    /** 0 = labirinto comum; 2 a 8 = salas especiais (uma por chunk). Chance = valor / N chunks. */
+    private int sala(int cx, int cz) {
+        if (Math.abs(cx) <= 1 && Math.abs(cz) <= 1) return 0;
+        Random r = sorteio(cx, cz, 7);
+        if (r.nextFloat() < 0.05F / 10) return 6;
+        if (r.nextFloat() < 0.20F / 8) return 2;
+        if (r.nextFloat() < 0.15F / 6) return 3;
+        if (r.nextFloat() < 0.25F / 10) return 4;
+        if (r.nextFloat() < 0.15F / 4) return 7;
+        if (r.nextFloat() < 0.50F / 4) return 5;
+        if (r.nextFloat() < 0.85F / 6) return 8;
+        return 0;
+    }
+
+    /** Sala deste ponto; os corredores sem fim continuam passando por dentro. */
+    private int salaEm(int x, int z) {
+        if (corredor(x, z) != -1 || corredor(z, x) != -1) return 0;
+        return sala(x >> 4, z >> 4);
+    }
+
+    /** Paredes inteiras das salas. As bordas tem vaos que ligam com o labirinto vizinho. */
+    private boolean paredeSala(int t, int lx, int lz) {
+        if (lx == 0 || lx == 15 || lz == 0 || lz == 15) {
+            int i = lz == 0 || lz == 15 ? lx : lz;
+            return !(i >= 2 && i <= 5 || i >= 10 && i <= 13);
+        }
+        if (t == 2) return lx == 11 && lz % 4 == 0;
+        if (t == 3) return (lz == 8 && lx <= 5) || ((lx == 5 || lx == 11) && lz <= 4);
+        if (t == 5) return lz == 10 && lx != 4 && lx != 11;
+        if (t == 6) return (lx == 2 || lx == 3 || lx == 12 || lx == 13) && (lz == 7 || lz == 8);
+        if (t == 7) return (lx == 2 || lx == 3) && (lz % 5 == 2 || lz % 5 == 3);
+        return false;
+    }
+
+    private boolean buraco(int t, int lx, int lz) {
+        boolean meio = lx >= 2 && lx <= 13 && lz >= 2 && lz <= 13;
+        if (t == 4) return meio && lx % 4 >= 2 && lz % 4 >= 2;
+        if (t == 8) return meio && lx % 4 != 0 && lz % 4 != 0;
+        if (t == 6) return lx >= 5 && lx <= 10 && lz >= 4 && lz <= 11;
+        return false;
+    }
+
+    private void coluna(ChunkPrimer c, int x, int z, int y1, int y2, IBlockState s) {
+        for (int y = y1; y <= y2; y++) c.setBlockState(x, y, z, s);
+    }
+
+    private void decorarSala(ChunkPrimer c, int lx, int lz, int t) {
+        IBlockState papel = Registro.PAPEL.getDefaultState();
+        if (t == 2 && lx == 11 && lz >= 1 && lz <= 14) {
+            // galeria de arcos
+            if (lz % 4 != 2) c.setBlockState(lx, 65, lz, papel);
+            c.setBlockState(lx, 68, lz, papel);
+            if (lz % 4 == 1 || lz % 4 == 3) c.setBlockState(lx, 67, lz, papel);
+        }
+        if (t == 3) {
+            // carpetes coloridos, parede listrada e janela
+            if (lz >= 9 && lz <= 14 && lx >= 1 && lx <= 5) c.setBlockState(lx, 64, lz, Blocks.WOOL.getStateFromMeta(10));
+            if (lz >= 1 && lz <= 4 && lx >= 6 && lx <= 10) c.setBlockState(lx, 64, lz, Blocks.WOOL.getStateFromMeta(14));
+            if (lz >= 1 && lz <= 4 && lx >= 12 && lx <= 14) c.setBlockState(lx, 64, lz, Blocks.WOOL.getStateFromMeta(11));
+            if (lz == 8 && lx >= 1 && lx <= 5) coluna(c, lx, lz, 65, 68, Blocks.WOOL.getStateFromMeta(lx % 2 == 0 ? 13 : 7));
+            if (lz == 0 && (lx == 7 || lx == 8)) coluna(c, lx, lz, 66, 67, Blocks.GLASS_PANE.getDefaultState());
+        }
+        if (t == 5) {
+            IBlockState madeira = Blocks.PLANKS.getDefaultState();
+            if (lz == 10 && (lx == 3 || lx == 5 || lx == 10 || lx == 12)) coluna(c, lx, lz, 65, 67, madeira);
+            if (lz == 10 && (lx >= 3 && lx <= 5 || lx >= 10 && lx <= 12)) c.setBlockState(lx, 68, lz, madeira);
+            if (lz == 5 && lx >= 2 && lx <= 4) c.setBlockState(lx, 65, lz, papel);
+            if (lz == 5 && lx == 3) c.setBlockState(lx, 66, lz, Registro.PLACA.getDefaultState());
+        }
+        if (t == 7) {
+            c.setBlockState(lx, 64, lz, Registro.CARPETE_ESCURO.getDefaultState());
+            c.setBlockState(lx, 69, lz, Registro.TETO_ESCURO.getDefaultState());
+            if (paredeSala(t, lx, lz)) {
+                coluna(c, lx, lz, 66, 68, Registro.PAPEL_ESCURO.getDefaultState());
+                c.setBlockState(lx, 65, lz, Registro.PAPEL_RODAPE.getDefaultState());
+            }
+        }
+        if (buraco(t, lx, lz)) {
+            coluna(c, lx, lz, 61, 64, Blocks.AIR.getDefaultState());
+            c.setBlockState(lx, 60, lz, Registro.CARPETE.getDefaultState());
+            // uma escada por buraco, para dar para sair
+            boolean escada = !buraco(t, lx, lz - 1) && (t == 6 ? lx == 6 : !buraco(t, lx - 1, lz));
+            if (escada) coluna(c, lx, lz, 61, 64, Blocks.LADDER.getDefaultState().withProperty(BlockLadder.FACING, EnumFacing.SOUTH));
+            if (t == 6 && lx == 8 && lz == 7) coluna(c, lx, lz, 61, 66, Blocks.PLANKS.getDefaultState());
+            if (t == 6 && lx == 8 && lz == 8) coluna(c, lx, lz, 61, 66, Blocks.LADDER.getDefaultState().withProperty(BlockLadder.FACING, EnumFacing.SOUTH));
+        }
+    }
+
     private boolean parede(int x, int z) {
         if (Math.abs(x) <= 7 && Math.abs(z) <= 7) return false; // area do elevador
+        int t = salaEm(x, z);
+        if (t != 0) return paredeSala(t, x & 15, z & 15);
         int a = corredor(x, z);
         int b = corredor(z, x);
         if (a == LIVRE || b == LIVRE) return false;
@@ -75,13 +167,16 @@ public class GeradorNivelZero implements IChunkGenerator {
             for (int z = 0; z < 16; z++) {
                 int wx = cx * 16 + x;
                 int wz = cz * 16 + z;
-                c.setBlockState(x, 63, z, Blocks.BEDROCK.getDefaultState());
+                c.setBlockState(x, 59, z, Blocks.BEDROCK.getDefaultState());
+                coluna(c, x, z, 60, 63, Registro.PAPEL.getDefaultState());
                 c.setBlockState(x, 64, z, Registro.CARPETE.getDefaultState());
                 c.setBlockState(x, 69, z, Registro.TETO.getDefaultState());
                 if (lampada(wx, wz)) c.setBlockState(x, 69, z, Registro.LAMPADA_TETO.getDefaultState());
                 if (parede(wx, wz)) {
                     for (int y = 65; y <= 68; y++) c.setBlockState(x, y, z, Registro.PAPEL.getDefaultState());
                 }
+                int t = salaEm(wx, wz);
+                if (t != 0) decorarSala(c, x, z, t);
                 elevador(c, x, z, wx, wz);
             }
         }
@@ -126,7 +221,7 @@ public class GeradorNivelZero implements IChunkGenerator {
     }
 
     /** Chance por chunk de cada escrita, na ordem de Registro.PAREDES. */
-    private static final float[] CHANCES = {0.10F / 8, 0.05F / 8, 0.01F / 8, 0.015F / 8, 0.005F / 8, 0.001F / 8, 0.001F / 8, 0.0001F / 12};
+    private static final float[] CHANCES = {0.35F / 8, 0.25F / 8, 0.20F / 8, 0.15F / 8, 0.05F / 8, 0.01F / 8, 0.01F / 8, 0.001F / 12};
     private static final float CHANCE_SETA = 0.10F / 8;
 
     /** Cola um desenho numa parede do chunk. tipo -1 = seta para X=0 Z=0. */
@@ -153,7 +248,7 @@ public class GeradorNivelZero implements IChunkGenerator {
 
     private boolean livreComParede(BlockPos p, EnumFacing f) {
         BlockPos atras = p.offset(f.getOpposite());
-        return !parede(p.getX(), p.getZ()) && parede(atras.getX(), atras.getZ()) && mundo.isAirBlock(p);
+        return !parede(p.getX(), p.getZ()) && parede(atras.getX(), atras.getZ()) && mundo.isAirBlock(p) && !mundo.isAirBlock(atras);
     }
 
     @Override
@@ -161,13 +256,13 @@ public class GeradorNivelZero implements IChunkGenerator {
         Random r = sorteio(cx, cz, 2);
         Random escritas = sorteio(cx, cz, 4);
         for (int i = 0; i < CHANCES.length; i++) {
-            if (escritas.nextFloat() < CHANCES[i] * 1.2F) escrever(cx, cz, escritas, i);
+            if (escritas.nextFloat() < CHANCES[i]) escrever(cx, cz, escritas, i);
         }
         if (escritas.nextFloat() < CHANCE_SETA) escrever(cx, cz, escritas, -1);
         // Sangue no chao: em media uma mancha a cada 6 chunks
         if (r.nextInt(6) == 0) {
             BlockPos mancha = new BlockPos(cx * 16 + 2 + r.nextInt(12), 65, cz * 16 + 2 + r.nextInt(12));
-            if (!parede(mancha.getX(), mancha.getZ()) && mundo.isAirBlock(mancha)
+            if (!parede(mancha.getX(), mancha.getZ()) && mundo.isAirBlock(mancha) && !mundo.isAirBlock(mancha.down())
                     && (Math.abs(mancha.getX()) > 7 || Math.abs(mancha.getZ()) > 7)) {
                 mundo.setBlockState(mancha, Registro.SANGUE.getDefaultState(), 2);
             }
@@ -235,7 +330,7 @@ public class GeradorNivelZero implements IChunkGenerator {
         for (int x = cx * 16 + 1; x < cx * 16 + 15; x++) {
             for (int z = cz * 16 + 1; z < cz * 16 + 15; z++) {
                 if (Math.abs(x) <= 7 && Math.abs(z) <= 7) continue;
-                if (!parede(x, z) && (parede(x - 1, z) || parede(x + 1, z)) && (parede(x, z - 1) || parede(x, z + 1))) {
+                if (!parede(x, z) && !mundo.isAirBlock(new BlockPos(x, 64, z)) && (parede(x - 1, z) || parede(x + 1, z)) && (parede(x, z - 1) || parede(x, z + 1))) {
                     cantos.add(new BlockPos(x, 65, z));
                 }
             }

@@ -19,7 +19,7 @@ public class Registro {
     public static final Block CARPETE = new BlocoBase("carpete_umido", Material.CLOTH, SoundType.CLOTH);
     public static final Block PAPEL = new BlocoBase("papel_amarelo", Material.WOOD, SoundType.WOOD);
     public static final Block ELEVADOR = new BlocoBase("piso_elevador", Material.IRON, SoundType.METAL).setBlockUnbreakable();
-    public static final Block PORTAL = new BlocoBase("carpete_instavel", Material.CLOTH, SoundType.CLOTH);
+    public static final Block PORTAL = new BlocoBase("carpete_instavel", Material.CLOTH, SoundType.CLOTH).setLightLevel(1.0F);
     public static final Block TETO = new BlocoBase("placa_teto", Material.ROCK, SoundType.STONE).setBlockUnbreakable();
     public static final Block LAMPADA = new BlocoLampada();
     public static final Block LAMPADA_TETO = new BlocoLampada("lampada_teto", 0.0F);
@@ -34,11 +34,18 @@ public class Registro {
     public static final Block ELEV_PAINEL = new BlocoElevadorPeca("elevador_painel");
     public static final Block ELEV_PORTA = new BlocoElevadorPeca("elevador_porta");
     public static final Block ELEV_LETREIRO = new BlocoElevadorPeca("elevador_letreiro");
+    public static final Block CARPETE_ESCURO = new BlocoBase("carpete_escuro", Material.CLOTH, SoundType.CLOTH);
+    public static final Block PAPEL_ESCURO = new BlocoBase("papel_escuro", Material.WOOD, SoundType.WOOD);
+    public static final Block PAPEL_RODAPE = new BlocoBase("papel_rodape", Material.WOOD, SoundType.WOOD);
+    public static final Block TETO_ESCURO = new BlocoBase("teto_escuro", Material.ROCK, SoundType.STONE).setBlockUnbreakable();
+    public static final BlocoParede PLACA = new BlocoParede("placa_dead_end");
+    public static final Item PELE = new ItemPele();
+    public static final Item MANTO = new ItemManto();
     public static final Item CANO = new ItemCano();
     public static final Item CARNE = new ItemCarne();
     public static final Item CORACAO = new ItemCoracao();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
-    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL, PASSAGEM, SANGUE, ELEV_PAREDE, ELEV_CORRIMAO, ELEV_PAINEL, ELEV_PORTA, ELEV_LETREIRO};
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, LAMPADA_TETO, BONECA, ELEVADOR, PORTAL, PASSAGEM, SANGUE, ELEV_PAREDE, ELEV_CORRIMAO, ELEV_PAINEL, ELEV_PORTA, ELEV_LETREIRO, CARPETE_ESCURO, PAPEL_ESCURO, PAPEL_RODAPE, TETO_ESCURO};
 
     public static final SoundEvent SUSSURRO = som("sussurro");
     public static final SoundEvent ZUMBIDO = som("zumbido");
@@ -62,12 +69,13 @@ public class Registro {
     public static void blocos(RegistryEvent.Register<Block> e) {
         e.getRegistry().registerAll(BLOCOS);
         e.getRegistry().registerAll(PAREDES);
+        e.getRegistry().register(PLACA);
     }
 
     @SubscribeEvent
     public static void itens(RegistryEvent.Register<Item> e) {
         for (Block b : BLOCOS) e.getRegistry().register(new ItemBlock(b).setRegistryName(b.getRegistryName()));
-        e.getRegistry().registerAll(CANO, CARNE, CORACAO, FIO, GARRA);
+        e.getRegistry().registerAll(CANO, CARNE, CORACAO, FIO, GARRA, PELE, MANTO);
     }
 
     @SubscribeEvent
@@ -95,6 +103,13 @@ public class Registro {
                 .name("nivelzero.bacteria")
                 .tracker(64, 3, true)
                 .egg(0x080808, 0xC9B458)
+                .build());
+        e.getRegistry().register(EntityEntryBuilder.create()
+                .entity(EntidadeLadrao.class)
+                .id(new ResourceLocation(NivelZero.ID, "ladrao_pele"), 2)
+                .name("nivelzero.ladrao_pele")
+                .tracker(64, 3, true)
+                .egg(0x8C7F55, 0x30100C)
                 .build());
     }
 }

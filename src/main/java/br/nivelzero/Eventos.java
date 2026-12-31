@@ -33,6 +33,9 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
+        if (p.getItemStackFromSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST).getItem() != Registro.MANTO) {
+            p.getEntityData().setBoolean("nz_manto", false);
+        }
         if (p.dimension == NivelZero.DIM && p.ticksExisted % 40 == 0) povoar(p);
         NBTTagCompound d = p.getEntityData();
         net.minecraft.block.Block chao = p.world.getBlockState(new BlockPos(p.posX, p.posY - 0.5, p.posZ)).getBlock();
@@ -75,12 +78,15 @@ public class Eventos {
                 Long antes = SORTEADOS.get(chave);
                 if (antes != null && agora >= antes && agora - antes < ESPERA) continue;
                 SORTEADOS.put(chave, agora);
-                if ((Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16) || !p.world.isAirBlock(b)) continue;
+                if ((Math.abs(b.getX()) < 16 && Math.abs(b.getZ()) < 16) || !p.world.isAirBlock(b) || p.world.isAirBlock(b.down())) continue;
                 if (p.getRNG().nextFloat() < 0.65F / 6F && quantos(p, EntidadeVermezinho.class) < 12) {
                     soltar(p, new EntidadeVermezinho(p.world), b);
                 }
                 if (p.getRNG().nextFloat() < 0.35F / 10F && quantos(p, EntidadeBacteria.class) < 5) {
                     soltar(p, new EntidadeBacteria(p.world), b);
+                }
+                if (p.getRNG().nextFloat() < 0.03F && quantos(p, EntidadeLadrao.class) < 1) {
+                    soltar(p, new EntidadeLadrao(p.world), b);
                 }
             }
         }

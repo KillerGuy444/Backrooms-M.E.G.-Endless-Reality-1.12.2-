@@ -80,5 +80,23 @@
     "sounds": [
       "nivelzero:berro"
     ]
+  },
+  "passos": {
+    "category": "ambient",
+    "sounds": [
+      "nivelzero:passos"
+    ]
+  },
+  "batida": {
+    "category": "ambient",
+    "sounds": [
+      "nivelzero:batida"
+    ]
+  },
+  "respiro": {
+    "category": "ambient",
+    "sounds": [
+      "nivelzero:respiro"
+    ]
   }
 }

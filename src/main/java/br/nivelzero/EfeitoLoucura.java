@@ -10,6 +10,6 @@ public class EfeitoLoucura extends Potion {
     }
 
     public String getName() {
-        return "effect.nivelzero.loucura";
+        return "effect.backroomsmeg.loucura";
     }
 }

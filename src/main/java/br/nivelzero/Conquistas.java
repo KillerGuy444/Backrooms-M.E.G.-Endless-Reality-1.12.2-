@@ -31,13 +31,13 @@ public class Conquistas {
     private static void anunciar(EntityPlayerMP p, String nome) {
         if (!p.world.getGameRules().getBoolean("announceAdvancements")) return;
         ITextComponent titulo = new TextComponentString("[")
-                .appendSibling(new TextComponentTranslation("nivelzero.conquista." + nome))
+                .appendSibling(new TextComponentTranslation("backroomsmeg.conquista." + nome))
                 .appendText("]");
         titulo.getStyle().setColor(TextFormatting.GOLD);
         p.getServer().getPlayerList().sendMessage(new TextComponentTranslation("chat.type.advancement.task", p.getDisplayName(), titulo));
     }
 
-    private static final String[] TODAS = {"level0", "cacador", "garras", "boneca", "louise", "julius", "saida", "morte", "cano", "onde", "cama", "amigo", "sangue", "medo"};
+    private static final String[] TODAS = {"level0", "cacador", "garras", "boneca", "louise", "julius", "saida", "morte", "cano", "onde", "cama", "amigo", "sangue", "medo", "veneno", "feitico"};
 
     private static void verificarTudo(EntityPlayerMP p) {
         for (String n : TODAS) {
@@ -66,6 +66,10 @@ public class Conquistas {
         }
         if (e.getEntityLiving() instanceof EntidadeLadrao && autor instanceof EntityPlayerMP) {
             dar((EntityPlayerMP) autor, "amigo");
+        }
+        if (e.getEntityLiving() instanceof EntidadeBacteria && autor instanceof EntityPlayerMP
+                && ((EntityPlayerMP) autor).getHeldItemMainhand().getItem() == Registro.GARRA) {
+            dar((EntityPlayerMP) autor, "veneno");
         }
         boolean entidade = e.getEntityLiving() instanceof EntidadeVermezinho || e.getEntityLiving() instanceof EntidadeBacteria
                 || e.getEntityLiving() instanceof EntidadeLadrao;

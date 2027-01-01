@@ -398,9 +398,9 @@ public class Cliente {
         if (golpe > 0) Gui.drawRect(0, 0, w, h, golpe > 5 ? 0xCC000000 : 0x66800000);
         int y = h - h / 8 - 16;
         if (tipo == 0) {
-            texto(ticks < 60 ? "nivelzero.louise.boneca" : idade < 100 ? "nivelzero.louise.pai" : "nivelzero.louise.pai2", w / 2, y, 0xFFFFFF);
+            texto(ticks < 60 ? "backroomsmeg.louise.boneca" : idade < 100 ? "backroomsmeg.louise.pai" : "backroomsmeg.louise.pai2", w / 2, y, 0xFFFFFF);
         } else if (idade >= 40) {
-            texto(idade < 100 ? "nivelzero.julius.mae" : "nivelzero.julius.mae2", w / 2, y, 0xFFFFFF);
+            texto(idade < 100 ? "backroomsmeg.julius.mae" : "backroomsmeg.julius.mae2", w / 2, y, 0xFFFFFF);
         }
     }
 

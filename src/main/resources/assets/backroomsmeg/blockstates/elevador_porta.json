@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "backroomsmeg:elevador_porta",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "backroomsmeg:elevador_porta",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "backroomsmeg:elevador_porta",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "backroomsmeg:elevador_porta",
+      "y": 270
+    }
+  }
+}

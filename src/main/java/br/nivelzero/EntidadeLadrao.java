@@ -28,7 +28,7 @@ public class EntidadeLadrao extends EntityMob {
 
     public EntidadeLadrao(World w) {
         super(w);
-        setSize(0.8F, 2.9F);
+        setSize(0.8F, 2.5F);
         experienceValue = 10;
     }
 
@@ -120,7 +120,7 @@ public class EntidadeLadrao extends EntityMob {
         if (!(p instanceof EntityPlayerMP)) return;
         String nome = hasCustomName() ? getCustomNameTag() : "???";
         p.sendMessage(new TextComponentString("<" + nome + "> ")
-                .appendSibling(new TextComponentTranslation("nivelzero.dupe." + (1 + rand.nextInt(6)))));
+                .appendSibling(new TextComponentTranslation("backroomsmeg.dupe." + (1 + rand.nextInt(6)))));
     }
 
     /** Copia a skin de quem esta sendo seguido. */

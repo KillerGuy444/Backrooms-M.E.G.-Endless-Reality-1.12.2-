@@ -35,7 +35,7 @@ public class ToastBackrooms implements IToast {
         mc.getTextureManager().bindTexture(FUNDO);
         Gui.drawModalRectWithCustomSizedTexture(3, 3, 3, 3, 154, 26, 32, 32);
         mc.fontRenderer.drawStringWithShadow("Backrooms", 30, 6, 0xFFF25A);
-        String titulo = I18n.format("nivelzero.conquista." + nome);
+        String titulo = I18n.format("backroomsmeg.conquista." + nome);
         int largura = mc.fontRenderer.getStringWidth(titulo);
         float escala = largura > 125 ? 125F / largura : 1F;
         GlStateManager.pushMatrix();

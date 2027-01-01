@@ -13,7 +13,7 @@ import net.minecraftforge.common.util.EnumHelper;
 
 /** Peitoral de pele: ao ser vestido, da 5 segundos de invisibilidade. */
 public class ItemManto extends ItemArmor {
-    private static final ArmorMaterial PELE = EnumHelper.addArmorMaterial("nivelzero_pele", "nivelzero:pele", 12,
+    private static final ArmorMaterial PELE = EnumHelper.addArmorMaterial("backroomsmeg_pele", "backroomsmeg:pele", 12,
             new int[]{1, 3, 4, 1}, 12, SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, 0.0F);
 
     public ItemManto() {

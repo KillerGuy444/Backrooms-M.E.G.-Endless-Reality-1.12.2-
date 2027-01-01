@@ -10,7 +10,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 @Mod.EventBusSubscriber(modid = NivelZero.ID)
 public class Protecao {
-    private static final DamageSource CAMA = new DamageSource("nivelzero.cama").setDamageBypassesArmor();
+    private static final DamageSource CAMA = new DamageSource("backroomsmeg.cama").setDamageBypassesArmor();
 
     @SubscribeEvent
     public static void dormir(PlayerInteractEvent.RightClickBlock e) {

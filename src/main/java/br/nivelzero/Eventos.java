@@ -33,6 +33,11 @@ public class Eventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
+        Missao.tick(p);
+        if (p.ticksExisted % 10 == 0 && p.dimension == NivelZero.DIM && Registro.MANTO == p.getItemStackFromSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST).getItem()
+                && !p.world.getEntitiesWithinAABB(EntidadeLadrao.class, p.getEntityBoundingBox().grow(12)).isEmpty()) {
+            Conquistas.dar(p, "feitico");
+        }
         if (p.ticksExisted % 5 == 0 && p.world.getBlockState(new BlockPos(p.posX, p.posY + 0.01, p.posZ)).getBlock() == Registro.SANGUE) {
             Conquistas.dar(p, "sangue");
         }
@@ -161,13 +166,13 @@ public class Eventos {
         if (!s.canUseCommand(2, "locate")) return;
         net.minecraft.util.text.ITextComponent msg;
         if (tipo == 0 ? a.length != 2 || !a[1].equals("no_clip") : a.length != 1) {
-            msg = new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.uso");
+            msg = new net.minecraft.util.text.TextComponentTranslation("backroomsmeg.locate.uso");
         } else if (s.getEntityWorld().provider.getDimension() != 0) {
-            msg = new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.overworld");
+            msg = new net.minecraft.util.text.TextComponentTranslation("backroomsmeg.locate.overworld");
         } else {
             BlockPos b = GeradorOverworld.localizar(s.getEntityWorld(), s.getPosition(), tipo);
-            msg = b == null ? new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.nada")
-                    : new net.minecraft.util.text.TextComponentTranslation("nivelzero.locate.achou", b.getX(), b.getZ());
+            msg = b == null ? new net.minecraft.util.text.TextComponentTranslation("backroomsmeg.locate.nada")
+                    : new net.minecraft.util.text.TextComponentTranslation("backroomsmeg.locate.achou", b.getX(), b.getZ());
         }
         s.sendMessage(msg);
     }

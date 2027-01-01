@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "backroomsmeg:papel_amarelo"
+    },
+    "title": {
+      "translate": "backroomsmeg.conquista.medo"
+    },
+    "description": {
+      "translate": "backroomsmeg.conquista.medo.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "backroomsmeg:level0",
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

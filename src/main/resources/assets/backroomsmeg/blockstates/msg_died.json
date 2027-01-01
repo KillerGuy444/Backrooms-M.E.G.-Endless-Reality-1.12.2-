@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backroomsmeg:msg_died",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "backroomsmeg:msg_died",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backroomsmeg:msg_died",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backroomsmeg:msg_died",
+      "y": 270
+    }
+  }
+}

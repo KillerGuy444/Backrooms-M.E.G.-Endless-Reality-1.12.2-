@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "backroomsmeg:papel_amarelo"
+    },
+    "title": {
+      "translate": "backroomsmeg.conquista.veneno"
+    },
+    "description": {
+      "translate": "backroomsmeg.conquista.veneno.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "backroomsmeg:level0",
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

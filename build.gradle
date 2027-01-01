@@ -3,8 +3,8 @@ plugins {
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
 }
 group = 'br.nivelzero'
-version = '2.2.0'
-base { archivesName = 'nivelzero' }
+version = '2.3.0'
+base { archivesName = 'backroomsmeg' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(8) } }
 minecraft { mcVersion = '1.12.2' }
 repositories { mavenCentral() }

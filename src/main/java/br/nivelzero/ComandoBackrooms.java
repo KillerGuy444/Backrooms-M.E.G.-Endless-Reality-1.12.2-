@@ -18,7 +18,7 @@ public class ComandoBackrooms extends CommandBase {
         EntityPlayerMP p = getCommandSenderAsPlayer(s);
         if (a.length == 1 && a[0].equals("entrar") && s.canUseCommand(2, getName())) {
             Viagem.entrar(p);
-        } else if (a.length == 1 && a[0].equals("sair")) {
+        } else if (a.length == 1 && a[0].equals("sair") && s.canUseCommand(2, getName())) {
             Viagem.sair(p);
         } else if (a.length == 2 && a[0].equals("memoria")) {
             int v = a[1].equals("louise") ? 1 : a[1].equals("julius") ? 2 : 0;

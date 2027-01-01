@@ -24,7 +24,8 @@ public class Viagem {
         d.setLong("nz_voltaPos", p.getPosition().up().toLong());
         final BlockPos destino = centro(p.getPosition());
         p.changeDimension(NivelZero.DIM, (ITeleporter) (w, e, yaw) -> e.moveToBlockPosAndAngles(destino, yaw, 0));
-        p.sendMessage(new TextComponentTranslation("nivelzero.aviso"));
+        p.sendMessage(new TextComponentTranslation("backroomsmeg.aviso"));
+        p.sendMessage(new TextComponentTranslation("backroomsmeg.missao", Missao.bonecas(p), Missao.META));
     }
 
     public static void sairPeloElevador(EntityPlayerMP p) {

@@ -12,6 +12,11 @@ public class RenderEspiao extends RenderLiving<EntidadeEspiao> {
     }
 
     @Override
+    protected void preRenderCallback(EntidadeEspiao e, float parcial) {
+        net.minecraft.client.renderer.GlStateManager.scale(0.82F, 0.82F, 0.82F);
+    }
+
+    @Override
     protected ResourceLocation getEntityTexture(EntidadeEspiao e) {
         return TEXTURA;
     }

@@ -42,6 +42,11 @@ public class RenderLadrao extends RenderLiving<EntidadeLadrao> {
     }
 
     @Override
+    protected void preRenderCallback(EntidadeLadrao e, float parcial) {
+        if (e.fase() == 3) net.minecraft.client.renderer.GlStateManager.scale(0.82F, 0.82F, 0.82F); // 2,5 blocos
+    }
+
+    @Override
     public void doRender(EntidadeLadrao e, double x, double y, double z, float yaw, float parcial) {
         if (e.fase() == 3) {
             mainModel = monstro;

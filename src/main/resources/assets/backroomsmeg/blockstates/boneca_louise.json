@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backroomsmeg:boneca_louise",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "backroomsmeg:boneca_louise",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backroomsmeg:boneca_louise",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backroomsmeg:boneca_louise",
+      "y": 270
+    }
+  }
+}

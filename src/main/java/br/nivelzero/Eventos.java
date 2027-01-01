@@ -34,6 +34,17 @@ public class Eventos {
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Ilusoes.tick(p);
         Missao.tick(p);
+        net.minecraft.potion.PotionEffect loucura = p.getActivePotionEffect(Registro.LOUCURA);
+        if (loucura != null && loucura.getAmplifier() >= 4) {
+            int falta = p.getEntityData().getInteger("nz_cego") - 1;
+            if (falta <= 0) {
+                if (falta == 0) {
+                    p.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.init.MobEffects.BLINDNESS, 20, 255, false, false));
+                }
+                falta = 20 + p.getRNG().nextInt(280); // entre 1 e 15 segundos
+            }
+            p.getEntityData().setInteger("nz_cego", falta);
+        }
         if (p.ticksExisted % 10 == 0 && p.dimension == NivelZero.DIM && Registro.MANTO == p.getItemStackFromSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST).getItem()
                 && !p.world.getEntitiesWithinAABB(EntidadeLadrao.class, p.getEntityBoundingBox().grow(12)).isEmpty()) {
             Conquistas.dar(p, "feitico");
@@ -182,6 +193,13 @@ public class Eventos {
         if (!(e.getEntityLiving() instanceof EntityPlayerMP) || e.getItem().getItem() != net.minecraft.init.Items.MILK_BUCKET) return;
         e.getEntityLiving().getEntityData().setInteger("nz_mortes", 0);
         e.getEntityLiving().removePotionEffect(Registro.LOUCURA);
+    }
+
+    @SubscribeEvent
+    public static void voltou(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerChangedDimensionEvent e) {
+        if (e.fromDim == NivelZero.DIM) {
+            e.player.removePotionEffect(Registro.LOUCURA);
+        }
     }
 
     @SubscribeEvent

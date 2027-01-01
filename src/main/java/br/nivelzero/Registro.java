@@ -24,7 +24,7 @@ public class Registro {
     public static final Block LAMPADA = new BlocoLampada();
     public static final Block BONECA = new BlocoBoneca();
     public static final Block PASSAGEM = new BlocoPassagem();
-    public static final BlocoParede[] PAREDES = {new BlocoParede("msg_see"), new BlocoParede("msg_died"), new BlocoParede("msg_real"), new BlocoParede("msg_who"), new BlocoParede("msg_reality"), new BlocoParede("msg_ssam"), new BlocoParede("msg_yuriosu"), new BlocoParede("msg_jerry"), new BlocoParede("seta_direita"), new BlocoParede("seta_esquerda"), new BlocoParede("seta_cima"), new BlocoParede("seta_baixo"), new BlocoParede("msg_level1")};
+    public static final BlocoParede[] PAREDES = {new BlocoParede("msg_see"), new BlocoParede("msg_died"), new BlocoParede("msg_real"), new BlocoParede("msg_who"), new BlocoParede("msg_reality"), new BlocoParede("msg_ssam"), new BlocoParede("msg_yuriosu"), new BlocoParede("msg_jerry"), new BlocoParede("seta_direita"), new BlocoParede("seta_esquerda"), new BlocoParede("seta_cima"), new BlocoParede("seta_baixo"), new BlocoParede("msg_level1"), new BlocoParede("msg_smilers")};
     public static final Item FIO = new ItemFio();
     public static final Item GARRA = new ItemGarra();
     public static final Block SANGUE = new BlocoSangue();
@@ -49,11 +49,14 @@ public class Registro {
     public static final Block TETO_S2 = new BlocoBase("teto_sombra2", Material.ROCK, SoundType.STONE);
     public static final net.minecraft.potion.Potion LOUCURA = new EfeitoLoucura();
     public static final Item CEREBRO = new ItemCerebro();
+    public static final Block PORTA_ESQ = new BlocoPorta("porta_esq");
+    public static final Block PORTA_MEIO = new BlocoPorta("porta_meio");
+    public static final Block PORTA_DIR = new BlocoPorta("porta_dir");
     public static final Item CANO = new ItemCano();
     public static final Item CARNE = new ItemCarne();
     public static final Item CORACAO = new ItemCoracao();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
-    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, BONECA, ELEVADOR, PORTAL, PASSAGEM, SANGUE, ELEV_PAREDE, ELEV_CORRIMAO, ELEV_PAINEL, ELEV_PORTA, ELEV_LETREIRO, VAZIO, CARPETE_S1, CARPETE_S2, PAPEL_S1, PAPEL_S2, TETO_S1, TETO_S2, CARPETE_ESCURO, PAPEL_ESCURO, PAPEL_RODAPE, TETO_ESCURO};
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, BONECA, ELEVADOR, PORTAL, PASSAGEM, SANGUE, ELEV_PAREDE, ELEV_CORRIMAO, ELEV_PAINEL, ELEV_PORTA, ELEV_LETREIRO, PORTA_ESQ, PORTA_MEIO, PORTA_DIR, VAZIO, CARPETE_S1, CARPETE_S2, PAPEL_S1, PAPEL_S2, TETO_S1, TETO_S2, CARPETE_ESCURO, PAPEL_ESCURO, PAPEL_RODAPE, TETO_ESCURO};
 
     public static final SoundEvent SUSSURRO = som("sussurro");
     public static final SoundEvent ZUMBIDO = som("zumbido");

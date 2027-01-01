@@ -281,6 +281,8 @@ public class GeradorNivelZero implements IChunkGenerator {
                 for (int y = 65; y <= 68; y++) c.setBlockState(x, y, z, peca(Registro.ELEV_PORTA, f));
             } else {
                 c.setBlockState(x, 68, z, peca(Registro.ELEV_LETREIRO, EnumFacing.SOUTH));
+                net.minecraft.block.Block porta = wx < 0 ? Registro.PORTA_ESQ : wx > 0 ? Registro.PORTA_DIR : Registro.PORTA_MEIO;
+                for (int y = 65; y <= 67; y++) c.setBlockState(x, y, z, porta.getDefaultState());
             }
             return;
         }
@@ -340,6 +342,7 @@ public class GeradorNivelZero implements IChunkGenerator {
             if (escritas.nextFloat() < CHANCES[i]) escrever(cx, cz, escritas, i);
         }
         if (escritas.nextFloat() < CHANCE_SETA) escrever(cx, cz, escritas, -1);
+        if (escritas.nextFloat() < 0.10F / 12) escrever(cx, cz, escritas, 13);
         // Level 1: 30% dos chunks com area escura
         if (escuridao(cx * 16 + 8, cz * 16 + 8) >= 2 && escritas.nextFloat() < 0.30F) escrever(cx, cz, escritas, 12);
         // Sangue no chao: em media uma mancha a cada 6 chunks

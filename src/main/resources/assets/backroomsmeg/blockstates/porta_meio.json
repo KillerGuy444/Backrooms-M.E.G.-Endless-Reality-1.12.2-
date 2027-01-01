@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "estagio=0": {
+   "model": "backroomsmeg:porta_meio_0"
+  },
+  "estagio=1": {
+   "model": "backroomsmeg:porta_meio_1"
+  },
+  "estagio=2": {
+   "model": "backroomsmeg:porta_meio_2"
+  },
+  "estagio=3": {
+   "model": "backroomsmeg:porta_meio_3"
+  },
+  "estagio=4": {
+   "model": "backroomsmeg:porta_meio_4"
+  },
+  "estagio=5": {
+   "model": "backroomsmeg:porta_meio_5"
+  }
+ }
+}

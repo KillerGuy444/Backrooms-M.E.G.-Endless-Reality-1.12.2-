@@ -25,10 +25,15 @@ public class Viagem {
         final BlockPos destino = centro(p.getPosition());
         p.changeDimension(NivelZero.DIM, (ITeleporter) (w, e, yaw) -> e.moveToBlockPosAndAngles(destino, yaw, 0));
         p.sendMessage(new TextComponentTranslation("backroomsmeg.aviso"));
-        p.sendMessage(new TextComponentTranslation("backroomsmeg.missao", Missao.bonecas(p), Missao.META));
     }
 
     public static void sairPeloElevador(EntityPlayerMP p) {
+        if (p.dimension != NivelZero.DIM) return;
+        irParaOverworld(p);
+        Conquistas.dar(p, "saida");
+    }
+
+    public static void irParaOverworld(EntityPlayerMP p) {
         if (p.dimension != NivelZero.DIM) return;
         p.getEntityData().setBoolean("nz_sobre", true);
         p.changeDimension(0, (ITeleporter) (w, e, yaw) -> {
@@ -42,7 +47,6 @@ public class Viagem {
             }
             e.moveToBlockPosAndAngles(destino, yaw, 0);
         });
-        Conquistas.dar(p, "saida");
     }
 
     public static void sair(EntityPlayerMP p) {

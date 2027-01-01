@@ -38,7 +38,7 @@ public class Cliente {
 
     @SubscribeEvent
     public static void modelos(ModelRegistryEvent e) {
-        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO, Registro.VAZIO, Registro.CARPETE_S1, Registro.CARPETE_S2, Registro.PAPEL_S1, Registro.PAPEL_S2, Registro.TETO_S1, Registro.TETO_S2, Registro.CARPETE_ESCURO, Registro.PAPEL_ESCURO, Registro.PAPEL_RODAPE, Registro.TETO_ESCURO}) {
+        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO, Registro.PORTA_ESQ, Registro.PORTA_MEIO, Registro.PORTA_DIR, Registro.VAZIO, Registro.CARPETE_S1, Registro.CARPETE_S2, Registro.PAPEL_S1, Registro.PAPEL_S2, Registro.TETO_S1, Registro.TETO_S2, Registro.CARPETE_ESCURO, Registro.PAPEL_ESCURO, Registro.PAPEL_RODAPE, Registro.TETO_ESCURO}) {
             modelo(Item.getItemFromBlock(b));
         }
         modelo(Registro.CANO);
@@ -49,6 +49,7 @@ public class Cliente {
         modelo(Registro.PELE);
         modelo(Registro.MANTO);
         modelo(Registro.CEREBRO);
+        RenderingRegistry.registerEntityRenderingHandler(EntidadeVulto.class, RenderVulto::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeEspiao.class, RenderEspiao::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeLadrao.class, RenderLadrao::new);
         RenderingRegistry.registerEntityRenderingHandler(EntidadeVermezinho.class, RenderVermezinho::new);

@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "backroomsmeg:items/pele_ladrao"
+  }
+}

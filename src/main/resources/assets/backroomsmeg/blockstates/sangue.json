@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "normal": [
+      {
+        "model": "backroomsmeg:sangue",
+        "y": 0
+      },
+      {
+        "model": "backroomsmeg:sangue",
+        "y": 90
+      },
+      {
+        "model": "backroomsmeg:sangue",
+        "y": 180
+      },
+      {
+        "model": "backroomsmeg:sangue",
+        "y": 270
+      }
+    ]
+  }
+}

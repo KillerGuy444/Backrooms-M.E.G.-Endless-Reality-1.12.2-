@@ -1,0 +1,33 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "t": "backroomsmeg:blocks/msg_jerry",
+    "particle": "backroomsmeg:blocks/msg_jerry"
+  },
+  "elements": [
+    {
+      "from": [
+        -16,
+        0,
+        15.9
+      ],
+      "to": [
+        16,
+        16,
+        15.9
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            4,
+            16,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

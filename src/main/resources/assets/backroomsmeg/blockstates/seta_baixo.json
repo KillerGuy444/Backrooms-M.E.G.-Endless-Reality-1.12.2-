@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backroomsmeg:seta_baixo",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "backroomsmeg:seta_baixo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backroomsmeg:seta_baixo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backroomsmeg:seta_baixo",
+      "y": 270
+    }
+  }
+}

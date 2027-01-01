@@ -68,7 +68,7 @@ public class Cliente {
     @SubscribeEvent
     public static void limitar(PlaySoundEvent e) {
         net.minecraft.util.ResourceLocation r = e.getSound().getSoundLocation();
-        if (!r.toString().startsWith(NivelZero.ID + ":") || r.toString().endsWith(":musica") || r.toString().endsWith(":tema")) return;
+        if (!r.toString().startsWith(NivelZero.ID + ":") || r.toString().endsWith(":musica") || r.toString().endsWith(":tema") || r.toString().endsWith(":elevador")) return;
         long agora = Minecraft.getSystemTime();
         Long antes = ULTIMO.get(r.toString());
         if (antes != null && agora - antes < 600L) e.setResultSound(null);
@@ -358,6 +358,7 @@ public class Cliente {
 
     private static MusicaNivelZero musica;
     private static MusicaNivelZero tema;
+    private static MusicaNivelZero elevador;
     private static int esperaMusica;
 
     @SubscribeEvent
@@ -365,22 +366,26 @@ public class Cliente {
         Minecraft mc = Minecraft.getMinecraft();
         if (e.phase != TickEvent.Phase.END || mc.player == null || mc.player.dimension != NivelZero.DIM) return;
         if (esperaMusica > 0) { esperaMusica--; return; }
-        esperaMusica = 40;
+        esperaMusica = 20;
         if (musica == null || !mc.getSoundHandler().isSoundPlaying(musica)) {
-            musica = new MusicaNivelZero(Registro.MUSICA, false);
+            musica = new MusicaNivelZero(Registro.MUSICA, MusicaNivelZero.AMBIENCIA);
             mc.getSoundHandler().playSound(musica);
         }
-        if ((tema == null || !mc.getSoundHandler().isSoundPlaying(tema)) && temTema()) {
-            tema = new MusicaNivelZero(Registro.TEMA, true);
+        if ((tema == null || !mc.getSoundHandler().isSoundPlaying(tema)) && temFaixa("tema")) {
+            tema = new MusicaNivelZero(Registro.TEMA, MusicaNivelZero.TEMA);
             mc.getSoundHandler().playSound(tema);
+        }
+        if (MusicaNivelZero.pertoDoElevador() && (elevador == null || !mc.getSoundHandler().isSoundPlaying(elevador)) && temFaixa("elevador")) {
+            elevador = new MusicaNivelZero(Registro.ELEVADOR_MUSICA, MusicaNivelZero.ELEVADOR);
+            mc.getSoundHandler().playSound(elevador);
         }
     }
 
-    /** O tema so toca se existir um tema.ogg (no mod ou em um pacote de recursos). */
-    private static boolean temTema() {
+    /** As faixas opcionais so tocam se o arquivo existir (em um pacote de recursos ativo). */
+    static boolean temFaixa(String nome) {
         try {
             Minecraft.getMinecraft().getResourceManager()
-                    .getResource(new net.minecraft.util.ResourceLocation(NivelZero.ID, "sounds/tema.ogg")).close();
+                    .getResource(new net.minecraft.util.ResourceLocation(NivelZero.ID, "sounds/" + nome + ".ogg")).close();
             return true;
         } catch (java.io.IOException e) {
             return false;

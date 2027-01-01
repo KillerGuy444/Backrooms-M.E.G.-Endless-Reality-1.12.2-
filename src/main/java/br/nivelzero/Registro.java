@@ -79,6 +79,7 @@ public class Registro {
     public static final SoundEvent MORTE_BACTERIA = som("morte_bacteria");
     public static final SoundEvent MORTE_LADRAO = som("morte_ladrao");
     public static final SoundEvent TEMA = som("tema");
+    public static final SoundEvent ELEVADOR_MUSICA = som("elevador");
 
     private static SoundEvent som(String n) {
         ResourceLocation r = new ResourceLocation(NivelZero.ID, n);
@@ -115,7 +116,7 @@ public class Registro {
 
     @SubscribeEvent
     public static void sons(RegistryEvent.Register<SoundEvent> e) {
-        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO, MUSICA, BERRO, PASSOS, BATIDA, RESPIRO, GOSMA, MORTE_VERME, MORTE_BACTERIA, MORTE_LADRAO, TEMA);
+        e.getRegistry().registerAll(SUSSURRO, ZUMBIDO, GUINCHO, ESTALO, RASTEJO, MORDIDA, TINIDO, GRITO, SINO, FALHA, RUGIDO, MUSICA, BERRO, PASSOS, BATIDA, RESPIRO, GOSMA, MORTE_VERME, MORTE_BACTERIA, MORTE_LADRAO, TEMA, ELEVADOR_MUSICA);
     }
 
     @SubscribeEvent

@@ -1,0 +1,135 @@
+{
+  "zumbido": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:zumbido"
+    ]
+  },
+  "guincho": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:guincho"
+    ]
+  },
+  "estalo": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:estalo"
+    ]
+  },
+  "rastejo": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:rastejo"
+    ]
+  },
+  "mordida": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:mordida"
+    ]
+  },
+  "tinido": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:tinido"
+    ]
+  },
+  "sussurro": {
+    "category": "block",
+    "subtitle": "subtitles.backroomsmeg.sussurro",
+    "sounds": [
+      "backroomsmeg:sussurro"
+    ]
+  },
+  "grito": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:grito"
+    ]
+  },
+  "sino": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:sino"
+    ]
+  },
+  "falha": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:falha"
+    ]
+  },
+  "rugido": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:rugido"
+    ]
+  },
+  "musica": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "backroomsmeg:musica",
+        "stream": true
+      }
+    ]
+  },
+  "berro": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:berro"
+    ]
+  },
+  "passos": {
+    "category": "ambient",
+    "sounds": [
+      "backroomsmeg:passos"
+    ]
+  },
+  "batida": {
+    "category": "ambient",
+    "sounds": [
+      "backroomsmeg:batida"
+    ]
+  },
+  "respiro": {
+    "category": "ambient",
+    "sounds": [
+      "backroomsmeg:respiro"
+    ]
+  },
+  "gosma": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:gosma"
+    ]
+  },
+  "morte_verme": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:morte_verme"
+    ]
+  },
+  "morte_bacteria": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:morte_bacteria"
+    ]
+  },
+  "morte_ladrao": {
+    "category": "hostile",
+    "sounds": [
+      "backroomsmeg:morte_ladrao"
+    ]
+  },
+  "tema": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "backroomsmeg:tema",
+        "stream": true
+      }
+    ]
+  }
+}

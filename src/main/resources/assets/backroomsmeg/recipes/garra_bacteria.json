@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " F ",
+    " C ",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "backroomsmeg:fio_bacteria"
+    },
+    "C": {
+      "item": "backroomsmeg:coracao_bacteria"
+    }
+  },
+  "result": {
+    "item": "backroomsmeg:garra_bacteria"
+  }
+}

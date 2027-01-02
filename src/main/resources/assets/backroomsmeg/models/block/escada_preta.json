@@ -1,0 +1,8 @@
+{
+ "parent": "block/stairs",
+ "textures": {
+  "bottom": "backroomsmeg:blocks/metal_preto",
+  "top": "backroomsmeg:blocks/metal_preto",
+  "side": "backroomsmeg:blocks/metal_preto"
+ }
+}

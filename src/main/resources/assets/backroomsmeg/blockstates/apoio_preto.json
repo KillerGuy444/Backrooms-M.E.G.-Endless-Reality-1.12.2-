@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backroomsmeg:apoio_preto",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "backroomsmeg:apoio_preto",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backroomsmeg:apoio_preto",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backroomsmeg:apoio_preto",
+   "y": 270
+  }
+ }
+}

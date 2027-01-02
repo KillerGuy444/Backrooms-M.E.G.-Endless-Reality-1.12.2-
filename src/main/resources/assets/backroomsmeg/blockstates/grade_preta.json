@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backroomsmeg:grade_preta",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "backroomsmeg:grade_preta",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backroomsmeg:grade_preta",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backroomsmeg:grade_preta",
+   "y": 270
+  }
+ }
+}

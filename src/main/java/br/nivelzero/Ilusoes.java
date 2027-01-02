@@ -20,7 +20,8 @@ public class Ilusoes {
 
     /** Quem veste o Manto de Pele nao e visto pelos mobs das Backrooms. */
     public static boolean oculto(EntityPlayer p) {
-        return p.getItemStackFromSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST).getItem() == Registro.MANTO;
+        return (p.dimension == NivelZero.DIM && p.posY < 63.5)
+                || p.getItemStackFromSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST).getItem() == Registro.MANTO;
     }
 
     public static void iniciar(EntityPlayerMP p) {

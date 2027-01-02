@@ -38,7 +38,7 @@ public class Cliente {
 
     @SubscribeEvent
     public static void modelos(ModelRegistryEvent e) {
-        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO, Registro.PORTA_ESQ, Registro.PORTA_MEIO, Registro.PORTA_DIR, Registro.VAZIO, Registro.CARPETE_S1, Registro.CARPETE_S2, Registro.PAPEL_S1, Registro.PAPEL_S2, Registro.TETO_S1, Registro.TETO_S2, Registro.CARPETE_ESCURO, Registro.PAPEL_ESCURO, Registro.PAPEL_RODAPE, Registro.TETO_ESCURO}) {
+        for (Block b : new Block[]{Registro.CARPETE, Registro.PAPEL, Registro.TETO, Registro.LAMPADA, Registro.BONECA, Registro.ELEVADOR, Registro.PORTAL, Registro.PASSAGEM, Registro.SANGUE, Registro.ELEV_PAREDE, Registro.ELEV_CORRIMAO, Registro.ELEV_PAINEL, Registro.ELEV_PORTA, Registro.ELEV_LETREIRO, Registro.METAL_PRETO, Registro.BREU, Registro.GRADE, Registro.APOIO, Registro.PILAR, Registro.PILAR_TOPO, Registro.ESCADA, Registro.PORTA_ESQ, Registro.PORTA_MEIO, Registro.PORTA_DIR, Registro.VAZIO, Registro.CARPETE_S1, Registro.CARPETE_S2, Registro.PAPEL_S1, Registro.PAPEL_S2, Registro.TETO_S1, Registro.TETO_S2, Registro.CARPETE_ESCURO, Registro.PAPEL_ESCURO, Registro.PAPEL_RODAPE, Registro.TETO_ESCURO}) {
             modelo(Item.getItemFromBlock(b));
         }
         modelo(Registro.CANO);
@@ -244,6 +244,7 @@ public class Cliente {
     }
 
     private static void procurarQuina(Minecraft mc) {
+        if (mc.player.posY < 63.5) return;
         net.minecraft.util.EnumFacing frente = mc.player.getHorizontalFacing();
         BlockPos inicio = new BlockPos(mc.player.posX, mc.player.posY + 0.5, mc.player.posZ);
         for (int dist = 7; dist <= 18; dist++) {

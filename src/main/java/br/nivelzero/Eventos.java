@@ -122,6 +122,7 @@ public class Eventos {
                 if (antes != null && agora >= antes && agora - antes < ESPERA) continue;
                 SORTEADOS.put(chave, agora);
                 float bonus = consulta(p.world).sala(cx, cz) != 0 ? 2F : 1F;
+                if (consulta(p.world).sala(cx, cz) == 9) continue;
                 // um sorteio por chunk; depois 60% Verme, 20% Ladrao, 20% Bacteria
                 if (p.getRNG().nextFloat() >= bonus * 0.18F) continue;
                 int sorte = p.getRNG().nextInt(100);
@@ -150,6 +151,10 @@ public class Eventos {
     public static void protegerElevador(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
         net.minecraft.entity.EntityLivingBase m = e.getEntityLiving();
         if (m.world.isRemote || m.dimension != NivelZero.DIM || !(m instanceof net.minecraft.entity.monster.IMob)) return;
+        if (m.posY < 63.5) {
+            m.setDead(); // nenhum mob hostil no andar de baixo
+            return;
+        }
         if (!Viagem.noElevador(m.posX, m.posZ)) return;
         double x = m.prevPosX;
         double z = m.prevPosZ;

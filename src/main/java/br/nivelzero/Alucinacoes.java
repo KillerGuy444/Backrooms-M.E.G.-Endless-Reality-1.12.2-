@@ -84,6 +84,7 @@ public class Alucinacoes {
     }
 
     private static void criar(Minecraft mc, Random r, int n) {
+        if (mc.player.posY < 63.5) return;
         double ang = (mc.player.rotationYaw + r.nextInt(141) - 70) * Math.PI / 180;
         double dist = 7 + r.nextInt(10);
         BlockPos b = new BlockPos(mc.player.posX - Math.sin(ang) * dist, mc.player.posY + 0.5, mc.player.posZ + Math.cos(ang) * dist);

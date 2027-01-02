@@ -1,0 +1,72 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "m": "backroomsmeg:blocks/metal_preto",
+  "l": "backroomsmeg:blocks/luz_vermelha",
+  "particle": "backroomsmeg:blocks/metal_preto"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    3,
+    14
+   ],
+   "to": [
+    13,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#m"
+    },
+    "south": {
+     "texture": "#m"
+    },
+    "east": {
+     "texture": "#m"
+    },
+    "west": {
+     "texture": "#m"
+    },
+    "up": {
+     "texture": "#m"
+    },
+    "down": {
+     "texture": "#m"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    4.5,
+    13
+   ],
+   "to": [
+    11.5,
+    11.5,
+    14
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#l"
+    },
+    "east": {
+     "texture": "#l"
+    },
+    "west": {
+     "texture": "#l"
+    },
+    "up": {
+     "texture": "#l"
+    },
+    "down": {
+     "texture": "#l"
+    }
+   }
+  }
+ ]
+}

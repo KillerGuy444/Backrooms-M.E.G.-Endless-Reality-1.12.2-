@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import net.minecraft.block.BlockDoor;
 import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.BlockLadder;
 import net.minecraft.block.state.IBlockState;
@@ -57,8 +58,18 @@ public class GeradorNivelZero implements IChunkGenerator {
         return t;
     }
 
+    private static boolean cruzaCorredor(int c) {
+        for (int v = c * 16; v < c * 16 + 16; v++) {
+            int m = Math.floorMod(v, 80);
+            if (m >= 38 && m <= 42) return true;
+        }
+        return false;
+    }
+
     private int sortearSala(int cx, int cz) {
         if (Math.abs(cx) <= 1 && Math.abs(cz) <= 1) return 0;
+        // Room 9: em media uma a cada 40 chunks (so onde nao passa corredor)
+        if (!cruzaCorredor(cx) && !cruzaCorredor(cz) && sorteio(cx, cz, 17).nextInt(22) == 0) return 9;
         Random r = sorteio(cx, cz, 7);
         if (r.nextFloat() < 0.05F / 10) return 6;
         if (r.nextFloat() < 0.10F / 8) return 2;
@@ -74,6 +85,60 @@ public class GeradorNivelZero implements IChunkGenerator {
     private int salaEm(int x, int z) {
         if (corredor(x, z) != -1 || corredor(z, x) != -1) return 0;
         return sala(x >> 4, z >> 4);
+    }
+
+    private void pendurar(ChunkPrimer c, int x, int y, int z, net.minecraft.block.Block b, EnumFacing f) {
+        c.setBlockState(x, y, z, b.getDefaultState().withProperty(BlockHorizontal.FACING, f));
+    }
+
+    /** Room 9: escada preta no piso, sala fechada embaixo e o quarto escuro atras da porta. Sem mobs. */
+    private void salaNove(ChunkPrimer c, int x, int z) {
+        boolean borda = x == 0 || x == 15 || z == 0 || z == 15;
+        c.setBlockState(x, 58, z, Registro.CARPETE.getDefaultState());
+        coluna(c, x, z, 59, 62, borda ? Registro.PAPEL.getDefaultState() : Blocks.AIR.getDefaultState());
+        c.setBlockState(x, 63, z, Registro.TETO.getDefaultState());
+        if (z == 8 && (x == 4 || x == 8 || x == 12)) c.setBlockState(x, 63, z, Registro.LAMPADA.getDefaultState());
+        if (!borda) {
+            // pilares pretos
+            if ((x == 5 || x == 10) && (z == 6 || z == 10)) {
+                coluna(c, x, z, 59, 61, Registro.PILAR.getDefaultState());
+                c.setBlockState(x, 62, z, Registro.PILAR_TOPO.getDefaultState());
+            }
+            // apoios pretos nas paredes
+            boolean quarto = x >= 10 && z >= 10;
+            if (!quarto) {
+                if (x == 1) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.WEST);
+                else if (x == 14) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.EAST);
+                else if (z == 14) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.SOUTH);
+                else if (z == 1) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.NORTH);
+            }
+        }
+        // escada: desce para o leste, de y=64 ate o chao de baixo
+        if (z >= 2 && z <= 3 && x >= 3 && x <= 8) {
+            int y = 64 - (x - 3);
+            if (y > 59) coluna(c, x, z, 59, y - 1, Registro.METAL_PRETO.getDefaultState());
+            pendurar(c, x, y, z, Registro.ESCADA, EnumFacing.WEST);
+            int teto = x <= 6 ? 68 : 62; // o vao so abre o piso onde a cabeca precisa
+            if (y < teto) coluna(c, x, z, y + 1, teto, Blocks.AIR.getDefaultState());
+        }
+        // grade em volta do vao, no andar de cima
+        if (x >= 3 && x <= 6 && z == 1) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.SOUTH);
+        if (x >= 3 && x <= 6 && z == 4) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.NORTH);
+        if (x == 7 && z >= 2 && z <= 3) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.WEST);
+        // quarto preto 3x3 no canto, com a porta de madeira e a luz vermelha
+        if (x >= 11 && z >= 11) {
+            c.setBlockState(x, 58, z, Registro.BREU.getDefaultState());
+            boolean parede = x == 11 || x == 15 || z == 11 || z == 15;
+            coluna(c, x, z, 59, 61, parede ? Registro.BREU.getDefaultState() : Blocks.AIR.getDefaultState());
+            coluna(c, x, z, 62, 62, Registro.BREU.getDefaultState());
+        }
+        if (x == 11 && z == 13) {
+            IBlockState porta = Blocks.OAK_DOOR.getDefaultState().withProperty(BlockDoor.FACING, EnumFacing.EAST);
+            c.setBlockState(x, 59, z, porta.withProperty(BlockDoor.HALF, BlockDoor.EnumDoorHalf.LOWER));
+            c.setBlockState(x, 60, z, porta.withProperty(BlockDoor.HALF, BlockDoor.EnumDoorHalf.UPPER));
+        }
+        if (x == 10 && z == 12) pendurar(c, x, 60, z, Registro.PAREDES[14], EnumFacing.WEST);
+        if (x == 14 && z == 13) pendurar(c, x, 60, z, Registro.PAREDES[15], EnumFacing.WEST);
     }
 
     /** 0 = claro ... 3 = sem luz. Cai aos poucos em volta das manchas escuras e da Room 7. */
@@ -214,7 +279,8 @@ public class GeradorNivelZero implements IChunkGenerator {
     private boolean parede(int x, int z) {
         if (Math.abs(x) <= 7 && Math.abs(z) <= 7) return false; // area do elevador
         int t = salaEm(x, z);
-        if (t != 0) return paredeSala(t, x & 15, z & 15);
+        if (t == 9 && (x & 15) >= 1 && (x & 15) <= 9 && (z & 15) <= 5) return false; // area da escada
+        if (t != 0 && t != 9) return paredeSala(t, x & 15, z & 15);
         int a = corredor(x, z);
         int b = corredor(z, x);
         if (a == LIVRE || b == LIVRE) return false;
@@ -256,6 +322,7 @@ public class GeradorNivelZero implements IChunkGenerator {
                 int t = salaEm(wx, wz);
                 if (t != 0) decorarSala(c, x, z, t);
                 sombrear(c, x, z, escuridao(wx, wz));
+                if (t == 9) salaNove(c, x, z);
                 elevador(c, x, z, wx, wz);
             }
         }

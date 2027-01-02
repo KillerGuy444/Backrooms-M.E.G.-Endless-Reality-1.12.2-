@@ -1,0 +1,14 @@
+{
+ "parent": "block/cube",
+ "textures": {
+  "w": "backroomsmeg:blocks/papel_amarelo",
+  "p": "backroomsmeg:blocks/breu",
+  "particle": "backroomsmeg:blocks/breu",
+  "down": "#p",
+  "up": "#p",
+  "north": "#p",
+  "south": "#p",
+  "east": "#p",
+  "west": "#w"
+ }
+}

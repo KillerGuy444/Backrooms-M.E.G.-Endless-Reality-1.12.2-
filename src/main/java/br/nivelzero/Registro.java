@@ -59,11 +59,12 @@ public class Registro {
     public static final Block PILAR = new BlocoPilar("pilar_preto");
     public static final Block PILAR_TOPO = new BlocoPilar("pilar_topo");
     public static final Block ESCADA = new BlocoEscada("escada_preta", METAL_PRETO.getDefaultState());
+    public static final Block PAPEL_BREU = new BlocoBase("papel_breu", Material.WOOD, SoundType.WOOD);
     public static final Item CANO = new ItemCano();
     public static final Item CARNE = new ItemCarne();
     public static final Item CORACAO = new ItemCoracao();
     public static final Biome BIOMA = new BiomaNivelZero().setRegistryName(NivelZero.ID, "nivel_zero");
-    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, BONECA, ELEVADOR, PORTAL, PASSAGEM, SANGUE, ELEV_PAREDE, ELEV_CORRIMAO, ELEV_PAINEL, ELEV_PORTA, ELEV_LETREIRO, METAL_PRETO, BREU, GRADE, APOIO, PILAR, PILAR_TOPO, ESCADA, PORTA_ESQ, PORTA_MEIO, PORTA_DIR, VAZIO, CARPETE_S1, CARPETE_S2, PAPEL_S1, PAPEL_S2, TETO_S1, TETO_S2, CARPETE_ESCURO, PAPEL_ESCURO, PAPEL_RODAPE, TETO_ESCURO};
+    private static final Block[] BLOCOS = {CARPETE, PAPEL, TETO, LAMPADA, BONECA, ELEVADOR, PORTAL, PASSAGEM, SANGUE, ELEV_PAREDE, ELEV_CORRIMAO, ELEV_PAINEL, ELEV_PORTA, ELEV_LETREIRO, PAPEL_BREU, METAL_PRETO, BREU, GRADE, APOIO, PILAR, PILAR_TOPO, ESCADA, PORTA_ESQ, PORTA_MEIO, PORTA_DIR, VAZIO, CARPETE_S1, CARPETE_S2, PAPEL_S1, PAPEL_S2, TETO_S1, TETO_S2, CARPETE_ESCURO, PAPEL_ESCURO, PAPEL_RODAPE, TETO_ESCURO};
 
     public static final SoundEvent SUSSURRO = som("sussurro");
     public static final SoundEvent ZUMBIDO = som("zumbido");

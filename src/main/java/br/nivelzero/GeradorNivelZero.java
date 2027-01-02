@@ -91,46 +91,47 @@ public class GeradorNivelZero implements IChunkGenerator {
         c.setBlockState(x, y, z, b.getDefaultState().withProperty(BlockHorizontal.FACING, f));
     }
 
-    /** Room 9: escada preta no piso, sala fechada embaixo e o quarto escuro atras da porta. Sem mobs. */
+    /** Room 9: escada preta no piso, sala fechada embaixo (x 0..11) e o quarto escuro do lado de fora. Sem mobs. */
     private void salaNove(ChunkPrimer c, int x, int z) {
-        boolean borda = x == 0 || x == 15 || z == 0 || z == 15;
+        boolean dentro = x >= 1 && x <= 10 && z >= 1 && z <= 14;
+        boolean parede = x <= 11 && !dentro;
         c.setBlockState(x, 58, z, Registro.CARPETE.getDefaultState());
-        coluna(c, x, z, 59, 62, borda ? Registro.PAPEL.getDefaultState() : Blocks.AIR.getDefaultState());
+        coluna(c, x, z, 59, 62, parede ? Registro.PAPEL.getDefaultState() : Blocks.AIR.getDefaultState());
         c.setBlockState(x, 63, z, Registro.TETO.getDefaultState());
-        if (z == 8 && (x == 4 || x == 8 || x == 12)) c.setBlockState(x, 63, z, Registro.LAMPADA.getDefaultState());
-        if (!borda) {
+        if (z == 8 && (x == 4 || x == 8)) c.setBlockState(x, 63, z, Registro.LAMPADA.getDefaultState());
+        if (dentro) {
             // pilares pretos
-            if ((x == 5 || x == 10) && (z == 6 || z == 10)) {
+            if ((x == 4 || x == 8) && (z == 6 || z == 11)) {
                 coluna(c, x, z, 59, 61, Registro.PILAR.getDefaultState());
                 c.setBlockState(x, 62, z, Registro.PILAR_TOPO.getDefaultState());
             }
-            // apoios pretos nas paredes
-            boolean quarto = x >= 10 && z >= 10;
-            if (!quarto) {
-                if (x == 1) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.WEST);
-                else if (x == 14) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.EAST);
-                else if (z == 14) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.SOUTH);
-                else if (z == 1) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.NORTH);
-            }
+            // apoios pretos nas paredes (livres perto da porta)
+            if (x == 1) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.WEST);
+            else if (x == 10 && z <= 10) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.EAST);
+            else if (z == 14 && x <= 8) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.SOUTH);
+            else if (z == 1) pendurar(c, x, 60, z, Registro.APOIO, EnumFacing.NORTH);
         }
-        // escada: desce para o leste, de y=64 ate o chao de baixo
+        // escada: desce para o leste, de y=64 ate o chao de baixo, com o vao todo aberto
         if (z >= 2 && z <= 3 && x >= 3 && x <= 8) {
             int y = 64 - (x - 3);
             if (y > 59) coluna(c, x, z, 59, y - 1, Registro.METAL_PRETO.getDefaultState());
             pendurar(c, x, y, z, Registro.ESCADA, EnumFacing.WEST);
-            int teto = x <= 6 ? 68 : 62; // o vao so abre o piso onde a cabeca precisa
-            if (y < teto) coluna(c, x, z, y + 1, teto, Blocks.AIR.getDefaultState());
+            if (y < 68) coluna(c, x, z, y + 1, 68, Blocks.AIR.getDefaultState());
         }
         // grade em volta do vao, no andar de cima
-        if (x >= 3 && x <= 6 && z == 1) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.SOUTH);
-        if (x >= 3 && x <= 6 && z == 4) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.NORTH);
-        if (x == 7 && z >= 2 && z <= 3) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.WEST);
-        // quarto preto 3x3 no canto, com a porta de madeira e a luz vermelha
+        if (x >= 3 && x <= 8 && z == 1) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.SOUTH);
+        if (x >= 3 && x <= 8 && z == 4) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.NORTH);
+        if (x == 9 && z >= 2 && z <= 3) pendurar(c, x, 65, z, Registro.GRADE, EnumFacing.WEST);
+        // quarto preto 3x3 (x 12..14, z 12..14), fora da sala, atras da porta do canto
         if (x >= 11 && z >= 11) {
-            c.setBlockState(x, 58, z, Registro.BREU.getDefaultState());
-            boolean parede = x == 11 || x == 15 || z == 11 || z == 15;
-            coluna(c, x, z, 59, 61, parede ? Registro.BREU.getDefaultState() : Blocks.AIR.getDefaultState());
-            coluna(c, x, z, 62, 62, Registro.BREU.getDefaultState());
+            boolean interior = x >= 12 && x <= 14 && z >= 12 && z <= 14;
+            if (x >= 12) {
+                c.setBlockState(x, 58, z, Registro.BREU.getDefaultState());
+                coluna(c, x, z, 59, 61, interior ? Blocks.AIR.getDefaultState() : Registro.BREU.getDefaultState());
+                c.setBlockState(x, 62, z, Registro.BREU.getDefaultState());
+            } else if (z >= 12 && z <= 14) {
+                coluna(c, x, z, 59, 62, Registro.PAPEL_BREU.getDefaultState());
+            }
         }
         if (x == 11 && z == 13) {
             IBlockState porta = Blocks.OAK_DOOR.getDefaultState().withProperty(BlockDoor.FACING, EnumFacing.EAST);
